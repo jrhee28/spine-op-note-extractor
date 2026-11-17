@@ -1,43 +1,170 @@
 # Spine Op-Note Extractor
 
-Reads spinal operative notes and uses an LLM with a structured-output schema to extract
-the spine levels operated on (overall and per procedure: fusion, decompression, TLIF, ACDF, ...),
-diagnoses, positioning, and approach. Results go to an Excel sheet, one row per note.
+Reads spinal operative notes and uses an LLM to extract the spine levels operated on
+(overall and per procedure: fusion, decompression, TLIF, ALIF, XLIF, ACDF, CDA, LDA, kyphoplasty, ...),
+plus diagnoses, patient position, and surgical approach. Output is an Excel sheet with one row per note.
 
-## Setup
+The LLM is forced to answer in a fixed JSON schema (structured outputs), so every level is one of
+`Occiput, C1–C7, T1–T12, L1–L6, S1–S5, Co1–Co4, Pelvis` and every yes/no field is `YES` or `NO`.
+
+---
+
+## 1. Requirements
+
+- **Python 3.10 or newer.** Check with `python3 --version`.
+  - macOS: `brew install python` or install from <https://www.python.org/downloads/>
+  - Windows: install from python.org and tick **"Add Python to PATH"**
+- **One LLM to call**, any of:
+  - a **Claude API key** from <https://console.anthropic.com/> (Settings → API Keys), or
+  - an **OpenAI API key** from <https://platform.openai.com/api-keys>, or
+  - **LM Studio** (free, runs on your own computer, no key) from <https://lmstudio.ai/>, needed if
+    your notes contain patient data you can't send to a cloud API (see [Data safety](#7-data-safety))
+
+The cloud APIs bill per use. One note is roughly 1–3K input tokens and 1–3K output tokens.
+
+---
+
+## 2. Setup (one time)
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+# 1. Get the code
+git clone https://github.com/jrhee28/spine-op-note-extractor.git
+cd spine-op-note-extractor
+
+# 2. Create a virtual environment and install the dependencies
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env      # then set LLM_PROVIDER and that provider's API key
+
+# 3. Create your settings file from the template
+cp .env.example .env               # Windows: copy .env.example .env
 ```
 
-Providers (`LLM_PROVIDER` in `.env`):
+Then open `.env` in any text editor and set **one** provider:
 
-| Value       | Uses                                   | Key needed          |
-|-------------|----------------------------------------|---------------------|
-| `anthropic` | Claude (`claude-opus-5-5` by default)  | `ANTHROPIC_API_KEY` |
-| `openai`    | OpenAI (`gpt-5` by default)            | `OPENAI_API_KEY`    |
-| `local`     | LM Studio at `localhost:1234` (e.g. gpt-oss-20b) | none      |
+**Claude**
+```
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-ant-...your real key...
+```
 
-## Run
+**OpenAI**
+```
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-...your real key...
+```
+
+**Local (LM Studio)**
+```
+LLM_PROVIDER=local
+```
+For local, also: open LM Studio → download a model (e.g. `openai/gpt-oss-20b`) → load it →
+**Developer** tab → **Start Server** (default `http://localhost:1234`). If you load a different model,
+set `LLM_MODEL=` to its exact name as shown in LM Studio.
+
+`.env` is gitignored, so your key never gets committed.
+
+### All `.env` settings
+
+| Setting | Required | Default | Meaning |
+|---|---|---|---|
+| `LLM_PROVIDER` | yes | `anthropic` | `anthropic`, `openai`, or `local` |
+| `ANTHROPIC_API_KEY` | if `anthropic` | none | Claude API key |
+| `OPENAI_API_KEY` | if `openai` | none | OpenAI API key |
+| `LLM_MODEL` | no | `claude-opus-5-5` / `gpt-5` / `openai/gpt-oss-20b` | Model name for the chosen provider |
+| `ANTHROPIC_EFFORT` | no | `medium` | Claude reasoning effort: `low`, `medium`, `high` |
+| `LOCAL_BASE_URL` | no | `http://localhost:1234/v1` | LM Studio server address |
+
+---
+
+## 3. Run
+
+Activate the environment first (`source .venv/bin/activate`) in every new terminal.
 
 ```bash
-python extract_spine_levels.py                                   # runs the synthetic sample note
-python extract_spine_levels.py --input notes.csv --limit 10
-python extract_spine_levels.py --input notes.csv --output outputs/run1.xlsx
+# Try it on the included synthetic note
+python extract_spine_levels.py
+
+# Your own notes
+python extract_spine_levels.py --input path/to/notes.csv
+
+# Only the first 5 notes (good for a quick test before a big run)
+python extract_spine_levels.py --input path/to/notes.csv --limit 5
+
+# Choose where the spreadsheet goes
+python extract_spine_levels.py --input path/to/notes.csv --output outputs/run1.xlsx
 ```
 
-Input CSV: column 1 = note ID, column 2 = op-note text. Output: `outputs/extractions_<timestamp>.xlsx`
-with the extracted fields plus `error`, `seconds`, and token counts per note.
+| Option | Default | Meaning |
+|---|---|---|
+| `--input` | `sample_op_notes.csv` | CSV of notes to process |
+| `--output` | `outputs/extractions_<timestamp>.xlsx` | Excel file to write |
+| `--limit N` | all rows | Process only the first N notes |
 
-## Editing prompts
+Progress prints as it goes (`[3/100] uid=...`). A note that fails is recorded in the sheet's `error`
+column and the run continues.
 
-The system prompt and every field description live in `prompts.xlsx` (columns `Variable`, `Prompt`).
-Edit the spreadsheet; no code changes are needed.
+---
 
-## Data safety
+## 4. Input format
 
-Real operative notes contain PHI. Do **not** commit them (`.gitignore` blocks `*.csv` except the
-synthetic sample, plus `outputs/` and `.env`). Only send real notes to a cloud API covered by your
-institution's approvals (e.g. a BAA); otherwise use `LLM_PROVIDER=local`.
+A CSV where **column 1 is a note ID** and **column 2 is the full op-note text**. Header names don't
+matter, only the column order. Notes containing line breaks or commas must be in double quotes (Excel
+and REDCap exports already do this). See `sample_op_notes.csv`:
+
+```csv
+uid,op_note
+demo-001,"Date: June 3, 2014
+PROCEDURE: 1. C3-4 anterior cervical discectomy ..."
+```
+
+---
+
+## 5. Output
+
+One Excel sheet named `extractions`, one row per note:
+
+| Column(s) | Values |
+|---|---|
+| `uid` | Note ID from the input |
+| `DateOfOperation` | `YYYY-MM-DD`, blank if not stated |
+| `UnplannedTakeback`, `DxInfection`, `DxTumor`, `DxTrauma`, `DxSpinalCordInjury`, `AnyNavigation`, `PatientPositionProne/Lateral/Supine` | `YES` / `NO` |
+| `SpineLevels` (all levels operated on) and per-procedure levels: `AnyFusion`, `AnyDecompression`, `AnyOsteotomy`, `AnyRevision`, `SurgicalApproachPosterior/Lateral/Anterior`, `Laminoplasty`, `TLIF`, `ALIF`, `XLIF`, `ACDF`, `CDA`, `LDA`, `Kyphoplasty`, `SacroiliacFusion`, `InstrumentedFusion`, `IrrigationAndDebridement`, `Durotomy` | Levels joined by ` \| `, e.g. `L4 \| L5`; blank if none |
+| `error` | Blank on success, otherwise why the note failed |
+| `seconds`, `tokens_in`, `tokens_out` | Time and token usage per note |
+| `provider`, `model` | Which LLM produced the row |
+
+---
+
+## 6. Editing the prompts
+
+The system prompt and each field's instruction live in **`prompts.xlsx`** (columns `Variable`,
+`Notes`, `Prompt`). Edit a `Prompt` cell and rerun; no code changes needed. Don't rename the
+`Variable` values (the script looks them up by name), and keep `prompts.xlsx` in the same folder
+as the script.
+
+---
+
+## 7. Data safety
+
+Real operative notes contain PHI.
+- **Never commit them.** `.gitignore` blocks every `.csv`/`.xlsx` except `sample_op_notes.csv` and
+  `prompts.xlsx`, plus `outputs/` and `.env`. Keep real data outside this folder when possible.
+- **Only send real notes to Claude/OpenAI if your institution has approved it** (e.g. a BAA covering
+  that API). Otherwise use `LLM_PROVIDER=local`, which keeps everything on your computer.
+
+---
+
+## 8. Troubleshooting
+
+| Message | Fix |
+|---|---|
+| `ANTHROPIC_API_KEY is missing or still the placeholder` (or `OPENAI_...`) | Put your real key in `.env` (step 2). |
+| `AuthenticationError` / `401` in the `error` column | The key is wrong or revoked; create a new one. |
+| `APIConnectionError: Connection error` with `local` | LM Studio's server isn't running or no model is loaded (step 2, Local). |
+| `NotFoundError` / model not found | `LLM_MODEL` doesn't match a model your account or LM Studio has. |
+| `RateLimitError` | Too many requests; wait a minute or use `--limit` for smaller batches. |
+| `LengthFinishReasonError` with `local` | The local model got stuck repeating itself; the script already retries twice. Try another model if it persists. |
+| `ModuleNotFoundError` | The virtual environment isn't active: `source .venv/bin/activate`, then `pip install -r requirements.txt`. |
+| `FileNotFoundError: prompts.xlsx` | Use a full copy of the repo; `prompts.xlsx` must sit next to the script. |
+| `PermissionError` when saving | The output file is open in Excel; close it or pass a different `--output`. |

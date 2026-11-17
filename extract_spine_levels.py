@@ -128,7 +128,7 @@ def _make_client():
     raise SystemExit(f"Unknown LLM_PROVIDER={PROVIDER!r}; use anthropic, openai, or local.")
 
 
-CLIENT = _make_client()
+CLIENT = None  # created in main(), after --help has had a chance to run
 
 
 def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
@@ -199,6 +199,9 @@ def main():
                         help="Excel file to write (default: outputs/extractions_<timestamp>.xlsx)")
     parser.add_argument("--limit", type=int, default=None, help="only process the first N notes")
     args = parser.parse_args()
+
+    global CLIENT
+    CLIENT = _make_client()
 
     notes = pd.read_csv(args.input)
     if args.limit:
