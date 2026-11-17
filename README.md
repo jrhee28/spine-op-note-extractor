@@ -118,6 +118,18 @@ demo-001,"Date: June 3, 2014
 PROCEDURE: 1. C3-4 anterior cervical discectomy ..."
 ```
 
+### Public test data: MTSamples
+
+`data/mtsamples_spine.csv` has **54 spine operative reports** from MTSamples, a public (CC0) collection
+of sample transcriptions with no real patients, already in this input format:
+
+```bash
+python extract_spine_levels.py --input data/mtsamples_spine.csv --limit 5
+```
+
+The full corpus (4,999 reports) is in `data/mtsamples.csv`. See [`data/README.md`](data/README.md) for the
+source and how the spine subset is built (`python scripts/build_mtsamples_spine.py` rebuilds it).
+
 ---
 
 ## 5. Output
@@ -148,8 +160,9 @@ as the script.
 ## 7. Data safety
 
 Real operative notes contain PHI.
-- **Never commit them.** `.gitignore` blocks every `.csv`/`.xlsx` except `sample_op_notes.csv` and
-  `prompts.xlsx`, plus `outputs/` and `.env`. Keep real data outside this folder when possible.
+- **Never commit them.** `.gitignore` blocks every `.csv`/`.xlsx` except `sample_op_notes.csv`,
+  `prompts.xlsx`, and the public MTSamples files in `data/`, plus `outputs/` and `.env`. Keep real
+  data outside this folder when possible.
 - **Only send real notes to Claude/OpenAI if your institution has approved it** (e.g. a BAA covering
   that API). Otherwise use `LLM_PROVIDER=local`, which keeps everything on your computer.
 

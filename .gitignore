@@ -4,6 +4,9 @@
 # Patient data and model outputs -- never commit (PHI)
 *.csv
 !sample_op_notes.csv
+# Public MTSamples corpus (CC0, no real patients) -- safe to commit
+!data/mtsamples.csv
+!data/mtsamples_spine.csv
 outputs/
 *.xlsx
 !prompts.xlsx
