@@ -1,0 +1,6 @@
+anthropic>=2.10
+openai>=3.0
+pydantic>=2.7
+pandas>=2.2
+openpyxl>=3.1
+python-dotenv>=1.0

@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Patient data and model outputs -- never commit (PHI)
+*.csv
+!sample_op_notes.csv
+outputs/
+*.xlsx
+!prompts.xlsx
+*.jsonl
+
+# Python / IDE
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+.claude/
