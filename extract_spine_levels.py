@@ -79,6 +79,7 @@ FIELDS = [
     ("SpineLevels", Levels, "spine_levels_desc"),
     ("Laminoplasty", Levels, "laminoplasty_desc"),
     ("TLIF", Levels, "tlif_desc"),
+    ("PLIF", Levels, "plif_desc"),
     ("ALIF", Levels, "alif_desc"),
     ("XLIF", Levels, "xlif_desc"),
     ("ACDF", Levels, "acdf_desc"),
@@ -87,6 +88,11 @@ FIELDS = [
     ("Kyphoplasty", Levels, "kyphoplasty_desc"),
     ("SacroiliacFusion", Levels, "sacroiliac_fusion_desc"),
     ("InstrumentedFusion", Levels, "instrumented_fusion_desc"),
+    # Added for CPT coding (CS221): techniques and hardware the codes depend on
+    ("PosterolateralFusion", Levels, "posterolateral_fusion_desc"),
+    ("InterbodyDevice", Levels, "interbody_device_desc"),
+    ("AnteriorPlate", Levels, "anterior_plate_desc"),
+    ("PartialDecompression", Levels, "partial_decompression_desc"),
     ("IrrigationAndDebridement", Levels, "irrigation_debridement_desc"),
     ("Durotomy", Levels, "durotomy_desc"),
 ]
@@ -198,6 +204,9 @@ def main():
     parser.add_argument("--output", default=None,
                         help="Excel file to write (default: outputs/extractions_<timestamp>.xlsx)")
     parser.add_argument("--limit", type=int, default=None, help="only process the first N notes")
+    parser.add_argument("--runs", type=int, default=1,
+                        help="extract each note N times (one row per run); agreement across runs is "
+                             "used as a confidence signal by run_pipeline.py")
     args = parser.parse_args()
 
     global CLIENT
@@ -209,11 +218,12 @@ def main():
     output = Path(args.output or HERE / "outputs" / f"extractions_{datetime.now():%Y%m%d_%H%M%S}.xlsx")
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"Provider: {PROVIDER}   Model: {MODEL}   Notes: {len(notes)}")
+    print(f"Provider: {PROVIDER}   Model: {MODEL}   Notes: {len(notes)}   Runs per note: {args.runs}")
     rows = []
-    for i, (uid, op_note) in enumerate(zip(notes.iloc[:, 0], notes.iloc[:, 1]), start=1):
-        print(f"[{i}/{len(notes)}] uid={uid}")
-        row = {"uid": uid}
+    jobs = [(uid, op_note, run) for uid, op_note in zip(notes.iloc[:, 0], notes.iloc[:, 1]) for run in range(args.runs)]
+    for i, (uid, op_note, run) in enumerate(jobs, start=1):
+        print(f"[{i}/{len(jobs)}] uid={uid} run={run}")
+        row = {"uid": uid, "run": run}
         start = time.time()
         try:
             result, tokens_in, tokens_out = call_llm(str(op_note))
@@ -225,7 +235,7 @@ def main():
         row.update(seconds=round(time.time() - start, 2), provider=PROVIDER, model=MODEL)
         rows.append(row)
 
-    columns = ["uid"] + [name for name, _, _ in FIELDS] + ["error", "seconds", "tokens_in", "tokens_out", "provider", "model"]
+    columns = ["uid", "run"] + [name for name, _, _ in FIELDS] + ["error", "seconds", "tokens_in", "tokens_out", "provider", "model"]
     df = pd.DataFrame(rows).reindex(columns=columns)
     with pd.ExcelWriter(output, engine="openpyxl") as writer:
         df.to_excel(writer, sheet_name="extractions", index=False)

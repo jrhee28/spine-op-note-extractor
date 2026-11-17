@@ -7,6 +7,10 @@
 # Public MTSamples corpus (CC0, no real patients) -- safe to commit
 !data/mtsamples.csv
 !data/mtsamples_spine.csv
+# CS221 test set, labels and expert cases (public MTSamples + published coding examples)
+!data/test_set.csv
+!data/labels.csv
+!data/expert_cases.csv
 outputs/
 *.xlsx
 !prompts.xlsx

@@ -181,3 +181,43 @@ Real operative notes contain PHI.
 | `ModuleNotFoundError` | The virtual environment isn't active: `source .venv/bin/activate`, then `pip install -r requirements.txt`. |
 | `FileNotFoundError: prompts.xlsx` | Use a full copy of the repo; `prompts.xlsx` must sit next to the script. |
 | `PermissionError` when saving | The output file is open in Excel; close it or pass a different `--output`. |
+
+---
+
+## CS221 project: from extracted levels to CPT codes
+
+Everything below sits on top of the extractor and runs without an API key once you have an
+extraction sheet. Code is in `spinecode/`; tests run with `python -m unittest discover tests`.
+
+```
+op note --extract_spine_levels.py --runs 5--> 5 extractions per note
+        --run_pipeline.py--> (1) consistency CSP: fix contradictions between fields in each run
+                             (2) Bayes net: vertebra lists -> interspace probabilities, across runs
+                             (3) coding CSP: best rule-respecting code set + margin -> flag for review
+        --evaluate.py--> exact match, code P/R/F1, fact accuracy, rule violations
+```
+
+| File | What it does |
+|---|---|
+| `extract_spine_levels.py` | Now also extracts PLIF, posterolateral fusion, interbody device, anterior plate, partial decompression; `--runs N` extracts each note N times |
+| `scripts/build_test_set.py` | Builds `data/test_set.csv` (44 lumbar/cervical notes) and the `data/labels.csv` template |
+| `data/expert_cases.csv` | 8 published coding examples with expert answers, as facts + codes |
+| `run_baselines.py keyword` | Baseline: regex/keywords on the procedure list, no LLM |
+| `baseline_llm_codes.py` | Baseline: ask the LLM for codes directly (`--candidates` gives it the code list) |
+| `run_baselines.py oracle` | Oracle: hand-labeled facts -> codes |
+| `run_pipeline.py` | The full method; flags for ablations (`--no-repair`, `--soft-rules`, `--first-run-only`) |
+| `evaluate.py` | Scores any of the above against `data/labels.csv` or `data/expert_cases.csv` |
+| `LABELING.md` | How to fill in `data/labels.csv` |
+
+Typical run:
+
+```bash
+python extract_spine_levels.py --input data/test_set.csv --runs 5 --output outputs/extractions.xlsx
+python run_pipeline.py --extractions outputs/extractions.xlsx --out outputs/pipeline.csv
+python run_baselines.py keyword --out outputs/keyword.csv
+python baseline_llm_codes.py --out outputs/llm_codes.csv
+for f in pipeline keyword llm_codes; do python evaluate.py --pred outputs/$f.csv --gold data/labels.csv; done
+```
+
+The CPT descriptors in `spinecode/codes.py` are short paraphrases; verify codes against a current CPT
+reference. Bone graft codes and modifiers are out of scope.
