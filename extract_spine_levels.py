@@ -17,11 +17,11 @@ import os
 import time
 from datetime import date, datetime
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
 import pandas as pd
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, BeforeValidator, Field, create_model
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE / ".env")
@@ -59,9 +59,28 @@ SpineLevel = Literal[
 ]
 Levels = list[SpineLevel]
 
+
+def _lenient_date(value):
+    """Missing-date placeholders become None instead of failing the whole note.
+
+    Open models asked for an optional date sometimes fill '0000-01-01' or today's date
+    when the note has none. The date is not used for coding, so a bad one should not
+    cost us the other 34 fields.
+    """
+    if value in (None, ""):
+        return None
+    try:
+        d = value if isinstance(value, date) else date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
+    return d if date(1950, 1, 1) <= d < date.today() else None
+
+
+OperationDate = Annotated[Optional[date], BeforeValidator(_lenient_date)]
+
 # (output field, type, prompt variable) -- order here = column order in the sheet
 FIELDS = [
-    ("DateOfOperation", Optional[date], "operation_date_desc"),
+    ("DateOfOperation", OperationDate, "operation_date_desc"),
     ("UnplannedTakeback", YesNo, "unplanned_takeback_desc"),
     ("DxInfection", YesNo, "dx_infection_desc"),
     ("DxTumor", YesNo, "dx_tumor_desc"),
@@ -143,6 +162,26 @@ def _make_client():
 CLIENT = None  # created in main(), after --help has had a chance to run
 
 
+def _field_definitions() -> str:
+    """Field name -> description, spelled out in the prompt.
+
+    Anthropic and OpenAI show the schema's field descriptions to the model. OpenAI-compatible
+    servers like the CS221 proxy (Together) and LM Studio only constrain the JSON shape, so the
+    model would see bare field names and guess what TLIF, CDA or Durotomy should hold.
+    """
+    lines = [f"- {name}: {PROMPTS[var]}" for name, _, var in FIELDS]
+    return (
+        "\n\nFIELD DEFINITIONS. Fill every field by its definition below. A level list holds only "
+        "levels where that specific procedure was done, as stated in the note; leave it empty "
+        "([]) when the procedure was not done. Never copy one field's levels into another field "
+        "without evidence for that procedure.\n" + "\n".join(lines)
+    )
+
+
+def _system_prompt() -> str:
+    return SYSTEM_PROMPT + (_field_definitions() if PROVIDER in ("cs221", "local") else "")
+
+
 def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
     """Return (parsed SpineProcedures, input tokens, output tokens)."""
     if PROVIDER == "anthropic":
@@ -170,7 +209,7 @@ def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
             completion = CLIENT.chat.completions.parse(
                 model=MODEL,
                 messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": _system_prompt()},
                     {"role": "user", "content": op_note},
                 ],
                 response_format=SpineProcedures,
