@@ -31,7 +31,9 @@ DEFAULT_MODELS = {
     "anthropic": "claude-opus-5-5",
     "openai": "gpt-5",
     "local": "openai/gpt-oss-20b",  # whatever model is loaded in LM Studio
+    "cs221": "openai/gpt-oss-120b",  # CS221 course proxy (Together AI models, $60 group cap)
 }
+CS221_BASE_URL = "https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1"
 MODEL = os.getenv("LLM_MODEL") or DEFAULT_MODELS.get(PROVIDER, "")
 
 
@@ -124,6 +126,10 @@ def _make_client():
         _require_key("OPENAI_API_KEY")
         from openai import OpenAI
         return OpenAI()  # reads OPENAI_API_KEY
+    if PROVIDER == "cs221":
+        _require_key("CS221_API_KEY")
+        from openai import OpenAI
+        return OpenAI(base_url=CS221_BASE_URL, api_key=os.environ["CS221_API_KEY"], timeout=600)
     if PROVIDER == "local":
         from openai import OpenAI
         return OpenAI(
@@ -131,7 +137,7 @@ def _make_client():
             api_key="lm-studio",  # LM Studio ignores the key
             timeout=600,
         )
-    raise SystemExit(f"Unknown LLM_PROVIDER={PROVIDER!r}; use anthropic, openai, or local.")
+    raise SystemExit(f"Unknown LLM_PROVIDER={PROVIDER!r}; use anthropic, openai, local, or cs221.")
 
 
 CLIENT = None  # created in main(), after --help has had a chance to run
@@ -170,6 +176,8 @@ def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
                 response_format=SpineProcedures,
                 **({"temperature": 0.0 if attempt == 0 else 0.5, "seed": 8 + attempt,
                     "max_tokens": 4096} if PROVIDER == "local" else {}),
+                # cap output so a runaway generation can't eat the course budget
+                **({"max_tokens": 4096} if PROVIDER == "cs221" else {}),
             )
             break
         except LengthFinishReasonError:
