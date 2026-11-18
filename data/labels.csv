@@ -1,45 +1,45 @@
 uid,sample_name,posterior_interbody,posterolateral,anterior_interbody,acdf,decompression_full,decompression_partial,interbody_device,posterior_instrumented,anterior_plate,gold_codes,labeler,confidence,notes
-mts-0234,Transpedicular Decompression,,,,,,,,,,,,,
-mts-0277,TLIF,,,,,,,,,,,,,
-mts-0569,Lumbar Laminotomy & Discectomy,,,,,,,,,,,,,
-mts-0571,Lumbar Re-exploration,,,,,,,,,,,,,
-mts-0573,Lumbar Laminectomy & Discectomy,,,,,,,,,,,,,
-mts-0575,Lumbar Laminectomy,,,,,,,,,,,,,
-mts-0576,Lumbar Discectomy - Microscopic,,,,,,,,,,,,,
-mts-0652,"Laminotomy, Facetectomy & Foraminotomy",,,,,,,,,,,,,
-mts-0655,Laminectomy & Foraminotomy Revision,,,,,,,,,,,,,
-mts-0659,Laminectomy & Foraminotomy & Cervical Fusion,,,,,,,,,,,,,
-mts-0662,Laminectomy & Facetectomy,,,,,,,,,,,,,
-mts-0670,Laminectomy & Discectomy & Facetectomy,,,,,,,,,,,,,
-mts-0731,Hemilaminotomy & Foraminotomy,,,,,,,,,,,,,
-mts-0807,Facetectomy & Foraminotomy,,,,,,,,,,,,,
-mts-0894,Diskectomy & Fusion,,,,,,,,,,,,,
-mts-0897,"Discectomy, Osteophytectomy, & Foraminotomy",,,,,,,,,,,,,
-mts-0899,Diskectomy,,,,,,,,,,,,,
-mts-1234,Anterior Cervical Discectomy & Interbody Fusion - 3,,,,,,,,,,,,,
-mts-1235,Anterior Cervical Discectomy & Interbody Fusion - 2,,,,,,,,,,,,,
-mts-1236,Anterior Lumbar Fusion,,,,,,,,,,,,,
-mts-1238,Anterior Cervical Discectomy & Fusion - 8,,,,,,,,,,,,,
-mts-1239,Anterior Cervical Discectomy & Osteophytectomy,,,,,,,,,,,,,
-mts-1240,Anterior Cervical Discectomy & Interbody Fusion,,,,,,,,,,,,,
-mts-1241,Anterior Cervical Discectomy & Fusion - 7,,,,,,,,,,,,,
-mts-1242,Anterior Cervical Discectomy & Interbody Fusion - 1,,,,,,,,,,,,,
-mts-1243,Anterior Cervical Discectomy & Fusion - 9,,,,,,,,,,,,,
-mts-1244,Anterior Cervical Discectomy & Fusion - 6,,,,,,,,,,,,,
-mts-1245,Anterior Cervical Discectomy & Fusion,,,,,,,,,,,,,
-mts-1246,Anterior Cervical Discectomy & Fusion - 5,,,,,,,,,,,,,
-mts-1247,Anterior Cervical Discectomy & Fusion - 4,,,,,,,,,,,,,
-mts-1248,Anterior Cervical Discectomy & Fusion - 3,,,,,,,,,,,,,
-mts-1249,Anterior Cervical Discectomy & Fusion - 2,,,,,,,,,,,,,
-mts-1250,Anterior Cervical Discectomy & Decompression,,,,,,,,,,,,,
-mts-1251,Anterior Cervical Discectomy & Decompression - 1,,,,,,,,,,,,,
-mts-1252,Anterior Cervical Discectomy & Fusion - 1,,,,,,,,,,,,,
-mts-1253,Anterior Cervical Discectomy & Arthrodesis - 2,,,,,,,,,,,,,
-mts-1254,Anterior Cervical Discectomy - 2,,,,,,,,,,,,,
-mts-1255,Anterior Cervical Discectomy & Arthrodesis,,,,,,,,,,,,,
-mts-1256,Anterior Cervical Decompression,,,,,,,,,,,,,
-mts-1257,Anterior Cervical Discectomy & Arthrodesis - 1,,,,,,,,,,,,,
-mts-1258,Anterior Cervical Discectomy - 1,,,,,,,,,,,,,
-mts-1259,Anterior Cervical Discectomy - 4,,,,,,,,,,,,,
-mts-1260,Anterior Cervical Discectomy - 3,,,,,,,,,,,,,
-mts-1261,Anterior Cervical Discectomy,,,,,,,,,,,,,
+mts-0234,Transpedicular Decompression,,,,,,L3-L4,,,,63056,claude-draft,medium,outside code set: transpedicular / far-lateral foraminal discectomy is 63056; 63030 if coded as a laminotomy
+mts-0277,TLIF,L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,L4 | L5 | S1,,22633; 22634; 22842; 22853 x2,claude-draft,high,TLIF approach laminotomy/facetectomy recorded as partial decompression (bundled); Capstone spacers; BMP and autograft out of scope
+mts-0569,Lumbar Laminotomy & Discectomy,,,,,,L5-S1,,,,63030,claude-draft,high,
+mts-0571,Lumbar Re-exploration,L4-L5 | L5-S1,L1-L2 | L3-L4 | L4-L5 | L5-S1,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,T11 | T12 | L1 | L2 | L3 | L4 | L5 | S1,,22633; 22634; 22614 x2; 22843; 22853 x2,claude-draft,low,"revision: removal of a fractured T11-L2 plate and a new T11-S1 plate; revision codes outside code set (22830 exploration of fusion, 22850 removal, 22849 reinsertion) and coders may report 22849 instead of 22843; bilateral hemilaminectomies at the PLIF levels labeled partial (bundled); Capstone spacers"
+mts-0573,Lumbar Laminectomy & Discectomy,,,,,,L5-S1,,,,63030,claude-draft,high,myelogram injection out of scope
+mts-0575,Lumbar Laminectomy,,,,,L3-L4 | L4-L5 | L5-S1,,,,,63047; 63048 x2,claude-draft,high,lumbar-only operation (ACDF was the day before and is not in this note); incidental dural repair not separately coded
+mts-0576,Lumbar Discectomy - Microscopic,,,,,,L5-S1,,,,63030,claude-draft,high,
+mts-0652,"Laminotomy, Facetectomy & Foraminotomy",,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,,L4 | L5 | S1,,22612; 22614; 22842; 63030; 63035,claude-draft,medium,"laminotomies/medial facetectomies/foraminotomies at posterolateral-only levels, billed per CodingConfig default; transpedicular root decompression could be argued as 63056; procedure list says left-sided screws, body says right (laterality does not change codes)"
+mts-0655,Laminectomy & Foraminotomy Revision,L4-L5,L4-L5 | L5-S1,,,L3-L4 | L4-L5 | L5-S1,,L4-L5,L4 | L5 | S1,,22633; 22614; 22842; 22853; 63047; 63048,claude-draft,medium,PLIF L4-L5 with carbon fiber cages; posterolateral L4-S1; revision decompression L3-S1 (prior laminectomy only at L4-L5 which is bundled); L5-S1 decompression billed at posterolateral-only level per CodingConfig default
+mts-0659,Laminectomy & Foraminotomy & Cervical Fusion,,C4-C5,,,,C4-C5 | C5-C6,,C4 | C5,,22600; 22840; 63020; 63035,claude-draft,medium,"note says 'laminectomy' but it is a left-sided partial lamina removal with foraminotomies, labeled partial; 63045/63048 if read as laminectomy; Songer spinous-process wire = 22840; iliac graft out of scope"
+mts-0662,Laminectomy & Facetectomy,,L4-L5 | L5-S1,,,L3-L4 | L4-L5,,,L4 | L5 | S1,,22612; 22614; 22842; 63047; 63048,claude-draft,medium,"single-bone laminectomies mapped: L3 laminectomy+facetectomy -> L3-L4 (note names the level), L4 complete laminectomy -> L4-L5 (postop dx); extension of the prior L5 laminectomy not counted; L4-L5 decompression billed at posterolateral-only level per CodingConfig default; dural repair (63707) outside code set"
+mts-0670,Laminectomy & Discectomy & Facetectomy,L5-S1,,,,L5-S1,,L5-S1,,,22630; 22853,claude-draft,low,"first surgeon's note only: posterolateral fusion and L4-S1 pedicle screws are 'dictated by Dr. X' separately, so not labeled here; interbody 'BMP 8 mm graft' counted as interbody device per LABELING.md; revision laminectomy bundled into the interbody code"
+mts-0731,Hemilaminotomy & Foraminotomy,,,,,,C5-C6,,,,63020,claude-draft,high,
+mts-0807,Facetectomy & Foraminotomy,,,,,C3-C4 | C4-C5 | C5-C6 | C6-C7,,,,,63045; 63048 x3,claude-draft,medium,revision total laminectomy C3-C6 with facetectomy/foraminotomy C3-C7; dural repair and scar excision not separately coded
+mts-0894,Diskectomy & Fusion,,,L4-L5 | L5-S1,,,,,,,22558; 22585,claude-draft,low,"approach surgeon's note: discectomy and fusion 'separately dictated', so device and instrumentation unknown; co-surgeon would bill these with modifier 62 (dropped)"
+mts-0897,"Discectomy, Osteophytectomy, & Foraminotomy",,,,C3-C4 | C4-C5 | C5-C6,,,C3-C4 | C4-C5 | C5-C6,,C3 | C4 | C5 | C6,22551; 22552 x2; 22846; 22853 x3,claude-draft,medium,allograft spacer (machined cadaveric) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-0899,Diskectomy,,,,,,L4-L5,,,,63042,claude-draft,high,outside code set: redo discectomy through scar is re-exploration 63042; 63030 if coded as first-time laminotomy
+mts-1234,Anterior Cervical Discectomy & Interbody Fusion - 3,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,high,note is the procedure list only (body truncated); Bengal cage; source printed pre-2011 codes
+mts-1235,Anterior Cervical Discectomy & Interbody Fusion - 2,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,high,Bengal cage; source printed pre-2011 codes
+mts-1236,Anterior Lumbar Fusion,,,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,,L4 | L5 | S1,22558; 22585; 22845; 22853 x2,claude-draft,high,PEEK spacers; anterior plate L4-S1; structural autograft from L5 body and BMP out of scope
+mts-1238,Anterior Cervical Discectomy & Fusion - 8,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,allograft spacer (Cornerstone) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1239,Anterior Cervical Discectomy & Osteophytectomy,,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,C5 | C6 | C7,22551; 22552; 22845; 22853 x2,claude-draft,medium,allograft spacer (pre-machined corticocancellous) counted as interbody device per LABELING.md; source billed it as 22851; verify 22853 vs 20931
+mts-1240,Anterior Cervical Discectomy & Interbody Fusion,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,high,PEEK implant
+mts-1241,Anterior Cervical Discectomy & Fusion - 7,,,,C4-C5 | C5-C6,,,C4-C5 | C5-C6,,C4 | C5 | C6,22551; 22552; 22845; 22853 x2,claude-draft,high,Medtronic cages
+mts-1242,Anterior Cervical Discectomy & Interbody Fusion - 1,,,,C4-C5 | C5-C6 | C6-C7,,,C4-C5 | C5-C6 | C6-C7,,C4 | C5 | C6 | C7,22551; 22552 x2; 22846; 22853 x3,claude-draft,high,source printed pre-2011 codes (63075/22554/22851); modernized
+mts-1243,Anterior Cervical Discectomy & Fusion - 9,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,allograft spacer (bone bank corticocancellous plug) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1244,Anterior Cervical Discectomy & Fusion - 6,,,,C7-T1,,,C7-T1,,C7 | T1,22551; 22845; 22853,claude-draft,medium,allograft spacer (Synthes corticocancellous) that the surgeon lists as an 'intervertebral device'; counted per LABELING.md; verify 22853 vs 20931
+mts-1245,Anterior Cervical Discectomy & Fusion,,,,C3-C4 | C4-C5,,,C3-C4 | C4-C5,,C3 | C4 | C5,22551; 22552; 22845; 22853 x2,claude-draft,medium,allograft spacer (corticocancellous) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1246,Anterior Cervical Discectomy & Fusion - 5,,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,C5 | C6 | C7,22551; 22552; 22845; 22853 x2,claude-draft,high,source printed pre-2011 codes; modernized
+mts-1247,Anterior Cervical Discectomy & Fusion - 4,,,,C3-C4,,,C3-C4,,C3 | C4,22551; 22845; 22853,claude-draft,high,PEEK implant
+mts-1248,Anterior Cervical Discectomy & Fusion - 3,,,,C3-C4 | C4-C5,,,C3-C4 | C4-C5,,C3 | C4 | C5,22551; 22552; 22845; 22853 x2,claude-draft,medium,"allograft spacer counted as interbody device per LABELING.md, BUT the surgeon coded the allograft as 20931 (no device code): evidence for flipping the convention"
+mts-1249,Anterior Cervical Discectomy & Fusion - 2,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,allograft spacer (corticocancellous) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1250,Anterior Cervical Discectomy & Decompression,,,,C6-C7,,,C6-C7,,C6 | C7,22551; 22845; 22853,claude-draft,high,PEEK implant
+mts-1251,Anterior Cervical Discectomy & Decompression - 1,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,allograft spacer (8 mm allograft) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1252,Anterior Cervical Discectomy & Fusion - 1,,,,C2-C3 | C3-C4,,,C2-C3 | C3-C4,,C2 | C3 | C4,22551; 22552; 22845; 22853 x2; 22855,claude-draft,low,"graft type not stated (counted as interbody device per LABELING.md); removal of old anterior plate C4-C5 is 22855, outside code set"
+mts-1253,Anterior Cervical Discectomy & Arthrodesis - 2,,,,C4-C5,,,C4-C5,,C4 | C5,22551; 22845; 22853,claude-draft,medium,allograft spacer (corticocancellous ACF spacer) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1254,Anterior Cervical Discectomy - 2,,,,,,,,,,22856,claude-draft,high,outside code set: cervical disc arthroplasty (no fusion); discharge-summary style note with little operative detail
+mts-1255,Anterior Cervical Discectomy & Arthrodesis,,,,C4-C5 | C5-C6,,,C4-C5 | C5-C6,,C4 | C5 | C6,22551; 22552; 22845; 22853 x2,claude-draft,medium,allograft spacer (machined bone) counted as interbody device per LABELING.md; partial C5 corpectomy treated as part of the discectomies (63081 only if at least half the body was removed)
+mts-1256,Anterior Cervical Decompression,,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,C5 | C6 | C7,22551; 22552; 22845; 22853 x2,claude-draft,medium,"allograft spacer (machined) counted as interbody device per LABELING.md; the note also lists 'allograft, structural' (20931); verify 22853 vs 20931"
+mts-1257,Anterior Cervical Discectomy & Arthrodesis - 1,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,allograft spacer (machined bone) counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1258,Anterior Cervical Discectomy - 1,,,,C3-C4,,,C3-C4,,C3 | C4,22551; 22845; 22853,claude-draft,medium,allograft spacer (fibular) counted as interbody device per LABELING.md; verify 22853 vs 20931; local autograft out of scope
+mts-1259,Anterior Cervical Discectomy - 4,,,,C5-C6,,,C5-C6,,C5 | C6,22551; 22845; 22853,claude-draft,medium,fusion not named but allograft plus plate imply arthrodesis; allograft spacer counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1260,Anterior Cervical Discectomy - 3,,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,C5 | C6 | C7,22551; 22552; 22845; 22853 x2,claude-draft,medium,allograft spacer counted as interbody device per LABELING.md; verify 22853 vs 20931
+mts-1261,Anterior Cervical Discectomy,,,,C3-C4 | C4-C5 | C5-C6,,,C3-C4 | C4-C5 | C5-C6,,C3 | C4 | C5 | C6,22551; 22552 x2; 22846; 22853 x3,claude-draft,medium,allograft spacer (Synthes lordotic allograft) counted as interbody device per LABELING.md; BMP and local autograft out of scope

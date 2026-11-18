@@ -1,0 +1,6 @@
+uid,sample_name,posterior_interbody,posterolateral,anterior_interbody,acdf,decompression_full,decompression_partial,interbody_device,posterior_instrumented,anterior_plate,gold_codes,labeler,confidence,notes
+mts-0573,Lumbar Laminectomy & Discectomy,,,,,,,,,,,JR,,
+mts-0652,"Laminotomy, Facetectomy & Foraminotomy",,,,,,,,,,,JR,,
+mts-0655,Laminectomy & Foraminotomy Revision,,,,,,,,,,,JR,,
+mts-0659,Laminectomy & Foraminotomy & Cervical Fusion,,,,,,,,,,,JR,,
+mts-1255,Anterior Cervical Discectomy & Arthrodesis,,,,,,,,,,,JR,,
