@@ -17,11 +17,11 @@ import os
 import time
 from datetime import date, datetime
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
 import pandas as pd
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, BeforeValidator, Field, ValidationError, create_model
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE / ".env")
@@ -57,9 +57,22 @@ SpineLevel = Literal[
 ]
 Levels = list[SpineLevel]
 
+
+def _blank_bad_date(value):
+    """Some models write a placeholder like 0000-01-01 when no date is stated; treat it as blank."""
+    if isinstance(value, str):
+        try:
+            return date.fromisoformat(value.strip()) if value.strip() else None
+        except ValueError:
+            return None
+    return value
+
+
+OpDate = Annotated[Optional[date], BeforeValidator(_blank_bad_date)]
+
 # (output field, type, prompt variable) -- order here = column order in the sheet
 FIELDS = [
-    ("DateOfOperation", Optional[date], "operation_date_desc"),
+    ("DateOfOperation", OpDate, "operation_date_desc"),
     ("UnplannedTakeback", YesNo, "unplanned_takeback_desc"),
     ("DxInfection", YesNo, "dx_infection_desc"),
     ("DxTumor", YesNo, "dx_tumor_desc"),
@@ -151,14 +164,18 @@ def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
             raise RuntimeError("hit max_tokens before finishing the JSON")
         return response.parsed_output, response.usage.input_tokens, response.usage.output_tokens
 
-    # openai / local (OpenAI-compatible) -- retries help local models that loop
+    # openai / local (OpenAI-compatible) -- retries help local models that loop.
+    # Some OpenAI-compatible servers constrain output to the schema without showing
+    # the model the field descriptions, so spell them out in the system prompt too.
+    system_prompt = SYSTEM_PROMPT + "\n\nFIELD INSTRUCTIONS (use an empty list [] when a procedure was not performed):\n" + \
+        "\n".join(f"- {name}: {PROMPTS[var]}" for name, _, var in FIELDS)
     from openai import LengthFinishReasonError
     for attempt in range(3):
         try:
             completion = CLIENT.chat.completions.parse(
                 model=MODEL,
                 messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": system_prompt},
                     {"role": "user", "content": op_note},
                 ],
                 response_format=SpineProcedures,
@@ -166,10 +183,10 @@ def call_llm(op_note: str) -> tuple[BaseModel, int, int]:
                     "max_tokens": 4096} if PROVIDER == "local" else {}),
             )
             break
-        except LengthFinishReasonError:
+        except (LengthFinishReasonError, ValidationError) as exc:
             if attempt == 2:
                 raise
-            print(f"    hit the token cap (repetition loop?); retry {attempt + 1}/2")
+            print(f"    {type(exc).__name__} (malformed or runaway output); retry {attempt + 1}/2")
     message = completion.choices[0].message
     if message.refusal:
         raise RuntimeError(f"model refused: {message.refusal}")

@@ -58,6 +58,15 @@ OPENAI_API_KEY=sk-...your real key...
 ```
 LLM_PROVIDER=local
 ```
+**CS 221 course server** (OpenAI-compatible; key is in the course email, never commit it)
+```
+LLM_PROVIDER=openai
+OPENAI_BASE_URL=https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1
+OPENAI_API_KEY=sk-...course key...
+LLM_MODEL=deepseek-ai/DeepSeek-V4.1-Flash
+```
+`zai-org/GLM-5.3` also works. `openai/gpt-oss-120b` ran but gave poor per-procedure levels in testing.
+
 For local, also: open LM Studio → download a model (e.g. `openai/gpt-oss-20b`) → load it →
 **Developer** tab → **Start Server** (default `http://localhost:1234`). If you load a different model,
 set `LLM_MODEL=` to its exact name as shown in LM Studio.
