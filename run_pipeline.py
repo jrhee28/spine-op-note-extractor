@@ -7,6 +7,10 @@ Usage:
 
 Ablations:
     --no-repair          skip the consistency CSP
+    --no-bayes-net       deterministic vertebra -> interspace reading instead of the Bayes net
+    --learn-params data/labels.csv   learn the Bayes net's parameters from labeled notes; a labeled note
+                         is always processed with parameters learned from the OTHER notes (leave-one-out)
+    --front-decompressions   also count decompressions at levels reached only from the front (first version)
     --soft-rules 5       coding rules become soft (cost 5 nats) instead of hard
     --first-run-only     use one extractor run per note (no agreement-based confidence)
     --flag-margin 1.0    flag a note when the best and second-best code sets are this close
@@ -16,18 +20,21 @@ The output also has `rules_codes`: codes from the MAP facts with no coding CSP.
 """
 
 import argparse
+import json
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
 
 from spinecode.codes import CodingConfig, format_codes
+from spinecode.learn import add, fit, note_statistics
 from spinecode.pipeline import PipelineConfig, run_note
 
 
 def load(path: str) -> pd.DataFrame:
     df = pd.read_excel(path) if path.endswith((".xlsx", ".xls")) else pd.read_csv(path)
-    df = df.fillna("")
+    df = df.astype(object).fillna("")
     if "error" in df:
         failed = df["error"].astype(str).str.strip() != ""
         if failed.any():
@@ -43,6 +50,9 @@ def main():
     ap.add_argument("--extractions", required=True, help="extractor sheet (.xlsx or .csv), one row per run")
     ap.add_argument("--out", default="outputs/pipeline.csv")
     ap.add_argument("--no-repair", action="store_true")
+    ap.add_argument("--no-bayes-net", action="store_true")
+    ap.add_argument("--learn-params", default=None, metavar="LABELS_CSV")
+    ap.add_argument("--front-decompressions", action="store_true")
     ap.add_argument("--soft-rules", type=float, default=None)
     ap.add_argument("--first-run-only", action="store_true")
     ap.add_argument("--flag-margin", type=float, default=1.0)
@@ -51,22 +61,42 @@ def main():
 
     config = PipelineConfig(
         use_repair=not args.no_repair,
+        use_bayes_net=not args.no_bayes_net,
+        posterior_decompression_only=not args.front_decompressions,
         rule_weight=args.soft_rules if args.soft_rules is not None else math.inf,
         flag_margin=args.flag_margin,
         coding=CodingConfig(bill_decompression_at_posterolateral_levels=not args.no_bill_decompression_at_plf),
     )
     df = load(args.extractions)
-    rows = []
+    notes = {}
     for uid, group in df.groupby("uid", sort=False):
         runs = group.sort_values("run").to_dict("records")
-        if args.first_run_only:
-            runs = runs[:1]
+        notes[uid] = runs[:1] if args.first_run_only else runs
+
+    stats, total = {}, None
+    if args.learn_params:
+        gold = pd.read_csv(args.learn_params, dtype=str).fillna("")
+        gold = gold[gold["gold_codes"].str.strip() != ""].set_index("uid")
+        stats = {uid: note_statistics(notes[uid], gold.loc[uid], config) for uid in notes if uid in gold.index}
+        for s in stats.values():
+            total = s if total is None else add(total, s)
+        fusion, decompression = fit(total)
+        print(f"learned from {len(stats)} labeled notes (each note is scored with the other notes' parameters):")
+        print(f"  fusion         {fusion}")
+        print(f"  decompression  {decompression}")
+
+    rows = []
+    for uid, runs in notes.items():
+        if total is not None:
+            held_out = add(total, stats[uid], sign=-1) if uid in stats else total
+            config = replace(config, **dict(zip(("fusion_params", "decompression_params"), fit(held_out))))
         result = run_note(str(uid), runs, config)
         row = {"uid": uid, **result.facts.to_row()}
         row.update(
             codes=format_codes(result.codes),
             rules_codes=format_codes(result.rules_codes),
             margin=round(result.margin, 3) if math.isfinite(result.margin) else "inf",
+            fact_probs=json.dumps({k: {s: round(p, 3) for s, p in v.items()} for k, v in result.fact_probs.items()}),
             flagged=result.flagged,
             n_runs=result.n_runs,
             n_edits=result.n_edits,

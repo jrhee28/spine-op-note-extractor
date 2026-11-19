@@ -18,7 +18,7 @@ for human review: a small margin means two code sets are almost equally plausibl
 import math
 from collections import Counter
 
-from .codes import ADDON_PARENTS, EXCLUSIVE_GROUPS, INTERBODY_ARTHRODESIS, SINGLE_UNIT
+from .codes import ADDON_PARENTS, CODE_TABLE, EXCLUSIVE_GROUPS, INTERBODY_ARTHRODESIS, SINGLE_UNIT
 from .csp import WeightedCSP, solve
 
 EPS = 1e-3
@@ -61,3 +61,22 @@ def decide(marginals: dict, rule_weight: float = math.inf) -> tuple[Counter, flo
     best_cost, best = results[0]
     margin = results[1][0] - best_cost if len(results) > 1 else math.inf
     return Counter({c: u for c, u in best.items() if u > 0}), margin
+
+
+def repair_code_set(codes: Counter, confidence: float = 0.9) -> Counter:
+    """Hybrid: take a code set from any source (e.g. an LLM) and return the closest set that obeys the rules.
+
+    Each reported code is treated as evidence: the reported unit count gets probability `confidence`,
+    other counts get less the further they are from it. Codes outside the supported set are dropped.
+    The CSP can remove or resize codes; it cannot invent a code the source never mentioned.
+    """
+    marginals = {}
+    for code, units in codes.items():
+        if code not in CODE_TABLE or units <= 0:
+            continue
+        units = min(units, 1) if code in SINGLE_UNIT else units
+        marginals[code] = Counter({
+            u: confidence if u == units else (1 - confidence) * 0.5 ** abs(u - units)
+            for u in range(0, units + 2)
+        })
+    return decide(marginals)[0]

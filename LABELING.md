@@ -16,7 +16,7 @@ Leave a cell blank if it does not apply.
 | `acdf` | Cervical interspaces with an anterior discectomy AND fusion | `C5-C6 \| C6-C7` |
 | `decompression_full` | Interspaces with a laminectomy-type decompression | `L3-L4` |
 | `decompression_partial` | Interspaces with only a laminotomy, hemilaminotomy, foraminotomy or microdiscectomy | `L5-S1` |
-| `interbody_device` | Interspaces where a cage / spacer / structural interbody graft was placed | `L4-L5` |
+| `interbody_device` | Interspaces where a synthetic cage or spacer (PEEK, titanium, carbon fiber, mesh) was placed. Not bone: a structural or machined allograft spacer is a graft (20931, out of scope), not a device (22853) | `L4-L5` |
 | `posterior_instrumented` | Vertebrae with posterior screws, hooks or rods | `L4 \| L5 \| S1` |
 | `anterior_plate` | Vertebrae spanned by an anterior plate | `C5 \| C6 \| C7` |
 

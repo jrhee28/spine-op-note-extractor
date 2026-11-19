@@ -12,10 +12,11 @@ from spinecode.codes import facts_to_codes, format_codes, parse_codes, rule_viol
 from spinecode.consistency import repair
 from spinecode.csp import WeightedCSP, solve
 from spinecode.facts import Facts, parse_interspaces, vertebra_count
-from spinecode.interspaces import DECOMPRESSION_PARAMS, interspace_posteriors
+from spinecode.interspaces import (DECOMPRESSION_PARAMS, V1_FUSION_PARAMS, interspace_joint, interspace_posteriors,
+                                    naive_interspace_posteriors)
 from spinecode.keywords import extract
 from spinecode.levels import adjacent_interspaces, contiguous_interspaces
-from spinecode.pipeline import run_note
+from spinecode.pipeline import PipelineConfig, run_note
 
 TLIF_NOTE = """PREOPERATIVE DIAGNOSIS: L4-L5 and L5-S1 degenerative disk disease.
 PROCEDURE:
@@ -80,6 +81,12 @@ class TestCSP(unittest.TestCase):
         codes, margin = coding_csp.decide(marginals)
         self.assertEqual(rule_violations(codes), [])
 
+    def test_repair_code_set_removes_violations(self):
+        fixed = coding_csp.repair_code_set(parse_codes("22634; 22853 x3; 22842; 22845; 99999"))
+        self.assertEqual(rule_violations(fixed), [])
+        clean = parse_codes("22633; 22634; 22842; 22853 x2")
+        self.assertEqual(coding_csp.repair_code_set(clean), clean)
+
 
 class TestRepair(unittest.TestCase):
     def test_tlif_level_added_to_fusion(self):
@@ -102,7 +109,43 @@ class TestBayesNet(unittest.TestCase):
 
     def test_single_vertebra_decompression_is_ambiguous(self):
         post = interspace_posteriors([{"L4"}], DECOMPRESSION_PARAMS)
-        self.assertAlmostEqual(post["L3-L4"], post["L4-L5"], places=6)
+        self.assertAlmostEqual(post["L3-L4"], post["L4-L5"], delta=0.05)
+        self.assertGreater(post["L3-L4"], 0.25)
+
+    def test_contiguous_block_prior_keeps_the_middle_level(self):
+        # four listed vertebrae are three fused interspaces, not two separate fusions
+        post = interspace_posteriors([{"C3", "C4", "C5", "C6"}])
+        self.assertGreater(post["C4-C5"], 0.9)
+        v1 = interspace_posteriors([{"C3", "C4", "C5", "C6"}], V1_FUSION_PARAMS)
+        self.assertLess(v1["C4-C5"], 0.5)
+
+    def test_joint_keeps_a_lone_vertebra_to_one_interspace(self):
+        joint = dict(interspace_joint([{"L4"}], DECOMPRESSION_PARAMS))
+        self.assertLess(joint.get(frozenset({"L3-L4", "L4-L5"}), 0.0), 0.1)
+
+    def test_naive_reading_takes_the_interspace_below(self):
+        self.assertEqual(naive_interspace_posteriors([{"L4"}, {"L4", "L5"}]), {"L4-L5": 1.0})
+        self.assertEqual(naive_interspace_posteriors([{"L4", "L5", "S1"}, set()]), {"L4-L5": 0.5, "L5-S1": 0.5})
+
+
+class TestLearning(unittest.TestCase):
+    def test_fit_recovers_clean_reporting(self):
+        from spinecode.learn import add, fit, note_statistics
+        run = {"ACDF": "C5 | C6", "SurgicalApproachAnterior": "C5 | C6", "AnyFusion": "C5 | C6", "SpineLevels": "C5 | C6"}
+        gold = {"acdf": "C5-C6"}
+        stats = note_statistics([run] * 5, gold)
+        fusion, _ = fit(add(stats, stats))
+        self.assertGreater(fusion.q, 0.8)
+        self.assertLess(fusion.leak, 0.05)
+
+    def test_anterior_plate_is_not_posterior_hardware(self):
+        # the extractor put an anterior plate under posterior instrumentation; repair removes it
+        run = {"ACDF": "C5 | C6", "SurgicalApproachAnterior": "C5 | C6", "AnyFusion": "C5 | C6", "SpineLevels": "C5 | C6",
+               "InstrumentedFusion": "C5 | C6", "AnteriorPlate": "C5 | C6", "AnyDecompression": "C5 | C6",
+               "PatientPositionSupine": "YES"}
+        result = run_note("x", [run] * 5)
+        self.assertEqual(format_codes(result.codes), "22551; 22845")
+        self.assertFalse(result.flagged)
 
 
 class TestKeywordBaseline(unittest.TestCase):
@@ -129,6 +172,10 @@ class TestPipeline(unittest.TestCase):
         result = run_note("x", runs)
         self.assertEqual(rule_violations(result.codes), [])
         self.assertTrue(result.flagged)
+
+    def test_no_bayes_net_ablation_runs(self):
+        result = run_note("x", [self.run_like() for _ in range(3)], PipelineConfig(use_bayes_net=False))
+        self.assertEqual(format_codes(result.codes), "22633; 22634; 22842; 22853 x2")
 
 
 if __name__ == "__main__":

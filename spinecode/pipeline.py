@@ -2,7 +2,7 @@
 
     runs (rows from extract_spine_levels.py --runs N)
       -> consistency.repair() on each run                  (stage 1, CSP)
-      -> interspace_posteriors() per field across runs     (stage 2, Bayes net)
+      -> interspace_joint() per field, per run             (stage 2, Bayes net)
       -> sample fact worlds (bootstrap over runs + Bayes-net ambiguity), map each to codes
       -> coding_csp.decide() on the code marginals          (stage 3, CSP)
       -> codes + margin; flag for review if margin is small
@@ -17,11 +17,13 @@ from . import coding_csp
 from .codes import CodingConfig, facts_to_codes
 from .consistency import repair
 from .facts import Facts
-from .interspaces import DECOMPRESSION_PARAMS, FUSION_PARAMS, interspace_posteriors
+from .interspaces import (DECOMPRESSION_PARAMS, FUSION_PARAMS, NoisyOrParams, interspace_joint,
+                          interspace_posteriors, naive_interspace_posteriors, naive_interspace_set, sample_joint)
 from .levels import parse_levels
 
 FUSION_FIELDS = ["TLIF", "PLIF", "PosterolateralFusion", "ALIF", "XLIF", "ACDF", "InterbodyDevice"]
 DECOMPRESSION_FIELDS = ["AnyDecompression", "PartialDecompression"]
+VERTEBRA_FIELDS = ["InstrumentedFusion", "AnteriorPlate"]
 
 
 @dataclass
@@ -29,8 +31,14 @@ class PipelineConfig:
     n_worlds: int = 300
     seed: int = 221
     use_repair: bool = True          # ablation: skip stage 1
+    use_bayes_net: bool = True       # ablation: deterministic vertebra -> interspace reading instead of stage 2
     rule_weight: float = math.inf    # ablation: soft rules (e.g. 5.0) instead of hard
     flag_margin: float = 1.0         # flag when best and second-best code sets are this close (nats)
+    # The decompression codes (630xx) are posterior codes. A level reached only from the front
+    # (an ACDF's discectomy) is a decompression to the extractor but not a laminectomy to the coder.
+    posterior_decompression_only: bool = True
+    fusion_params: NoisyOrParams = field(default_factory=lambda: FUSION_PARAMS)
+    decompression_params: NoisyOrParams = field(default_factory=lambda: DECOMPRESSION_PARAMS)
     coding: CodingConfig = field(default_factory=CodingConfig)
 
 
@@ -46,6 +54,16 @@ class NoteResult:
     n_runs: int
     n_edits: int                      # total stage-1 repairs across runs
     edits: list
+
+
+def field_levels(run: dict, name: str, config: PipelineConfig = PipelineConfig()) -> set:
+    """The vertebrae one run lists for a field, after dropping front-only levels from decompressions."""
+    levels = parse_levels(run.get(name, ""))
+    if name in DECOMPRESSION_FIELDS and config.posterior_decompression_only:
+        front_only = (parse_levels(run.get("SurgicalApproachAnterior", ""))
+                      | parse_levels(run.get("SurgicalApproachLateral", ""))) - parse_levels(run.get("SurgicalApproachPosterior", ""))
+        levels = levels - front_only
+    return levels
 
 
 def _union(*probs: dict) -> dict:
@@ -72,31 +90,29 @@ def _facts_from_fields(post: dict) -> dict:
     }
 
 
-def _field_posteriors(field_runs: dict) -> dict:
-    post = {f: interspace_posteriors(field_runs[f], FUSION_PARAMS) for f in FUSION_FIELDS}
-    post.update({f: interspace_posteriors(field_runs[f], DECOMPRESSION_PARAMS) for f in DECOMPRESSION_FIELDS})
-    return post
+def _params(name: str, config: PipelineConfig) -> NoisyOrParams:
+    return config.decompression_params if name in DECOMPRESSION_FIELDS else config.fusion_params
 
 
-def fact_probabilities(runs: list[dict]) -> tuple[dict, dict, list]:
-    """Returns (fact probabilities pooled over all runs, vertebra-fact lists per run,
-    fact probabilities for each run on its own). The per-run version is what worlds are
-    sampled from, so facts that one run reports together stay together."""
-    field_runs = defaultdict(list)
-    for run in runs:
-        for f in FUSION_FIELDS + DECOMPRESSION_FIELDS + ["InstrumentedFusion", "AnteriorPlate"]:
-            field_runs[f].append(parse_levels(run.get(f, "")))
-
-    pooled = _facts_from_fields(_field_posteriors(field_runs))
-    per_run = [
-        _facts_from_fields(_field_posteriors({f: [field_runs[f][r]] for f in field_runs}))
-        for r in range(len(runs))
-    ]
+def fact_probabilities(runs: list[dict], config: PipelineConfig = PipelineConfig()) -> tuple[dict, dict, list]:
+    """Returns (fact probabilities pooled over all runs, vertebra-fact lists per run, and for each
+    run the posterior over interspace SETS for every field). Worlds are sampled from the per-run
+    version, so facts that one run reports together stay together."""
+    field_runs = {f: [field_levels(run, f, config) for run in runs]
+                  for f in FUSION_FIELDS + DECOMPRESSION_FIELDS + VERTEBRA_FIELDS}
+    names = FUSION_FIELDS + DECOMPRESSION_FIELDS
+    if config.use_bayes_net:
+        pooled = {f: interspace_posteriors(field_runs[f], _params(f, config)) for f in names}
+        per_run = [{f: interspace_joint([field_runs[f][r]], _params(f, config)) for f in names}
+                   for r in range(len(runs))]
+    else:
+        pooled = {f: naive_interspace_posteriors(field_runs[f]) for f in names}
+        per_run = [{f: [(naive_interspace_set(field_runs[f][r]), 1.0)] for f in names} for r in range(len(runs))]
     vertebra_samples = {
         "posterior_instrumented": field_runs["InstrumentedFusion"],
         "anterior_plate": field_runs["AnteriorPlate"],
     }
-    return pooled, vertebra_samples, per_run
+    return _facts_from_fields(pooled), vertebra_samples, per_run
 
 
 def map_facts(probs: dict, vertebra_samples: dict) -> Facts:
@@ -108,18 +124,34 @@ def map_facts(probs: dict, vertebra_samples: dict) -> Facts:
     return facts
 
 
+def sample_world(joints: dict, u_fusion: float, u_decompression: float) -> Facts:
+    """One plausible set of facts from one run's joint posteriors. Every fusion field shares one
+    uniform draw and both decompression fields share another, so fields that list the same
+    vertebrae land on the same interspaces."""
+    draw = lambda name: sample_joint(joints[name], u_decompression if name in DECOMPRESSION_FIELDS else u_fusion)
+    partial = draw("PartialDecompression")
+    return Facts(
+        posterior_interbody=set(draw("TLIF") | draw("PLIF")),
+        posterolateral=set(draw("PosterolateralFusion")),
+        anterior_interbody=set(draw("ALIF") | draw("XLIF")),
+        acdf=set(draw("ACDF")),
+        decompression_full=set(draw("AnyDecompression") - partial),
+        decompression_partial=set(partial),
+        interbody_device=set(draw("InterbodyDevice")),
+    )
+
+
 def code_marginals(per_run: list, vertebra_samples: dict, config: PipelineConfig) -> dict:
     """Sample fact worlds and tally code units. Each world first picks one extractor run
-    (a bootstrap over runs, which keeps that run's facts correlated), then samples each
-    interspace from that run's Bayes-net posterior (which carries the vertebra -> interspace
-    ambiguity)."""
+    (a bootstrap over runs, which keeps that run's facts correlated), then draws that run's
+    interspaces from the Bayes-net joint (which carries the vertebra -> interspace ambiguity)."""
     rng = random.Random(config.seed)
     tallies = defaultdict(Counter)
     seen = set()
     worlds = []
     for _ in range(config.n_worlds):
         r = rng.randrange(len(per_run))
-        facts = Facts(**{k: {s for s, p in v.items() if rng.random() < p} for k, v in per_run[r].items()})
+        facts = sample_world(per_run[r], rng.random(), rng.random())
         for k, samples in vertebra_samples.items():
             setattr(facts, k, set(samples[r]) if samples else set())
         codes = facts_to_codes(facts, config.coding)
@@ -141,7 +173,7 @@ def run_note(uid: str, runs: list[dict], config: PipelineConfig = PipelineConfig
             edits.extend(f"run {i}: {e}" for e in run_edits)
         runs = repaired
 
-    probs, vertebra_samples, per_run = fact_probabilities(runs)
+    probs, vertebra_samples, per_run = fact_probabilities(runs, config)
     facts = map_facts(probs, vertebra_samples)
     marginals = code_marginals(per_run, vertebra_samples, config)
     codes, margin = coding_csp.decide(marginals, config.rule_weight)

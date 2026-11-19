@@ -195,7 +195,9 @@ op note --extract_spine_levels.py --runs 5--> 5 extractions per note
                              (2) Bayes net: vertebra lists -> interspace probabilities, across runs
                              (3) coding CSP: best rule-respecting code set + margin -> flag for review
         --evaluate.py--> exact match, code P/R/F1, fact accuracy, rule violations
+        --scripts/analyze_results.py--> results table, figures, calibration, error analysis
 ```
+
 
 | File | What it does |
 |---|---|
@@ -205,19 +207,24 @@ op note --extract_spine_levels.py --runs 5--> 5 extractions per note
 | `run_baselines.py keyword` | Baseline: regex/keywords on the procedure list, no LLM |
 | `baseline_llm_codes.py` | Baseline: ask the LLM for codes directly (`--candidates` gives it the code list) |
 | `run_baselines.py oracle` | Oracle: hand-labeled facts -> codes |
-| `run_pipeline.py` | The full method; flags for ablations (`--no-repair`, `--soft-rules`, `--first-run-only`) |
+| `run_pipeline.py` | The full method; `--learn-params data/labels.csv` learns the Bayes net parameters leave-one-note-out; flags for ablations (`--no-repair`, `--no-bayes-net`, `--soft-rules`, `--first-run-only`, `--front-decompressions`) |
+| `spinecode/learn.py` | Maximum-likelihood estimates of the Bayes net parameters from labeled notes |
+| `scripts/analyze_results.py` | Builds the results table, figures, calibration and error analysis in `results/` (local, gitignored) |
 | `evaluate.py` | Scores any of the above against `data/labels.csv` or `data/expert_cases.csv` |
 | `LABELING.md` | How to fill in `data/labels.csv` |
 
 Typical run:
 
 ```bash
-python extract_spine_levels.py --input data/test_set.csv --runs 5 --output outputs/extractions.xlsx
-python run_pipeline.py --extractions outputs/extractions.xlsx --out outputs/pipeline.csv
+python extract_spine_levels.py --input data/test_set.csv --runs 5 --workers 6 --output outputs/extractions.xlsx
+python run_pipeline.py --extractions outputs/extractions.xlsx --out outputs/pipeline.csv --learn-params data/labels.csv
 python run_baselines.py keyword --out outputs/keyword.csv
-python baseline_llm_codes.py --out outputs/llm_codes.csv
+python baseline_llm_codes.py --workers 8 --out outputs/llm_codes.csv
 for f in pipeline keyword llm_codes; do python evaluate.py --pred outputs/$f.csv --gold data/labels.csv; done
 ```
+
+To redo the analysis without new API calls, reuse a saved extraction sheet:
+`python run_pipeline.py --extractions outputs/extractions.xlsx --out outputs/pipeline.csv --learn-params data/labels.csv`, then `python scripts/analyze_results.py`.
 
 The CPT descriptors in `spinecode/codes.py` are short paraphrases; verify codes against a current CPT
 reference. Bone graft codes and modifiers are out of scope.

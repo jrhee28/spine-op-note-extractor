@@ -58,6 +58,8 @@ def ask(note: str, system: str) -> CodeSet:
         model=ex.MODEL,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": note}],
         response_format=CodeSet,
+        # cap output so a runaway generation can't eat the course budget
+        **({"max_tokens": 8000} if ex.PROVIDER == "cs221" else {}),
     )
     return completion.choices[0].message.parsed
 
@@ -68,6 +70,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--candidates", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--workers", type=int, default=1, help="send this many requests at once")
     args = ap.parse_args()
 
     ex.CLIENT = ex._make_client()
@@ -75,17 +78,26 @@ def main():
     if args.limit:
         notes = notes.head(args.limit)
     system = prompt(args.candidates)
-    rows = []
-    for i, (uid, note) in enumerate(zip(notes.iloc[:, 0], notes.iloc[:, 1]), start=1):
-        print(f"[{i}/{len(notes)}] {uid}")
+
+    def run_job(job):
+        i, (uid, note) = job
+        print(f"[{i}/{len(notes)}] {uid}", flush=True)
         try:
             result = ask(str(note), system)
             codes = Counter()
             for line in result.codes:
                 codes[line.code.strip()[:5]] += max(1, line.units)
-            rows.append({"uid": uid, "codes": format_codes(codes), "error": ""})
+            return {"uid": uid, "codes": format_codes(codes), "error": ""}
         except Exception as e:  # keep going; record the failure
-            rows.append({"uid": uid, "codes": "", "error": f"{type(e).__name__}: {e}"})
+            return {"uid": uid, "codes": "", "error": f"{type(e).__name__}: {e}"}
+
+    jobs = list(enumerate(zip(notes.iloc[:, 0], notes.iloc[:, 1]), start=1))
+    if args.workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(run_job, jobs))  # map keeps the input order
+    else:
+        rows = [run_job(job) for job in jobs]
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

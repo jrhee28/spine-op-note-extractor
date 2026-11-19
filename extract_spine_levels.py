@@ -5,7 +5,7 @@ note to the configured LLM with a structured-output schema, and writes one row
 per note to an Excel sheet.
 
 Provider and keys come from .env (copy .env.example -> .env):
-    LLM_PROVIDER = anthropic | openai | local
+    LLM_PROVIDER = anthropic | openai | local | cs221
 
 Usage:
     python extract_spine_levels.py                          # sample_op_notes.csv
@@ -254,6 +254,8 @@ def main():
     parser.add_argument("--runs", type=int, default=1,
                         help="extract each note N times (one row per run); agreement across runs is "
                              "used as a confidence signal by run_pipeline.py")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="send this many requests at once (default 1); the sheet keeps the same row order")
     args = parser.parse_args()
 
     global CLIENT
@@ -266,10 +268,11 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
 
     print(f"Provider: {PROVIDER}   Model: {MODEL}   Notes: {len(notes)}   Runs per note: {args.runs}")
-    rows = []
     jobs = [(uid, op_note, run) for uid, op_note in zip(notes.iloc[:, 0], notes.iloc[:, 1]) for run in range(args.runs)]
-    for i, (uid, op_note, run) in enumerate(jobs, start=1):
-        print(f"[{i}/{len(jobs)}] uid={uid} run={run}")
+
+    def run_job(job):
+        i, (uid, op_note, run) = job
+        print(f"[{i}/{len(jobs)}] uid={uid} run={run}", flush=True)
         row = {"uid": uid, "run": run}
         start = time.time()
         try:
@@ -277,10 +280,18 @@ def main():
             row.update(to_row(result))
             row.update(error="", tokens_in=tokens_in, tokens_out=tokens_out)
         except Exception as e:  # keep going; the failure is recorded in the sheet
-            print(f"    FAILED: {type(e).__name__}: {str(e)[:200]}")
+            print(f"    FAILED uid={uid} run={run}: {type(e).__name__}: {str(e)[:200]}", flush=True)
             row.update(error=f"{type(e).__name__}: {e}")
         row.update(seconds=round(time.time() - start, 2), provider=PROVIDER, model=MODEL)
-        rows.append(row)
+        return row
+
+    numbered = list(enumerate(jobs, start=1))
+    if args.workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(run_job, numbered))  # map keeps the input order
+    else:
+        rows = [run_job(job) for job in numbered]
 
     columns = ["uid", "run"] + [name for name, _, _ in FIELDS] + ["error", "seconds", "tokens_in", "tokens_out", "provider", "model"]
     df = pd.DataFrame(rows).reindex(columns=columns)

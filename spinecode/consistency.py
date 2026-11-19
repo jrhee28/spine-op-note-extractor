@@ -54,9 +54,14 @@ REGION_LIMITS = {"TLIF": LUMBAR_OK, "PLIF": LUMBAR_OK, "ALIF": LUMBAR_OK, "XLIF"
 
 # Cost of changing the extractor's answer for a field: specific procedure fields are trusted
 # more than broad summary fields, so contradictions are fixed in the broad field first.
+# The approach is the exception among the broad fields. Every note states it outright
+# ("supine", "anterior neck incision"), so it outranks the hardware and graft fields (2.0):
+# an anterior plate reported as posterior instrumentation is removed, where the first version
+# (approach = 1.0) kept it and invented a posterior approach to match. Named techniques
+# (TLIF, ACDF = 3.0) still outrank the approach.
 RELIABILITY = {
     "SpineLevels": 0.5, "AnyFusion": 1.0, "AnyDecompression": 1.0,
-    "SurgicalApproachPosterior": 1.0, "SurgicalApproachLateral": 1.0, "SurgicalApproachAnterior": 1.0,
+    "SurgicalApproachPosterior": 2.5, "SurgicalApproachLateral": 2.5, "SurgicalApproachAnterior": 2.5,
     "TLIF": 3.0, "PLIF": 3.0, "ALIF": 3.0, "XLIF": 3.0, "ACDF": 3.0,
     "PosterolateralFusion": 2.0, "InstrumentedFusion": 2.0, "InterbodyDevice": 2.0, "AnteriorPlate": 2.0,
     "PartialDecompression": 2.0,

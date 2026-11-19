@@ -33,7 +33,7 @@ CODE_TABLE = {
     "22551": "anterior cervical discectomy + arthrodesis, first interspace",
     "22552": "anterior cervical discectomy + arthrodesis, each additional interspace (add-on to 22551)",
     # Devices and instrumentation (add-ons to an arthrodesis code)
-    "22853": "interbody biomechanical device, per interspace",
+    "22853": "interbody biomechanical device (synthetic cage/mesh; a structural allograft is 20931, out of scope), per interspace",
     "22840": "posterior non-segmental instrumentation (e.g. pedicle fixation across one interspace)",
     "22842": "posterior segmental instrumentation, 3 to 6 vertebral segments",
     "22843": "posterior segmental instrumentation, 7 to 12 vertebral segments",

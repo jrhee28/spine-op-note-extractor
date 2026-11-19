@@ -11,6 +11,10 @@
 !data/test_set.csv
 !data/labels.csv
 !data/expert_cases.csv
+!data/labels_double_JR.csv
+# CS221 results write-up, tables and figures: kept local (report material stays off GitHub)
+RESULTS.md
+results/
 outputs/
 *.xlsx
 !prompts.xlsx
