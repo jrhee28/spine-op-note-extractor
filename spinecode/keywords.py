@@ -30,6 +30,10 @@ KEYWORDS = {
     "interbody_device": re.compile(r"\bcage|spacer|interbody device|intervertebral (?:prosthetic )?device|\bPEEK\b|biomechanical device", re.I),
     "posterior_instrumented": re.compile(r"pedicle screw|segmental (?:instrumentation|fixation)|posterior instrumentation|\bfixation\b|lateral mass screw|\brods?\b", re.I),
     "anterior_plate": re.compile(r"\bplat(?:e|ing)\b", re.I),
+    "transpedicular_decompression": re.compile(r"transpedicular|transfacet|far[- ]lateral|extraforaminal", re.I),
+    "reexploration_decompression": re.compile(r"\bredo\b|re-?exploration|recurrent (?:dis[ck] )?herniation", re.I),
+    "cervical_arthroplasty": re.compile(r"arthroplasty|artificial dis[ck]|dis[ck] replacement|prosthetic dis[ck]", re.I),
+    "anterior_hardware_removal": re.compile(r"removal of (?:the )?(?:old |previous |prior )?(?:anterior )?(?:instrumentation|hardware|plate)", re.I),
 }
 
 
@@ -68,10 +72,16 @@ def extract(note: str) -> Facts:
         for name, pattern in KEYWORDS.items():
             if not pattern.search(line):
                 continue
-            if name in ("posterior_instrumented", "anterior_plate"):
+            if name in ("posterior_instrumented", "anterior_plate", "anterior_hardware_removal"):
                 getattr(facts, name).update(vertebrae)
             else:
                 getattr(facts, name).update(spaces)
+    # transpedicular / redo decompressions replace the generic decompression keyword at the same space
+    special = facts.transpedicular_decompression | facts.reexploration_decompression
+    facts.decompression_partial -= special
+    facts.decompression_full -= special
+    facts.cervical_arthroplasty = {s for s in facts.cervical_arthroplasty if s.startswith("C")}
+    facts.decompression_partial -= facts.cervical_arthroplasty
     # a device only counts where an interbody fusion was found
     facts.interbody_device &= facts.interbody()
     return facts

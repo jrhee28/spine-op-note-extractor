@@ -114,6 +114,10 @@ FIELDS = [
     ("InterbodyDevice", Levels, "interbody_device_desc"),
     ("AnteriorPlate", Levels, "anterior_plate_desc"),
     ("PartialDecompression", Levels, "partial_decompression_desc"),
+    # Added after the first full run, for the codes the first code set could not express
+    ("TranspedicularDecompression", Levels, "transpedicular_decompression_desc"),
+    ("RevisionDecompression", Levels, "revision_decompression_desc"),
+    ("AnteriorHardwareRemoval", Levels, "anterior_hardware_removal_desc"),
     ("IrrigationAndDebridement", Levels, "irrigation_debridement_desc"),
     ("Durotomy", Levels, "durotomy_desc"),
 ]

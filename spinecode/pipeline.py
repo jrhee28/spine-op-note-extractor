@@ -21,9 +21,9 @@ from .interspaces import (DECOMPRESSION_PARAMS, FUSION_PARAMS, NoisyOrParams, in
                           interspace_posteriors, naive_interspace_posteriors, naive_interspace_set, sample_joint)
 from .levels import parse_levels
 
-FUSION_FIELDS = ["TLIF", "PLIF", "PosterolateralFusion", "ALIF", "XLIF", "ACDF", "InterbodyDevice"]
-DECOMPRESSION_FIELDS = ["AnyDecompression", "PartialDecompression"]
-VERTEBRA_FIELDS = ["InstrumentedFusion", "AnteriorPlate"]
+FUSION_FIELDS = ["TLIF", "PLIF", "PosterolateralFusion", "ALIF", "XLIF", "ACDF", "InterbodyDevice", "CDA"]
+DECOMPRESSION_FIELDS = ["AnyDecompression", "PartialDecompression", "TranspedicularDecompression", "RevisionDecompression"]
+VERTEBRA_FIELDS = ["InstrumentedFusion", "AnteriorPlate", "AnteriorHardwareRemoval"]
 
 
 @dataclass
@@ -87,6 +87,9 @@ def _facts_from_fields(post: dict) -> dict:
         "decompression_full": full,
         "decompression_partial": partial,
         "interbody_device": post["InterbodyDevice"],
+        "transpedicular_decompression": post["TranspedicularDecompression"],
+        "reexploration_decompression": post["RevisionDecompression"],
+        "cervical_arthroplasty": post["CDA"],
     }
 
 
@@ -111,6 +114,7 @@ def fact_probabilities(runs: list[dict], config: PipelineConfig = PipelineConfig
     vertebra_samples = {
         "posterior_instrumented": field_runs["InstrumentedFusion"],
         "anterior_plate": field_runs["AnteriorPlate"],
+        "anterior_hardware_removal": field_runs["AnteriorHardwareRemoval"],
     }
     return _facts_from_fields(pooled), vertebra_samples, per_run
 
@@ -138,6 +142,9 @@ def sample_world(joints: dict, u_fusion: float, u_decompression: float) -> Facts
         decompression_full=set(draw("AnyDecompression") - partial),
         decompression_partial=set(partial),
         interbody_device=set(draw("InterbodyDevice")),
+        transpedicular_decompression=set(draw("TranspedicularDecompression")),
+        reexploration_decompression=set(draw("RevisionDecompression")),
+        cervical_arthroplasty=set(draw("CDA")),
     )
 
 

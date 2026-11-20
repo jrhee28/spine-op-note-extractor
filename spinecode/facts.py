@@ -17,11 +17,15 @@ INTERSPACE_FACTS = [
     "decompression_full",      # laminectomy-type decompression interspaces
     "decompression_partial",   # laminotomy / hemilaminotomy / microdiscectomy interspaces
     "interbody_device",        # interspaces with a cage / spacer / interbody device
+    "transpedicular_decompression",  # transpedicular / far-lateral (extraforaminal) decompression interspaces
+    "reexploration_decompression",   # redo decompression through scar at a previously operated interspace
+    "cervical_arthroplasty",   # cervical total disc replacement interspaces (no fusion)
 ]
 # Vertebra-valued fact columns (values like "L4 | L5 | S1")
 VERTEBRA_FACTS = [
     "posterior_instrumented",  # vertebrae spanned by posterior screws / rods / hooks
     "anterior_plate",          # vertebrae spanned by an anterior plate
+    "anterior_hardware_removal",  # vertebrae spanned by OLD anterior instrumentation that was removed
 ]
 FACT_COLUMNS = INTERSPACE_FACTS + VERTEBRA_FACTS
 
@@ -35,8 +39,12 @@ class Facts:
     decompression_full: set = field(default_factory=set)
     decompression_partial: set = field(default_factory=set)
     interbody_device: set = field(default_factory=set)
+    transpedicular_decompression: set = field(default_factory=set)
+    reexploration_decompression: set = field(default_factory=set)
+    cervical_arthroplasty: set = field(default_factory=set)
     posterior_instrumented: set = field(default_factory=set)
     anterior_plate: set = field(default_factory=set)
+    anterior_hardware_removal: set = field(default_factory=set)
 
     @classmethod
     def from_row(cls, row) -> "Facts":

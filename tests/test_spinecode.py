@@ -64,6 +64,28 @@ class TestCodes(unittest.TestCase):
         self.assertEqual(parse_codes("+22614, 63047-51; 22853 X 2"), Counter({"22614": 1, "63047": 1, "22853": 2}))
 
 
+class TestCodeSetV2(unittest.TestCase):
+    """Codes added after the first full run (the four notes the first code set could not express)."""
+
+    def test_transpedicular(self):
+        self.assertEqual(format_codes(facts_to_codes(Facts(transpedicular_decompression={"L3-L4"}))), "63056")
+
+    def test_reexploration_replaces_laminotomy(self):
+        f = Facts(reexploration_decompression={"L4-L5"}, decompression_partial={"L4-L5"})
+        self.assertEqual(format_codes(facts_to_codes(f)), "63042")
+
+    def test_cervical_arthroplasty_two_levels(self):
+        f = Facts(cervical_arthroplasty={"C5-C6", "C6-C7"})
+        self.assertEqual(format_codes(facts_to_codes(f)), "22856; 22858")
+
+    def test_hardware_removal_with_acdf(self):
+        f = Facts(acdf={"C2-C3", "C3-C4"}, anterior_plate={"C2", "C3", "C4"}, anterior_hardware_removal={"C4", "C5"})
+        self.assertEqual(format_codes(facts_to_codes(f)), "22551; 22552; 22845; 22855")
+
+    def test_new_addons_need_primaries(self):
+        self.assertEqual(len(rule_violations(parse_codes("63057; 63044; 22858"))), 3)
+
+
 class TestCSP(unittest.TestCase):
     def test_solver_finds_best_and_second(self):
         csp = WeightedCSP()

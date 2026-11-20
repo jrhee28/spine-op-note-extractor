@@ -17,8 +17,12 @@ Leave a cell blank if it does not apply.
 | `decompression_full` | Interspaces with a laminectomy-type decompression | `L3-L4` |
 | `decompression_partial` | Interspaces with only a laminotomy, hemilaminotomy, foraminotomy or microdiscectomy | `L5-S1` |
 | `interbody_device` | Interspaces where a synthetic cage or spacer (PEEK, titanium, carbon fiber, mesh) was placed. Not bone: a structural or machined allograft spacer is a graft (20931, out of scope), not a device (22853) | `L4-L5` |
+| `transpedicular_decompression` | Interspaces decompressed through a transpedicular, transfacet or far-lateral (extraforaminal) approach | `L3-L4` |
+| `reexploration_decompression` | Interspaces where a decompression or discectomy was redone through scar (recurrent herniation) | `L4-L5` |
+| `cervical_arthroplasty` | Cervical interspaces with a total disc replacement (no fusion) | `C5-C6` |
 | `posterior_instrumented` | Vertebrae with posterior screws, hooks or rods | `L4 \| L5 \| S1` |
 | `anterior_plate` | Vertebrae spanned by an anterior plate | `C5 \| C6 \| C7` |
+| `anterior_hardware_removal` | Vertebrae spanned by OLD anterior instrumentation removed in this operation | `C4 \| C5` |
 
 Rules of thumb:
 - Record a decompression even at a fused level. The coder decides whether it is billable.

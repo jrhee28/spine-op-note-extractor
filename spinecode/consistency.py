@@ -27,6 +27,7 @@ LEVEL_FIELDS = [
     "TLIF", "PLIF", "ALIF", "XLIF", "ACDF",
     "PosterolateralFusion", "InstrumentedFusion", "InterbodyDevice", "AnteriorPlate",
     "PartialDecompression",
+    "CDA", "TranspedicularDecompression", "RevisionDecompression", "AnteriorHardwareRemoval",
 ]
 POSITION_FIELDS = ["PatientPositionProne", "PatientPositionSupine", "PatientPositionLateral"]
 
@@ -41,6 +42,10 @@ SUBSET_RULES = {
     "ACDF": ["AnyFusion", "SurgicalApproachAnterior"],
     "AnteriorPlate": ["SurgicalApproachAnterior"],
     "PartialDecompression": ["AnyDecompression"],
+    "CDA": ["SurgicalApproachAnterior"],
+    "TranspedicularDecompression": ["AnyDecompression", "SurgicalApproachPosterior"],
+    "RevisionDecompression": ["AnyDecompression"],
+    "AnteriorHardwareRemoval": ["SurgicalApproachAnterior"],
 }
 for _f in LEVEL_FIELDS:  # every procedure level is a level operated on
     if _f != "SpineLevels":
@@ -50,7 +55,8 @@ INTERBODY_FIELDS = ["TLIF", "PLIF", "ALIF", "XLIF", "ACDF"]
 # Region limits (levels outside are forbidden in that field)
 LUMBAR_OK = {f"L{i}" for i in range(1, 7)} | {"S1", "T12"}
 CERVICAL_OK = {f"C{i}" for i in range(1, 8)} | {"T1"}
-REGION_LIMITS = {"TLIF": LUMBAR_OK, "PLIF": LUMBAR_OK, "ALIF": LUMBAR_OK, "XLIF": LUMBAR_OK, "ACDF": CERVICAL_OK}
+REGION_LIMITS = {"TLIF": LUMBAR_OK, "PLIF": LUMBAR_OK, "ALIF": LUMBAR_OK, "XLIF": LUMBAR_OK, "ACDF": CERVICAL_OK,
+                 "CDA": CERVICAL_OK, "TranspedicularDecompression": LUMBAR_OK}
 
 # Cost of changing the extractor's answer for a field: specific procedure fields are trusted
 # more than broad summary fields, so contradictions are fixed in the broad field first.
@@ -65,6 +71,7 @@ RELIABILITY = {
     "TLIF": 3.0, "PLIF": 3.0, "ALIF": 3.0, "XLIF": 3.0, "ACDF": 3.0,
     "PosterolateralFusion": 2.0, "InstrumentedFusion": 2.0, "InterbodyDevice": 2.0, "AnteriorPlate": 2.0,
     "PartialDecompression": 2.0,
+    "CDA": 3.0, "TranspedicularDecompression": 2.0, "RevisionDecompression": 2.0, "AnteriorHardwareRemoval": 2.0,
     "PatientPositionProne": 1.0, "PatientPositionSupine": 1.0, "PatientPositionLateral": 1.2,  # lateral is rarer, so prefer prone on ties
 }
 
@@ -94,7 +101,7 @@ def _position_csp(observed: dict, repaired_levels: dict) -> WeightedCSP:
         csp.add_variable(f, ["NO", "YES"])
         csp.add_factor([f], lambda x, o=o, w=RELIABILITY[f]: 0.0 if x == o else w, name=f"keep {f}")
     has = lambda *fs: any(repaired_levels[f] for f in fs)
-    if has("ACDF", "ALIF", "AnteriorPlate"):
+    if has("ACDF", "ALIF", "AnteriorPlate", "CDA"):
         csp.add_factor(["PatientPositionSupine", "PatientPositionLateral"],
                        lambda s, l: 0.0 if "YES" in (s, l) else math.inf, name="anterior surgery -> supine or lateral")
     if has("XLIF"):
