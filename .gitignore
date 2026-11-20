@@ -15,6 +15,9 @@
 # Synthetic stress test (generated, no patients)
 !data/stress_test.csv
 !data/stress_labels.csv
+# Held-out set (expert cases + 2 MTSamples discharge summaries), only for the frozen pipeline
+!data/heldout_set.csv
+!data/heldout_labels.csv
 # CS221 results write-up, tables and figures: kept local (report material stays off GitHub)
 RESULTS.md
 results/
