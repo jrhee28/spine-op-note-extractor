@@ -1,0 +1,1987 @@
+uid,op_note,messiness,kind,ambiguous
+stress-0000,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Unilateral transforaminal lumbar interbody fusion, L3-L4 and L4-L5.
+2. L3-L4 and L4-L5 insertion of intervertebral prosthetic devices.
+3. L3 to L5 segmental pedicle screw instrumentation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 62-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for transforaminal lumbar interbody fusion at L3-L4 and L4-L5.
+Interbody devices were placed at L3-L4 and L4-L5.
+Posterior pedicle screw fixation was placed at L3 through L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,tlif,False
+stress-0001,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Extraforaminal decompression, L2-L3.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 50-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far-lateral discectomy was performed at L2-L3 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,transped,False
+stress-0002,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Unilateral transforaminal lumbar interbody fusion, L4/5.
+2. L4-5 insertion of interbody spacers.
+3. L4 and L5 segmental pedicle screw instrumentation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 50-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for TLIF at L4/5.
+Interbody devices were placed at L4-5.
+Posterior pedicle screw fixation was placed at L4 and L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,tlif,False
+stress-0003,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical discectomy, osteophytectomy and fusion, the sixth and seventh cervical levels.
+2. Insertion of PEEK interbody spacers, the sixth and seventh cervical levels.
+3. Anterior instrumentation with a plate, C6 and C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 35-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C6-C7.
+Interbody devices were placed at C6-C7.
+An anterior instrumentation with a plate was secured from C6 and C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,acdf,False
+stress-0004,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy with nerve root decompression, C5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 77-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at C5, decompressing the C5-C6 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,cerv_partial,False
+stress-0005,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 42-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0006,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L2-L3 extraforaminal decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 42-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A extraforaminal discectomy was performed at L2-L3 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,transped,False
+stress-0007,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy and medial facetectomy, C3-C4, C4-C5, C5-C6 and C6-C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 55-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy and medial facetectomy was performed at C4-C5, C5-C6 and C6-C7 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,cerv_lam,False
+stress-0008,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 and L4-L5 transforaminal interbody fusion.
+2. L3-L4 and L4-L5 insertion of interbody spacers.
+3. Segmental pedicle screw instrumentation, L3 to L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 53-year-old with spinal stenosis and radicular symptoms despite conservative care.
+He had a prior laminectomy at L5-S1 in 2013, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for TLIF at L3-L4 and L4-L5.
+Interbody devices were placed at L3-L4 and L4-L5.
+Pedicle screw and rod fixation was placed at L3 through L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,tlif,False
+stress-0009,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 and L5-S1 unilateral transforaminal lumbar interbody fusion.
+2. Posterior arthrodesis with local bone graft, L4-L5 and L5-S1.
+3. L4-L5 and L5-S1 insertion of interbody spacers.
+4. Segmental pedicle screw instrumentation, L4 through S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 56-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for TLIF at L4-L5 and L5-S1.
+The transverse processes were decorticated and a posterolateral spinal fusion was performed at L4-L5 and L5-S1 with local autograft.
+Interbody devices were placed at L4-L5 and L5-S1.
+Posterior pedicle screw fixation was placed at L4 to S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,tlif,False
+stress-0010,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical discectomy with arthrodesis, C5 through C7.
+2. Anterior cervical plate fixation, C5 to C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 51-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and ACDF completed at C5 through C7.
+An anterior plate was secured from C5 to C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,acdf,False
+stress-0011,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C3-C4 and C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C5 and C6 removal of previous anterior plate.
+2. Anterior cervical diskectomy and arthrodesis, C3/4 and C4-5.
+3. C3-4 and C4/5 insertion of interbody spacers.
+4. C3 through C5 anterior cervical plate fixation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 50-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+The old plate spanning C5 and C6 was removed (hardware removal).
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C3-4 and C4-5.
+Interbody devices were placed at C3/4 and C4/5.
+An anterior plate was secured from C3 through C5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,acdf_removal,False
+stress-0012,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical diskectomy and arthrodesis, the fourth and fifth cervical levels and the fifth and sixth cervical levels and the sixth and seventh cervical levels.
+2. Insertion of titanium interbody cages, the fourth and fifth cervical levels and the fifth and sixth cervical levels and the sixth and seventh cervical levels.
+3. Anterior cervical plate fixation, C4, C5, C6 and C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 68-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C4-C5, C5-C6 and C6-C7.
+Interbody devices were placed at C4-C5, C5-C6 and C6-C7.
+An anterior cervical plate fixation was secured from C4 to C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,acdf_removal,False
+stress-0013,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, C6.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 63-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at C6, decompressing the C6-C7 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,cerv_partial,False
+stress-0014,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy and medial facetectomy, L4.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 35-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at L4 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,lam,True
+stress-0015,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C4-C5 and C5-C6 anterior cervical diskectomy and arthrodesis.
+2. Insertion of PEEK interbody spacers, C4-C5 and C5-C6.
+3. Anterior cervical plate fixation, C4 through C6.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 47-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A discectomy was performed and anterior cervical discectomy with arthrodesis completed at C4-C5 and C5-C6.
+Interbody devices were placed at C4-C5 and C5-C6.
+An anterior plating was secured from C4 to C6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,acdf,False
+stress-0016,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical diskectomy and arthrodesis, C4-C5, C5-C6 and C6-C7.
+2. C5-C6 and C6-C7 insertion of intervertebral prosthetic devices.
+3. Placement of an anterior plate, C5 to C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 47-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical diskectomy and arthrodesis completed at C5-C6 and C6-C7.
+Interbody devices were placed at C5-C6 and C6-C7.
+An anterior cervical plate fixation was secured from C5 to C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,acdf_removal,False
+stress-0017,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C3-C4 and C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C3-C4 and C4-C5 anterior cervical diskectomy and arthrodesis.
+2. C3-C4 and C4-C5 insertion of intervertebral prosthetic devices.
+3. Anterior cervical plate fixation, C3 through C5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 66-year-old with spinal stenosis and radicular symptoms despite conservative care.
+He had a prior laminectomy at C5-C6 in 2019, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy with arthrodesis completed at C3-C4 and C4-C5.
+Interbody devices were placed at C3-C4 and C4-C5.
+An anterior cervical plate fixation was secured from C3 through C5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,acdf,False
+stress-0018,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 and L5-S1 bilateral PLIF.
+2. L4-L5 and L5-S1 insertion of intervertebral prosthetic devices.
+3. L4 through S1 pedicle screw and rod fixation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 35-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Bilateral discectomy was performed and posterior lumbar interbody fusion completed at L4-L5 and L5-S1.
+Interbody devices were placed at L4-L5 and L5-S1.
+Pedicle screw and rod fixation was placed at L4 through S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,plif,False
+stress-0019,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Transforaminal interbody fusion, L3 through L5.
+2. L3 to L5 posterolateral spinal fusion.
+3. L3 to L5 insertion of PEEK interbody spacers.
+4. Posterior pedicle screw fixation, L3 to L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 44-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for TLIF at L3 through L5.
+The transverse processes were decorticated and a posterolateral arthrodesis was performed at L3 to L5 with local autograft.
+Interbody devices were placed at L3 through L5.
+Posterior pedicle screw fixation was placed at L3 through L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,tlif,False
+stress-0020,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C5/6 artificial disc replacement.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 34-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+After discectomy a cervical arthroplasty was performed at C5-6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,cda,False
+stress-0021,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The fourth and fifth lumbar levels far lateral microdiscectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 50-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far lateral microdiscectomy was performed at L4-L5 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,transped,False
+stress-0022,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy for decompression, L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 76-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy for decompression was performed at L5, decompressing the L5-S1 interspace and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,lam,False
+stress-0023,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminotomy with foraminotomy, L3.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 68-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L3 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0024,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 69-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A laminotomy with nerve root decompression was performed at L4-L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,partial,False
+stress-0025,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C3-C4, C4-C5, C5-C6 and C6-C7 laminectomy and medial facetectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 35-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at C4-C5, C5-C6 and C6-C7 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,cerv_lam,False
+stress-0026,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Re-exploration laminotomy, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 68-year-old with spinal stenosis and radicular symptoms despite conservative care.
+He had a prior discectomy at L1-L2 in 2008, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a re-exploration and discectomy was performed at L4-L5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,redo,False
+stress-0027,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Re-exploration and discectomy, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 42-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a re-exploration laminotomy was performed at L4-L5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,redo,False
+stress-0028,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 revision laminotomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 52-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a redo decompression through scar was performed at L3-L4.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,redo,False
+stress-0029,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L2-L3, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy for decompression, L2/3, L3/4 and L4/5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 48-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy with facetectomy and foraminotomy was performed at L2-3, L3/4 and L4/5 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,lam,False
+stress-0030,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C3-C4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The third and fourth cervical levels anterior cervical discectomy, osteophytectomy and fusion.
+2. Insertion of interbody spacers, the third and fourth cervical levels.
+3. C3 and C4 anterior instrumentation with a plate.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 48-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and ACDF completed at C3-C4.
+Interbody devices were placed at C3-C4.
+An anterior cervical plate fixation was secured from C3 and C4.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,acdf,False
+stress-0031,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, L3.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 73-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L3, decompressing the L3-L4 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0032,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4 laminectomy for decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 78-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at L4 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,lam,True
+stress-0033,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy and medial facetectomy, C5-C6 and C6-C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 43-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A laminectomy with facetectomy and foraminotomy was performed at C5-C6 and C6-C7 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,cerv_lam,False
+stress-0034,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4, L4-L5 and L5-S1 TLIF.
+2. L3-L4, L4-L5 and L5-S1 posterolateral arthrodesis.
+3. Insertion of titanium interbody cages, L4-L5 and L5-S1.
+4. L4 to S1 pedicle screw instrumentation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 34-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for unilateral transforaminal lumbar interbody fusion at L4-L5 and L5-S1.
+The transverse processes were decorticated and a posterolateral arthrodesis was performed at L4-L5 and L5-S1 with local autograft.
+Interbody devices were placed at L4-L5 and L5-S1.
+Pedicle screw instrumentation was placed at L4 to S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,tlif,False
+stress-0035,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 and L5-S1 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 60-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+He had a prior laminectomy at L3-L4 in 2011, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy with nerve root decompression was performed at L4-L5 and L5-S1 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,partial,False
+stress-0036,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. PLIF, L5-S1.
+2. L5-S1 insertion of titanium interbody cages.
+3. Pedicle screw and rod fixation, L5 and S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 43-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Bilateral discectomy was performed and PLIF with bilateral discectomy completed at L5-S1.
+Interbody devices were placed at L5-S1.
+Segmental pedicle screw instrumentation was placed at L5 and S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,plif,False
+stress-0037,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical diskectomy and arthrodesis, C4 to C7.
+2. C4 through C7 insertion of intervertebral prosthetic devices.
+3. C4 to C7 anterior plating.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 68-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C4 through C7.
+Interbody devices were placed at C4 to C7.
+An anterior instrumentation with a plate was secured from C4 to C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,acdf_removal,False
+stress-0038,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-4 and L4-5 transforaminal interbody fusion.
+2. L3-4 and L4/5 intertransverse process fusion.
+3. Insertion of interbody spacers, L3-4 and L4-5.
+4. Pedicle screw instrumentation, L3 to L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 47-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for unilateral transforaminal lumbar interbody fusion at L3/4 and L4-5.
+The transverse processes were decorticated and a posterolateral spinal fusion was performed at L3/4 and L4-5 with local autograft.
+Interbody devices were placed at L3/4 and L4-5.
+Pedicle screw instrumentation was placed at L3 to L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,tlif,False
+stress-0039,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The lumbosacral junction re-exploration and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 78-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a revision laminotomy and discectomy was performed at L5-S1.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,redo,False
+stress-0040,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 46-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L4, decompressing the L4-L5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0041,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy for decompression, L1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 60-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at L1 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,lam,True
+stress-0042,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Decompressive laminectomy, L2-L3.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 61-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A decompressive laminectomy was performed at L2-L3 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,lam,False
+stress-0043,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C3-C4, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C2-C3, C3-C4, C4-C5, C5-C6 and C6-C7 laminectomy for decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 57-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at C3-C4, C4-C5, C5-C6 and C6-C7 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,cerv_lam,False
+stress-0044,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Cervical arthroplasty, C6-C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 49-year-old with spinal stenosis and radicular symptoms despite conservative care.
+He had a prior fusion at C2-C3 in 2006, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+After discectomy a cervical arthroplasty was performed at C6-C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,cda,False
+stress-0045,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Re-exploration laminotomy, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 66-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a re-exploration laminotomy was performed at L4-L5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,redo,False
+stress-0046,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C5 through C7 anterior cervical discectomy, osteophytectomy and fusion.
+2. Insertion of intervertebral prosthetic devices, C5 through C7.
+3. Anterior cervical plate fixation, C5 to C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 44-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C5 through C7.
+Interbody devices were placed at C5 through C7.
+An anterior plating was secured from C5 through C7.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,acdf,False
+stress-0047,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C3-C4, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy and medial facetectomy, C3/4, C4-5 and C5/6.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 78-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at C3/4, C4/5 and C5/6 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,cerv_lam,False
+stress-0048,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy and discectomy, the fourth and fifth cervical levels and the fifth and sixth cervical levels.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 66-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at C4-C5 and C5-C6 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,cerv_partial,False
+stress-0049,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 53-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L3, decompressing the L3-L4 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0050,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5 laminotomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 54-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0051,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L1-L2, L2-L3 and L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L1-L2, L2-L3 and L3-L4 laminectomy and medial facetectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 47-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A decompressive laminectomy was performed at L1-L2, L2-L3 and L3-L4 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,lam,False
+stress-0052,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hardware removal, C6 and C7.
+2. ACDF, C5-C6 and C6-C7.
+3. Insertion of interbody spacers, C5-C6.
+4. Anterior instrumentation with a plate, C5 and C6.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 81-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+The old plate spanning C6 and C7 was removed (removal of previous hardware).
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C5-C6.
+Interbody devices were placed at C5-C6.
+An anterior instrumentation with a plate was secured from C5 and C6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,acdf_removal,False
+stress-0053,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Retroperitoneal anterior lumbar fusion, L4-L5 and L5-S1.
+2. L4-L5 and L5-S1 insertion of PEEK interbody spacers.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 36-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+He had a prior discectomy at L2-L3 in 2004, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine and a retroperitoneal approach was performed.
+An anterior approach was used to expose the disc spaces.
+The disc was excised and anterior lumbar fusion performed at L4-L5 and L5-S1.
+Interbody devices were placed at L4-L5 and L5-S1.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,alif,False
+stress-0054,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. ALIF, L5-S1.
+2. Insertion of titanium interbody cages, L5-S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 55-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine and a retroperitoneal approach was performed.
+An anterior approach was used to expose the disc spaces.
+The disc was excised and retroperitoneal anterior lumbar fusion performed at L5-S1.
+Interbody devices were placed at L5-S1.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,alif,False
+stress-0055,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3 to S1 intertransverse process fusion.
+2. L3 to S1 posterior pedicle screw fixation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 51-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+The transverse processes were decorticated and a posterolateral spinal fusion was performed at L3 to S1 with local autograft.
+Pedicle screw and rod fixation was placed at L3 to S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,plf,False
+stress-0056,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5-S1 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 60-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at L5/S1 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,partial,False
+stress-0057,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, the fourth and fifth cervical levels and the fifth and sixth cervical levels.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 54-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at C4-C5 and C5-C6 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,cerv_partial,False
+stress-0058,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, C4.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 70-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at C4, decompressing the C4-C5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,cerv_partial,False
+stress-0059,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3 laminotomy with nerve root decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 36-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at L3 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0060,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 anterior diskectomy and fusion.
+2. Insertion of intervertebral prosthetic devices, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 40-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+The disc was excised and anterior diskectomy and fusion performed at L4-L5.
+Interbody devices were placed at L4-L5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,alif,False
+stress-0061,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L3-L4, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L2-L3, L3-L4, L4-L5 and L5-S1 laminectomy for decompression.
+2. Intertransverse process fusion, L2-L3, L3-L4, L4-L5 and L5-S1.
+3. Pedicle screw and rod fixation, L3 through S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 68-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy and medial facetectomy was performed at L3-L4, L4-L5 and L5-S1 and the thecal sac was decompressed.
+The transverse processes were decorticated and a posterolateral spinal fusion was performed at L3-L4, L4-L5 and L5-S1 with local autograft.
+Pedicle screw and rod fixation was placed at L3 through S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,plf,False
+stress-0062,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, C4-C5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 65-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+He had a prior laminectomy at C2-C3 in 2008, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at C4-C5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,cerv_partial,False
+stress-0063,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C3-C4, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C3-C4, C4-C5 and C5-C6 anterior cervical diskectomy and arthrodesis.
+2. Insertion of intervertebral prosthetic devices, C3-C4, C4-C5 and C5-C6.
+3. Anterior plating, C3 to C6.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 39-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical diskectomy and arthrodesis completed at C3-C4, C4-C5 and C5-C6.
+Interbody devices were placed at C3-C4, C4-C5 and C5-C6.
+An anterior plate was secured from C3 through C6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,acdf,False
+stress-0064,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C6-C7 laminotomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 47-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at C6-C7 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,cerv_partial,False
+stress-0065,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L2/3 extraforaminal decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 69-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far lateral microdiscectomy was performed at L2-3 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,transped,False
+stress-0066,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy with nerve root decompression, the fifth and sixth cervical levels.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 50-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at C5-C6 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,cerv_partial,False
+stress-0067,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy with nerve root decompression, L4.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 53-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at L4, decompressing the L4-L5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0068,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4 hemilaminotomy with foraminotomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 55-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L4 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0069,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 laminectomy with facetectomy and foraminotomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 57-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A laminectomy and medial facetectomy was performed at L3-L4 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,lam,False
+stress-0070,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L2-L3, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L2-L3, L3-L4, L4-L5 and L5-S1 laminectomy and medial facetectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 78-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A decompressive laminectomy was performed at L2-L3, L3-L4 and L4-L5 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,lam,False
+stress-0071,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior diskectomy and fusion, L5-S1.
+2. L5-S1 insertion of PEEK interbody spacers.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 70-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+He had a prior discectomy at L2-L3 in 2003, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine and a retroperitoneal approach was performed.
+An anterior approach was used to expose the disc spaces.
+The disc was excised and anterior lumbar fusion performed at L5-S1.
+Interbody devices were placed at L5-S1.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,alif,False
+stress-0072,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C3-C4, C4-C5, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminectomy with facetectomy and foraminotomy, C3-C4, C4-C5, C5-C6 and C6-C7.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 52-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy and medial facetectomy was performed at C3-C4, C4-C5, C5-C6 and C6-C7 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,cerv_lam,False
+stress-0073,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 48-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy with nerve root decompression was performed at L3-L4 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,partial,False
+stress-0074,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3/4 and L4/5 TLIF.
+2. L3/4 and L4-5 posterolateral spinal fusion.
+3. Insertion of PEEK interbody spacers, L3-4 and L4-5.
+4. Posterior pedicle screw fixation, L3 through L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 37-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for transforaminal interbody fusion at L3-4 and L4/5.
+The transverse processes were decorticated and a posterolateral spinal fusion was performed at L3/4 and L4-5 with local autograft.
+Interbody devices were placed at L3-4 and L4-5.
+Pedicle screw and rod fixation was placed at L3 through L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,tlif,False
+stress-0075,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L3-L4 and L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The third and fourth lumbar levels and the fourth and fifth lumbar levels PLIF.
+2. Insertion of interbody spacers, the third and fourth lumbar levels and the fourth and fifth lumbar levels.
+3. Segmental pedicle screw instrumentation, L3, L4 and L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 44-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Bilateral discectomy was performed and bilateral PLIF completed at L3-L4 and L4-L5.
+Interbody devices were placed at L3-L4 and L4-L5.
+Pedicle screw instrumentation was placed at L3 through L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,plif,False
+stress-0076,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, C4.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 70-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at C4, decompressing the C4-C5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,cerv_partial,False
+stress-0077,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 72-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0078,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Retroperitoneal anterior lumbar fusion, L4-L5 and L5-S1.
+2. Insertion of interbody spacers, L4-L5 and L5-S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 67-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+The disc was excised and retroperitoneal anterior lumbar fusion performed at L4-L5 and L5-S1.
+Interbody devices were placed at L4-L5 and L5-S1.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,alif,False
+stress-0079,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Anterior cervical diskectomy and arthrodesis, C4-C5 and C5-C6.
+2. Insertion of titanium interbody cages, C4-C5.
+3. C4 and C5 placement of an anterior plate.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 75-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical discectomy, osteophytectomy and fusion completed at C4-C5.
+Interbody devices were placed at C4-C5.
+An anterior cervical plate fixation was secured from C4 and C5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,acdf,False
+stress-0080,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 extraforaminal decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 54-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+He had a prior fusion at L4-L5 in 2001, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far-lateral discectomy was performed at L3-L4 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,transped,False
+stress-0081,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy and discectomy, L5-S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 75-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L5-S1 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,partial,False
+stress-0082,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L1-L2 and L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Decompressive laminectomy, L1 through L3.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 56-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy for decompression was performed at L1 to L3 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,lam,False
+stress-0083,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3/4 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 40-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy with nerve root decompression was performed at L3-4 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,partial,False
+stress-0084,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The fifth and sixth cervical levels and the sixth and seventh cervical levels laminotomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 35-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy with nerve root decompression was performed at C5-C6 and C6-C7 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,cerv_partial,False
+stress-0085,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4 hemilaminotomy with foraminotomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 75-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy with nerve root decompression was performed at L4, decompressing the L4-L5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0086,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5 laminotomy with nerve root decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 57-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0087,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C5-C6 and C6-C7 laminotomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 60-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A laminotomy and discectomy was performed at C5-C6 and C6-C7 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,cerv_partial,False
+stress-0088,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Transforaminal interbody fusion, L3-L4, L4-L5 and L5-S1.
+2. L3-L4, L4-L5 and L5-S1 posterolateral spinal fusion.
+3. L4-L5 and L5-S1 insertion of PEEK interbody spacers.
+4. L4 through S1 pedicle screw and rod fixation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 59-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for transforaminal interbody fusion at L4-L5 and L5-S1.
+The transverse processes were decorticated and a intertransverse process fusion was performed at L4-L5 and L5-S1 with local autograft.
+Interbody devices were placed at L4-L5 and L5-S1.
+Posterior pedicle screw fixation was placed at L4 through S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,tlif,False
+stress-0089,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 far lateral microdiscectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 75-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+He had a prior fusion at L5-S1 in 2013, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far lateral microdiscectomy was performed at L4-L5 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,transped,False
+stress-0090,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, lumbar spine, L4-L5 and L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminectomy and discectomy, L4-L5 and L5-S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 46-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at L4-L5 and L5-S1 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,partial,False
+stress-0091,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C4-C5 artificial disc replacement.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 58-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+After discectomy a placement of an artificial disc was performed at C4-C5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,cda,False
+stress-0092,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L5-S1 transforaminal interbody fusion.
+2. L5-S1 insertion of intervertebral prosthetic devices.
+3. L5 and S1 posterior pedicle screw fixation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 76-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for TLIF at L5/S1.
+Interbody devices were placed at L5-S1.
+Pedicle screw and rod fixation was placed at L5 and S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,tlif,False
+stress-0093,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C5-C6 and C6-C7.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The fifth and sixth cervical levels and the sixth and seventh cervical levels laminotomy with nerve root decompression.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 55-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at C5-C6 and C6-C7 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,cerv_partial,False
+stress-0094,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy with nerve root decompression, L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 46-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at L5, decompressing the L5-S1 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,partial,False
+stress-0095,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Laminotomy and discectomy, L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 54-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at L5 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,partial,True
+stress-0096,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Far-lateral discectomy, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 76-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+A far-lateral discectomy was performed at L4-L5 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,transped,False
+stress-0097,"PREOPERATIVE DIAGNOSIS:
+Herniated nucleus pulposus, cervical spine, C3-C4 and C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C3-C4, C4-C5 and C5-C6 ACDF.
+2. C3-C4 and C4-C5 insertion of intervertebral prosthetic devices.
+3. C3 to C5 placement of an anterior plate.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 50-year-old with herniated nucleus pulposus and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+A discectomy was performed and anterior cervical diskectomy and arthrodesis completed at C3-C4 and C4-C5.
+Interbody devices were placed at C3-C4 and C4-C5.
+An anterior instrumentation with a plate was secured from C3 through C5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,acdf,False
+stress-0098,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Re-exploration laminotomy, L4-L5.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 67-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+He had a prior fusion at L2-L3 in 2005, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+Scar was dissected from the dura and a redo decompression through scar was performed at L4-L5.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,redo,False
+stress-0099,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L2-L3.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L2-L3 far lateral microdiscectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 42-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A far-lateral discectomy was performed at L2-L3 and the foraminal fragment removed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",clean,transped,False
+stress-0100,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, lumbar spine, L4-L5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Posterolateral spinal fusion, L4-L5.
+2. L4 and L5 pedicle screw instrumentation.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 60-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+The transverse processes were decorticated and a posterolateral arthrodesis was performed at L4-L5 with local autograft.
+Pedicle screw and rod fixation was placed at L4 and L5 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",range,plf,False
+stress-0101,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C4/5 and C5/6 cervical arthroplasty.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 50-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed supine with the neck in slight extension.
+An anterior approach was used to expose the disc spaces.
+After discectomy a placement of an artificial disc was performed at C4/5 and C5-6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",shorthand,cda,False
+stress-0102,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. The lumbosacral junction transforaminal interbody fusion.
+2. The lumbosacral junction insertion of titanium interbody cages.
+3. Pedicle screw instrumentation, L5 and S1.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+400 mL.
+INDICATIONS:
+The patient is a 48-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A facetectomy was performed and the disc space was prepared for transforaminal interbody fusion at L5-S1.
+Interbody devices were placed at L5-S1.
+Pedicle screw instrumentation was placed at L5 and S1 and rods were secured.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",spelled,tlif,False
+stress-0103,"PREOPERATIVE DIAGNOSIS:
+Spinal stenosis, cervical spine, C4-C5.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C4 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 58-year-old with spinal stenosis and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminotomy with foraminotomy was performed at C4, decompressing the C4-C5 interspace and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_recoverable,cerv_partial,False
+stress-0104,"PREOPERATIVE DIAGNOSIS:
+Degenerative disc disease, cervical spine.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. Hemilaminotomy with foraminotomy, C4.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+100 mL.
+INDICATIONS:
+The patient is a 42-year-old with degenerative disc disease and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminotomy and discectomy was performed at C4 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",lone_vertebra_ambiguous,cerv_partial,True
+stress-0105,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, cervical spine, C4-C5 and C5-C6.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. C6 and C7 removal of old anterior plate.
+2. C4-C5 and C5-C6 anterior cervical diskectomy and arthrodesis.
+3. Insertion of intervertebral prosthetic devices, C4-C5 and C5-C6.
+4. C4 to C6 placement of an anterior plate.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+150 mL.
+INDICATIONS:
+The patient is a 56-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+After induction of general anesthesia the patient was positioned, prepped and draped.
+The old plate spanning C6 and C7 was removed (hardware removal).
+A discectomy was performed and anterior cervical diskectomy and arthrodesis completed at C4-C5 and C5-C6.
+Interbody devices were placed at C4-C5 and C5-C6.
+An anterior plate was secured from C4 through C6.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",missing_approach,acdf_removal,False
+stress-0106,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L5-S1.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L4-L5 and L5-S1 laminectomy and medial facetectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+250 mL.
+INDICATIONS:
+The patient is a 46-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A laminectomy with facetectomy and foraminotomy was performed at L5-S1 and the thecal sac was decompressed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",contradiction,lam,False
+stress-0107,"PREOPERATIVE DIAGNOSIS:
+Spondylosis with radiculopathy, lumbar spine, L3-L4.
+POSTOPERATIVE DIAGNOSIS:
+Same.
+PROCEDURES PERFORMED:
+1. L3-L4 hemilaminectomy and discectomy.
+ANESTHESIA:
+General endotracheal.
+ESTIMATED BLOOD LOSS:
+50 mL.
+INDICATIONS:
+The patient is a 46-year-old with spondylosis with radiculopathy and radicular symptoms despite conservative care.
+He had a prior laminectomy at L4-L5 in 2016, which was not revisited today.
+DESCRIPTION OF PROCEDURE:
+The patient was placed prone on the Jackson table after induction of general anesthesia.
+A midline posterior incision was made and subperiosteal dissection exposed the posterior elements.
+A hemilaminectomy and discectomy was performed at L3-L4 and the nerve root was freed.
+The wound was irrigated and closed in layers. The patient tolerated the procedure well.",distractor,partial,False
