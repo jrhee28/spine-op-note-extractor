@@ -212,6 +212,16 @@ op note --extract_spine_levels.py --runs 5--> 5 extractions per note
 | `scripts/analyze_results.py` | Builds the results table, figures, calibration and error analysis in `results/` (local, gitignored) |
 | `evaluate.py` | Scores any of the above against `data/labels.csv` or `data/expert_cases.csv` |
 | `LABELING.md` | How to fill in `data/labels.csv` |
+| `data/stress_test.csv`, `data/stress_labels.csv` | 108 synthetic messy notes (9 failure modes x 12) with exact labels; `scripts/build_stress_test.py` |
+| `data/heldout_set.csv`, `data/heldout_labels.csv` | 10 notes nothing was tuned on (8 expert cases + 2 MTSamples discharge summaries); for the frozen pipeline only; `scripts/build_heldout_set.py` |
+| `train_small_extractor.py` | Small local extractor (logistic regression, trained on synthetic notes in seconds, no API); writes an extraction sheet the pipeline reads |
+| `scripts/train_flagger.py` | Learned review flag vs. the margin flag (leave-one-out, or train on the stress test and test on real notes) |
+| `scripts/simulate_questions.py` | Ask the coder up to K yes/no questions chosen by value of information, instead of only flagging |
+| `scripts/analyze_robustness.py` | Extractor comparison, stress test by failure mode (with ablations), held-out set, questions -> `results/robustness.md` |
+| `scripts/make_review_sheet.py` | `outputs/label_review.html`: every draft label next to every method's answer, disagreements first |
+| `scripts/label_agreement.py` | Agreement between two label files (exact match, Cohen's kappa, per fact) |
+| `scripts/run_llm_experiments.sh` | Every experiment that needs the course API, resumable (about $4 on the course key) |
+| `demo.py` | One note through every stage, printed step by step (saved runs, the small model, or live) |
 
 Typical run:
 
@@ -226,5 +236,19 @@ for f in pipeline keyword llm_codes; do python evaluate.py --pred outputs/$f.csv
 To redo the analysis without new API calls, reuse a saved extraction sheet:
 `python run_pipeline.py --extractions outputs/extractions.xlsx --out outputs/pipeline.csv --learn-params data/labels.csv`, then `python scripts/analyze_results.py`.
 
+Robustness experiments (after the first full run):
+
+```bash
+bash scripts/run_llm_experiments.sh            # needs the course API; resumable
+python scripts/analyze_robustness.py           # no API; reads whatever runs exist
+python demo.py --uid mts-1239                  # one note, step by step
+```
+
+The labels in `data/labels.csv` were drafted with an LLM following `LABELING.md` and then reviewed by us
+(labeler `team-reviewed`). `python scripts/make_review_sheet.py` shows every label next to every method's
+answer, disagreements first.
+
 The CPT descriptors in `spinecode/codes.py` are short paraphrases; verify codes against a current CPT
-reference. Bone graft codes and modifiers are out of scope.
+reference. Bone graft codes and modifiers are out of scope. The code set covers lumbar and cervical
+arthrodesis, interbody devices, posterior and anterior instrumentation, posterior decompressions
+(including transpedicular and redo), cervical disc arthroplasty, and removal of anterior instrumentation.

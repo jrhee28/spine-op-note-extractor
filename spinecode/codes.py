@@ -1,7 +1,8 @@
 """CPT code table, facts -> codes mapping, and the coding rules.
 
 SCOPE: lumbar and cervical arthrodesis, interbody devices, posterior/anterior instrumentation,
-and posterior decompressions. Bone graft codes (20930-20939) and modifiers are out of scope
+posterior decompressions (including transpedicular and re-exploration), cervical disc
+arthroplasty, and removal of anterior instrumentation. Bone graft codes (20930-20939) and modifiers are out of scope
 (they are mostly bundled or payer-specific).
 
 VERIFY: descriptors below are short paraphrases for readability, not official CPT text
@@ -48,6 +49,16 @@ CODE_TABLE = {
     "63045": "laminectomy with facetectomy/foraminotomy, cervical, single segment",
     "63047": "laminectomy with facetectomy/foraminotomy, lumbar, single segment",
     "63048": "laminectomy, each additional segment (add-on to 63045/63047)",
+    # Added after the first full run: the four test notes the first code set could not express
+    "63056": "transpedicular / far-lateral decompression, lumbar, single segment",
+    "63057": "transpedicular decompression, each additional segment (add-on to 63056)",
+    "63040": "laminotomy re-exploration (redo decompression), cervical, single interspace",
+    "63043": "re-exploration, each additional cervical interspace (add-on to 63040)",
+    "63042": "laminotomy re-exploration (redo decompression), lumbar, single interspace",
+    "63044": "re-exploration, each additional lumbar interspace (add-on to 63042)",
+    "22856": "cervical total disc arthroplasty, anterior approach, single interspace",
+    "22858": "cervical disc arthroplasty, second level (add-on to 22856)",
+    "22855": "removal of anterior instrumentation",
 }
 
 ARTHRODESIS_PRIMARY = {"22600", "22612", "22630", "22633", "22558", "22551"}
@@ -68,11 +79,16 @@ ADDON_PARENTS = {
     "22847": ARTHRODESIS_PRIMARY,
     "63035": {"63020", "63030"},
     "63048": {"63045", "63047"},
+    "63057": {"63056"},
+    "63043": {"63040"},
+    "63044": {"63042"},
+    "22858": {"22856"},
 }
 # Codes reported at most once per note (first-level primaries and span-based instrumentation)
 SINGLE_UNIT = {
     "22600", "22612", "22630", "22633", "22558", "22551",
     "63020", "63030", "63045", "63047",
+    "63056", "63040", "63042", "22856", "22858", "22855",
     "22840", "22842", "22843", "22844", "22845", "22846", "22847",
 }
 # At most one code from each group
@@ -157,12 +173,35 @@ def facts_to_codes(facts: Facts, config: CodingConfig = CodingConfig()) -> Count
         elif m >= 8:
             codes["22847"] += 1
 
+    # --- cervical disc arthroplasty (22858 is only for a second level) ---
+    arthroplasty = cervical(facts.cervical_arthroplasty) - facts.acdf
+    if arthroplasty:
+        codes["22856"] += 1
+        if len(arthroplasty) >= 2:
+            codes["22858"] += 1
+
+    # --- removal of old anterior instrumentation ---
+    if facts.anterior_hardware_removal:
+        codes["22855"] += 1
+
     # --- decompressions (bundled at interbody levels; optionally at posterolateral levels) ---
-    bundled = facts.interbody()
+    bundled = facts.interbody() | facts.cervical_arthroplasty
     if not config.bill_decompression_at_posterolateral_levels:
         bundled = bundled | facts.posterolateral
-    full = facts.decompression_full - bundled
-    partial = (facts.decompression_partial - bundled) - full
+    # A transpedicular or re-exploration decompression replaces the ordinary code at its interspace
+    special = facts.transpedicular_decompression | facts.reexploration_decompression
+    transpedicular = lumbar(facts.transpedicular_decompression - bundled)
+    if transpedicular:
+        codes["63056"] += 1
+        codes["63057"] += len(transpedicular) - 1
+    redo = facts.reexploration_decompression - bundled - facts.transpedicular_decompression
+    for region, first, addon in (("lumbar", "63042", "63044"), ("cervical", "63040", "63043")):
+        r = {s for s in redo if interspace_region(s) == region}
+        if r:
+            codes[first] += 1
+            codes[addon] += len(r) - 1
+    full = facts.decompression_full - bundled - special
+    partial = (facts.decompression_partial - bundled - special) - full
     for region, first_full, first_partial in (("lumbar", "63047", "63030"), ("cervical", "63045", "63020")):
         f = {s for s in full if interspace_region(s) == region}
         p = {s for s in partial if interspace_region(s) == region}

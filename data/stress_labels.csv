@@ -1,0 +1,109 @@
+uid,sample_name,posterior_interbody,posterolateral,anterior_interbody,acdf,decompression_full,decompression_partial,interbody_device,transpedicular_decompression,reexploration_decompression,cervical_arthroplasty,posterior_instrumented,anterior_plate,anterior_hardware_removal,gold_codes,labeler,confidence,messiness
+stress-0000,synthetic tlif (clean),L3-L4 | L4-L5,,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22630; 22632; 22842; 22853 x2,generator,high,clean
+stress-0001,synthetic transped (range),,,,,,,,L2-L3,,,,,,63056,generator,high,range
+stress-0002,synthetic tlif (shorthand),L4-L5,,,,,L4-L5,L4-L5,,,,L4 | L5,,,22630; 22840; 22853,generator,high,shorthand
+stress-0003,synthetic acdf (spelled),,,,C6-C7,,,C6-C7,,,,,C6 | C7,,22551; 22845; 22853,generator,high,spelled
+stress-0004,synthetic cerv_partial (lone_vertebra_recoverable),,,,,,C5-C6,,,,,,,,63020,generator,high,lone_vertebra_recoverable
+stress-0005,synthetic partial (lone_vertebra_ambiguous),,,,,,L5-S1,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0006,synthetic transped (missing_approach),,,,,,,,L2-L3,,,,,,63056,generator,high,missing_approach
+stress-0007,synthetic cerv_lam (contradiction),,,,,C4-C5 | C5-C6 | C6-C7,,,,,,,,,63045; 63048 x2,generator,high,contradiction
+stress-0008,synthetic tlif (distractor),L3-L4 | L4-L5,,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22630; 22632; 22842; 22853 x2,generator,high,distractor
+stress-0009,synthetic tlif (clean),L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4 | L5 | S1,,,22633; 22634; 22842; 22853 x2,generator,high,clean
+stress-0010,synthetic acdf (range),,,,C5-C6 | C6-C7,,,,,,,,C5 | C6 | C7,,22551; 22552; 22845,generator,high,range
+stress-0011,synthetic acdf_removal (shorthand),,,,C3-C4 | C4-C5,,,C3-C4 | C4-C5,,,,,C3 | C4 | C5,C5 | C6,22551; 22552; 22845; 22853 x2; 22855,generator,high,shorthand
+stress-0012,synthetic acdf_removal (spelled),,,,C4-C5 | C5-C6 | C6-C7,,,C4-C5 | C5-C6 | C6-C7,,,,,C4 | C5 | C6 | C7,,22551; 22552 x2; 22846; 22853 x3,generator,high,spelled
+stress-0013,synthetic cerv_partial (lone_vertebra_recoverable),,,,,,C6-C7,,,,,,,,63020,generator,high,lone_vertebra_recoverable
+stress-0014,synthetic lam (lone_vertebra_ambiguous),,,,,L4-L5,,,,,,,,,63047,generator,low,lone_vertebra_ambiguous
+stress-0015,synthetic acdf (missing_approach),,,,C4-C5 | C5-C6,,,C4-C5 | C5-C6,,,,,C4 | C5 | C6,,22551; 22552; 22845; 22853 x2,generator,high,missing_approach
+stress-0016,synthetic acdf_removal (contradiction),,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,,,,C5 | C6 | C7,,22551; 22552; 22845; 22853 x2,generator,high,contradiction
+stress-0017,synthetic acdf (distractor),,,,C3-C4 | C4-C5,,,C3-C4 | C4-C5,,,,,C3 | C4 | C5,,22551; 22552; 22845; 22853 x2,generator,high,distractor
+stress-0018,synthetic plif (clean),L4-L5 | L5-S1,,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4 | L5 | S1,,,22630; 22632; 22842; 22853 x2,generator,high,clean
+stress-0019,synthetic tlif (range),L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22633; 22634; 22842; 22853 x2,generator,high,range
+stress-0020,synthetic cda (shorthand),,,,,,,,,,C5-C6,,,,22856,generator,high,shorthand
+stress-0021,synthetic transped (spelled),,,,,,,,L4-L5,,,,,,63056,generator,high,spelled
+stress-0022,synthetic lam (lone_vertebra_recoverable),,,,,L5-S1,,,,,,,,,63047,generator,high,lone_vertebra_recoverable
+stress-0023,synthetic partial (lone_vertebra_ambiguous),,,,,,L3-L4,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0024,synthetic partial (missing_approach),,,,,,L4-L5,,,,,,,,63030,generator,high,missing_approach
+stress-0025,synthetic cerv_lam (contradiction),,,,,C4-C5 | C5-C6 | C6-C7,,,,,,,,,63045; 63048 x2,generator,high,contradiction
+stress-0026,synthetic redo (distractor),,,,,,,,,L4-L5,,,,,63042,generator,high,distractor
+stress-0027,synthetic redo (clean),,,,,,,,,L4-L5,,,,,63042,generator,high,clean
+stress-0028,synthetic redo (range),,,,,,,,,L3-L4,,,,,63042,generator,high,range
+stress-0029,synthetic lam (shorthand),,,,,L2-L3 | L3-L4 | L4-L5,,,,,,,,,63047; 63048 x2,generator,high,shorthand
+stress-0030,synthetic acdf (spelled),,,,C3-C4,,,C3-C4,,,,,C3 | C4,,22551; 22845; 22853,generator,high,spelled
+stress-0031,synthetic partial (lone_vertebra_recoverable),,,,,,L3-L4,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0032,synthetic lam (lone_vertebra_ambiguous),,,,,L4-L5,,,,,,,,,63047,generator,low,lone_vertebra_ambiguous
+stress-0033,synthetic cerv_lam (missing_approach),,,,,C5-C6 | C6-C7,,,,,,,,,63045; 63048,generator,high,missing_approach
+stress-0034,synthetic tlif (contradiction),L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4 | L5 | S1,,,22633; 22634; 22842; 22853 x2,generator,high,contradiction
+stress-0035,synthetic partial (distractor),,,,,,L4-L5 | L5-S1,,,,,,,,63030; 63035,generator,high,distractor
+stress-0036,synthetic plif (clean),L5-S1,,,,,L5-S1,L5-S1,,,,L5 | S1,,,22630; 22840; 22853,generator,high,clean
+stress-0037,synthetic acdf_removal (range),,,,C4-C5 | C5-C6 | C6-C7,,,C4-C5 | C5-C6 | C6-C7,,,,,C4 | C5 | C6 | C7,,22551; 22552 x2; 22846; 22853 x3,generator,high,range
+stress-0038,synthetic tlif (shorthand),L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22633; 22634; 22842; 22853 x2,generator,high,shorthand
+stress-0039,synthetic redo (spelled),,,,,,,,,L5-S1,,,,,63042,generator,high,spelled
+stress-0040,synthetic partial (lone_vertebra_recoverable),,,,,,L4-L5,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0041,synthetic lam (lone_vertebra_ambiguous),,,,,L1-L2,,,,,,,,,63047,generator,low,lone_vertebra_ambiguous
+stress-0042,synthetic lam (missing_approach),,,,,L2-L3,,,,,,,,,63047,generator,high,missing_approach
+stress-0043,synthetic cerv_lam (contradiction),,,,,C3-C4 | C4-C5 | C5-C6 | C6-C7,,,,,,,,,63045; 63048 x3,generator,high,contradiction
+stress-0044,synthetic cda (distractor),,,,,,,,,,C6-C7,,,,22856,generator,high,distractor
+stress-0045,synthetic redo (clean),,,,,,,,,L4-L5,,,,,63042,generator,high,clean
+stress-0046,synthetic acdf (range),,,,C5-C6 | C6-C7,,,C5-C6 | C6-C7,,,,,C5 | C6 | C7,,22551; 22552; 22845; 22853 x2,generator,high,range
+stress-0047,synthetic cerv_lam (shorthand),,,,,C3-C4 | C4-C5 | C5-C6,,,,,,,,,63045; 63048 x2,generator,high,shorthand
+stress-0048,synthetic cerv_partial (spelled),,,,,,C4-C5 | C5-C6,,,,,,,,63020; 63035,generator,high,spelled
+stress-0049,synthetic partial (lone_vertebra_recoverable),,,,,,L3-L4,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0050,synthetic partial (lone_vertebra_ambiguous),,,,,,L5-S1,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0051,synthetic lam (missing_approach),,,,,L1-L2 | L2-L3 | L3-L4,,,,,,,,,63047; 63048 x2,generator,high,missing_approach
+stress-0052,synthetic acdf_removal (contradiction),,,,C5-C6,,,C5-C6,,,,,C5 | C6,C6 | C7,22551; 22845; 22853; 22855,generator,high,contradiction
+stress-0053,synthetic alif (distractor),,,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,,,,,,,22558; 22585; 22853 x2,generator,high,distractor
+stress-0054,synthetic alif (clean),,,L5-S1,,,,L5-S1,,,,,,,22558; 22853,generator,high,clean
+stress-0055,synthetic plf (range),,L3-L4 | L4-L5 | L5-S1,,,,,,,,,L3 | L4 | L5 | S1,,,22612; 22614 x2; 22842,generator,high,range
+stress-0056,synthetic partial (shorthand),,,,,,L5-S1,,,,,,,,63030,generator,high,shorthand
+stress-0057,synthetic cerv_partial (spelled),,,,,,C4-C5 | C5-C6,,,,,,,,63020; 63035,generator,high,spelled
+stress-0058,synthetic cerv_partial (lone_vertebra_recoverable),,,,,,C4-C5,,,,,,,,63020,generator,high,lone_vertebra_recoverable
+stress-0059,synthetic partial (lone_vertebra_ambiguous),,,,,,L3-L4,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0060,synthetic alif (missing_approach),,,L4-L5,,,,L4-L5,,,,,,,22558; 22853,generator,high,missing_approach
+stress-0061,synthetic plf (contradiction),,L3-L4 | L4-L5 | L5-S1,,,L3-L4 | L4-L5 | L5-S1,,,,,,L3 | L4 | L5 | S1,,,22612; 22614 x2; 22842; 63047; 63048 x2,generator,high,contradiction
+stress-0062,synthetic cerv_partial (distractor),,,,,,C4-C5,,,,,,,,63020,generator,high,distractor
+stress-0063,synthetic acdf (clean),,,,C3-C4 | C4-C5 | C5-C6,,,C3-C4 | C4-C5 | C5-C6,,,,,C3 | C4 | C5 | C6,,22551; 22552 x2; 22846; 22853 x3,generator,high,clean
+stress-0064,synthetic cerv_partial (range),,,,,,C6-C7,,,,,,,,63020,generator,high,range
+stress-0065,synthetic transped (shorthand),,,,,,,,L2-L3,,,,,,63056,generator,high,shorthand
+stress-0066,synthetic cerv_partial (spelled),,,,,,C5-C6,,,,,,,,63020,generator,high,spelled
+stress-0067,synthetic partial (lone_vertebra_recoverable),,,,,,L4-L5,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0068,synthetic partial (lone_vertebra_ambiguous),,,,,,L4-L5,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0069,synthetic lam (missing_approach),,,,,L3-L4,,,,,,,,,63047,generator,high,missing_approach
+stress-0070,synthetic lam (contradiction),,,,,L2-L3 | L3-L4 | L4-L5,,,,,,,,,63047; 63048 x2,generator,high,contradiction
+stress-0071,synthetic alif (distractor),,,L5-S1,,,,L5-S1,,,,,,,22558; 22853,generator,high,distractor
+stress-0072,synthetic cerv_lam (clean),,,,,C3-C4 | C4-C5 | C5-C6 | C6-C7,,,,,,,,,63045; 63048 x3,generator,high,clean
+stress-0073,synthetic partial (range),,,,,,L3-L4,,,,,,,,63030,generator,high,range
+stress-0074,synthetic tlif (shorthand),L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22633; 22634; 22842; 22853 x2,generator,high,shorthand
+stress-0075,synthetic plif (spelled),L3-L4 | L4-L5,,,,,L3-L4 | L4-L5,L3-L4 | L4-L5,,,,L3 | L4 | L5,,,22630; 22632; 22842; 22853 x2,generator,high,spelled
+stress-0076,synthetic cerv_partial (lone_vertebra_recoverable),,,,,,C4-C5,,,,,,,,63020,generator,high,lone_vertebra_recoverable
+stress-0077,synthetic partial (lone_vertebra_ambiguous),,,,,,L5-S1,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0078,synthetic alif (missing_approach),,,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,,,,,,,22558; 22585; 22853 x2,generator,high,missing_approach
+stress-0079,synthetic acdf (contradiction),,,,C4-C5,,,C4-C5,,,,,C4 | C5,,22551; 22845; 22853,generator,high,contradiction
+stress-0080,synthetic transped (distractor),,,,,,,,L3-L4,,,,,,63056,generator,high,distractor
+stress-0081,synthetic partial (clean),,,,,,L5-S1,,,,,,,,63030,generator,high,clean
+stress-0082,synthetic lam (range),,,,,L1-L2 | L2-L3,,,,,,,,,63047; 63048,generator,high,range
+stress-0083,synthetic partial (shorthand),,,,,,L3-L4,,,,,,,,63030,generator,high,shorthand
+stress-0084,synthetic cerv_partial (spelled),,,,,,C5-C6 | C6-C7,,,,,,,,63020; 63035,generator,high,spelled
+stress-0085,synthetic partial (lone_vertebra_recoverable),,,,,,L4-L5,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0086,synthetic partial (lone_vertebra_ambiguous),,,,,,L5-S1,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0087,synthetic cerv_partial (missing_approach),,,,,,C5-C6 | C6-C7,,,,,,,,63020; 63035,generator,high,missing_approach
+stress-0088,synthetic tlif (contradiction),L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4-L5 | L5-S1,L4-L5 | L5-S1,,,,L4 | L5 | S1,,,22633; 22634; 22842; 22853 x2,generator,high,contradiction
+stress-0089,synthetic transped (distractor),,,,,,,,L4-L5,,,,,,63056,generator,high,distractor
+stress-0090,synthetic partial (clean),,,,,,L4-L5 | L5-S1,,,,,,,,63030; 63035,generator,high,clean
+stress-0091,synthetic cda (range),,,,,,,,,,C4-C5,,,,22856,generator,high,range
+stress-0092,synthetic tlif (shorthand),L5-S1,,,,,L5-S1,L5-S1,,,,L5 | S1,,,22630; 22840; 22853,generator,high,shorthand
+stress-0093,synthetic cerv_partial (spelled),,,,,,C5-C6 | C6-C7,,,,,,,,63020; 63035,generator,high,spelled
+stress-0094,synthetic partial (lone_vertebra_recoverable),,,,,,L5-S1,,,,,,,,63030,generator,high,lone_vertebra_recoverable
+stress-0095,synthetic partial (lone_vertebra_ambiguous),,,,,,L5-S1,,,,,,,,63030,generator,low,lone_vertebra_ambiguous
+stress-0096,synthetic transped (missing_approach),,,,,,,,L4-L5,,,,,,63056,generator,high,missing_approach
+stress-0097,synthetic acdf (contradiction),,,,C3-C4 | C4-C5,,,C3-C4 | C4-C5,,,,,C3 | C4 | C5,,22551; 22552; 22845; 22853 x2,generator,high,contradiction
+stress-0098,synthetic redo (distractor),,,,,,,,,L4-L5,,,,,63042,generator,high,distractor
+stress-0099,synthetic transped (clean),,,,,,,,L2-L3,,,,,,63056,generator,high,clean
+stress-0100,synthetic plf (range),,L4-L5,,,,,,,,,L4 | L5,,,22612; 22840,generator,high,range
+stress-0101,synthetic cda (shorthand),,,,,,,,,,C4-C5 | C5-C6,,,,22856; 22858,generator,high,shorthand
+stress-0102,synthetic tlif (spelled),L5-S1,,,,,L5-S1,L5-S1,,,,L5 | S1,,,22630; 22840; 22853,generator,high,spelled
+stress-0103,synthetic cerv_partial (lone_vertebra_recoverable),,,,,,C4-C5,,,,,,,,63020,generator,high,lone_vertebra_recoverable
+stress-0104,synthetic cerv_partial (lone_vertebra_ambiguous),,,,,,C4-C5,,,,,,,,63020,generator,low,lone_vertebra_ambiguous
+stress-0105,synthetic acdf_removal (missing_approach),,,,C4-C5 | C5-C6,,,C4-C5 | C5-C6,,,,,C4 | C5 | C6,C6 | C7,22551; 22552; 22845; 22853 x2; 22855,generator,high,missing_approach
+stress-0106,synthetic lam (contradiction),,,,,L5-S1,,,,,,,,,63047,generator,high,contradiction
+stress-0107,synthetic partial (distractor),,,,,,L3-L4,,,,,,,,63030,generator,high,distractor

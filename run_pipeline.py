@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--no-repair", action="store_true")
     ap.add_argument("--no-bayes-net", action="store_true")
     ap.add_argument("--learn-params", default=None, metavar="LABELS_CSV")
+    ap.add_argument("--learn-extractions", help="extractions of the labeled notes, when --extractions is a different set")
     ap.add_argument("--front-decompressions", action="store_true")
     ap.add_argument("--soft-rules", type=float, default=None)
     ap.add_argument("--first-run-only", action="store_true")
@@ -77,7 +78,16 @@ def main():
     if args.learn_params:
         gold = pd.read_csv(args.learn_params, dtype=str).fillna("")
         gold = gold[gold["gold_codes"].str.strip() != ""].set_index("uid")
-        stats = {uid: note_statistics(notes[uid], gold.loc[uid], config) for uid in notes if uid in gold.index}
+        # Learn from the labeled notes' own extractions. For a new set (stress, held-out) these are
+        # the test-set extractions, and every new note gets the parameters fit on all labeled notes.
+        train_notes = notes
+        if args.learn_extractions:
+            train_df = load(args.learn_extractions)
+            train_notes = {uid: g.sort_values("run").to_dict("records") for uid, g in train_df.groupby("uid", sort=False)}
+        stats = {uid: note_statistics(train_notes[uid], gold.loc[uid], config) for uid in train_notes if uid in gold.index}
+        if not stats:
+            raise SystemExit(f"no note in the extractions has a label in {args.learn_params}; "
+                             "pass --learn-extractions with the labeled notes' extractions")
         for s in stats.values():
             total = s if total is None else add(total, s)
         fusion, decompression = fit(total)
@@ -98,6 +108,11 @@ def main():
             margin=round(result.margin, 3) if math.isfinite(result.margin) else "inf",
             fact_probs=json.dumps({k: {s: round(p, 3) for s, p in v.items()} for k, v in result.fact_probs.items()}),
             flagged=result.flagged,
+            flag_reason=result.flag_reason,
+            runner_up=format_codes(result.runner_up),
+            run_agreement=round(result.run_agreement, 3),
+            n_uncertain=len(result.uncertain),
+            uncertain=" / ".join(result.uncertain[:10]),
             n_runs=result.n_runs,
             n_edits=result.n_edits,
             edits=" / ".join(result.edits[:20]),

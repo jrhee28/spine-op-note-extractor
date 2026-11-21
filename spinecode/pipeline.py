@@ -21,9 +21,9 @@ from .interspaces import (DECOMPRESSION_PARAMS, FUSION_PARAMS, NoisyOrParams, in
                           interspace_posteriors, naive_interspace_posteriors, naive_interspace_set, sample_joint)
 from .levels import parse_levels
 
-FUSION_FIELDS = ["TLIF", "PLIF", "PosterolateralFusion", "ALIF", "XLIF", "ACDF", "InterbodyDevice"]
-DECOMPRESSION_FIELDS = ["AnyDecompression", "PartialDecompression"]
-VERTEBRA_FIELDS = ["InstrumentedFusion", "AnteriorPlate"]
+FUSION_FIELDS = ["TLIF", "PLIF", "PosterolateralFusion", "ALIF", "XLIF", "ACDF", "InterbodyDevice", "CDA"]
+DECOMPRESSION_FIELDS = ["AnyDecompression", "PartialDecompression", "TranspedicularDecompression", "RevisionDecompression"]
+VERTEBRA_FIELDS = ["InstrumentedFusion", "AnteriorPlate", "AnteriorHardwareRemoval"]
 
 
 @dataclass
@@ -54,6 +54,11 @@ class NoteResult:
     n_runs: int
     n_edits: int                      # total stage-1 repairs across runs
     edits: list
+    runner_up: Counter = field(default_factory=Counter)  # second-best code set from the CSP
+    run_agreement: float = 1.0        # share of runs whose own reading gives the final code set
+    uncertain: list = field(default_factory=list)       # facts the pipeline is unsure about: "fact interspace p"
+    worlds: list = field(default_factory=list, repr=False)  # sampled (facts, codes), for asking questions
+    flag_reason: str = ""
 
 
 def field_levels(run: dict, name: str, config: PipelineConfig = PipelineConfig()) -> set:
@@ -87,6 +92,9 @@ def _facts_from_fields(post: dict) -> dict:
         "decompression_full": full,
         "decompression_partial": partial,
         "interbody_device": post["InterbodyDevice"],
+        "transpedicular_decompression": post["TranspedicularDecompression"],
+        "reexploration_decompression": post["RevisionDecompression"],
+        "cervical_arthroplasty": post["CDA"],
     }
 
 
@@ -111,6 +119,7 @@ def fact_probabilities(runs: list[dict], config: PipelineConfig = PipelineConfig
     vertebra_samples = {
         "posterior_instrumented": field_runs["InstrumentedFusion"],
         "anterior_plate": field_runs["AnteriorPlate"],
+        "anterior_hardware_removal": field_runs["AnteriorHardwareRemoval"],
     }
     return _facts_from_fields(pooled), vertebra_samples, per_run
 
@@ -138,10 +147,13 @@ def sample_world(joints: dict, u_fusion: float, u_decompression: float) -> Facts
         decompression_full=set(draw("AnyDecompression") - partial),
         decompression_partial=set(partial),
         interbody_device=set(draw("InterbodyDevice")),
+        transpedicular_decompression=set(draw("TranspedicularDecompression")),
+        reexploration_decompression=set(draw("RevisionDecompression")),
+        cervical_arthroplasty=set(draw("CDA")),
     )
 
 
-def code_marginals(per_run: list, vertebra_samples: dict, config: PipelineConfig) -> dict:
+def code_marginals(per_run: list, vertebra_samples: dict, config: PipelineConfig, worlds_out: list = None) -> dict:
     """Sample fact worlds and tally code units. Each world first picks one extractor run
     (a bootstrap over runs, which keeps that run's facts correlated), then draws that run's
     interspaces from the Bayes-net joint (which carries the vertebra -> interspace ambiguity)."""
@@ -156,6 +168,8 @@ def code_marginals(per_run: list, vertebra_samples: dict, config: PipelineConfig
             setattr(facts, k, set(samples[r]) if samples else set())
         codes = facts_to_codes(facts, config.coding)
         worlds.append(codes)
+        if worlds_out is not None:
+            worlds_out.append((facts, codes))
         seen.update(codes)
     for codes in worlds:
         for code in seen:
@@ -175,8 +189,19 @@ def run_note(uid: str, runs: list[dict], config: PipelineConfig = PipelineConfig
 
     probs, vertebra_samples, per_run = fact_probabilities(runs, config)
     facts = map_facts(probs, vertebra_samples)
-    marginals = code_marginals(per_run, vertebra_samples, config)
-    codes, margin = coding_csp.decide(marginals, config.rule_weight)
+    worlds = []
+    marginals = code_marginals(per_run, vertebra_samples, config, worlds_out=worlds)
+    codes, runner_up, margin = coding_csp.decide_top2(marginals, config.rule_weight)
+
+    # How many runs, read on their own, give the final answer? (the agreement signal for flagging)
+    agree = 0
+    for run in runs:
+        p1, v1, _ = fact_probabilities([run], config)
+        agree += facts_to_codes(map_facts(p1, v1), config.coding) == codes
+    uncertain = sorted(
+        (f"{name} {space} {p:.2f}" for name, ps in probs.items() for space, p in ps.items() if 0.15 < p < 0.85),
+    )
+    flagged = margin < config.flag_margin
     return NoteResult(
         uid=uid,
         facts=facts,
@@ -184,8 +209,29 @@ def run_note(uid: str, runs: list[dict], config: PipelineConfig = PipelineConfig
         codes=codes,
         rules_codes=facts_to_codes(facts, config.coding),
         margin=margin,
-        flagged=margin < config.flag_margin,
+        flagged=flagged,
         n_runs=len(runs),
         n_edits=len(edits),
         edits=edits,
+        runner_up=runner_up,
+        run_agreement=agree / len(runs) if runs else 0.0,
+        uncertain=uncertain,
+        worlds=worlds,
+        flag_reason=explain(codes, runner_up, margin, agree, len(runs), uncertain) if flagged else "",
     )
+
+
+def explain(codes: Counter, runner_up: Counter, margin: float, agree: int, n_runs: int, uncertain: list) -> str:
+    """One line a coder can act on: what the system is torn between, and why."""
+    from .codes import format_codes
+
+    parts = []
+    if runner_up:
+        only_best = format_codes(codes - runner_up) or "nothing"
+        only_runner = format_codes(runner_up - codes) or "nothing"
+        parts.append(f"close call ({margin:.2f} nats): chose {only_best} over {only_runner}")
+    if n_runs > 1 and agree < n_runs:
+        parts.append(f"{n_runs - agree} of {n_runs} extractor runs read it differently")
+    if uncertain:
+        parts.append("unsure about " + ", ".join(u.rsplit(" ", 1)[0] for u in uncertain[:3]))
+    return "; ".join(parts)

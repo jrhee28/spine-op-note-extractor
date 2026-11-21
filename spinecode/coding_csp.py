@@ -51,16 +51,24 @@ def build(marginals: dict, rule_weight: float = math.inf) -> WeightedCSP:
     return csp
 
 
-def decide(marginals: dict, rule_weight: float = math.inf) -> tuple[Counter, float]:
-    """Return (best code set, margin to the second-best code set; inf if only one is possible)."""
+def decide_top2(marginals: dict, rule_weight: float = math.inf) -> tuple[Counter, Counter, float]:
+    """Return (best code set, second-best code set, margin between them; inf if only one is possible)."""
     if not marginals:
-        return Counter(), math.inf
+        return Counter(), Counter(), math.inf
     results = solve(build(marginals, rule_weight), k=2)
     if not results:
-        return Counter(), 0.0
+        return Counter(), Counter(), 0.0
+    as_codes = lambda a: Counter({c: u for c, u in a.items() if u > 0})
     best_cost, best = results[0]
-    margin = results[1][0] - best_cost if len(results) > 1 else math.inf
-    return Counter({c: u for c, u in best.items() if u > 0}), margin
+    if len(results) < 2:
+        return as_codes(best), Counter(), math.inf
+    return as_codes(best), as_codes(results[1][1]), results[1][0] - best_cost
+
+
+def decide(marginals: dict, rule_weight: float = math.inf) -> tuple[Counter, float]:
+    """Return (best code set, margin to the second-best code set; inf if only one is possible)."""
+    best, _, margin = decide_top2(marginals, rule_weight)
+    return best, margin
 
 
 def repair_code_set(codes: Counter, confidence: float = 0.9) -> Counter:

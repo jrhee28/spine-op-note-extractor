@@ -32,10 +32,14 @@ PAIRS = {
         (["ALIF", "XLIF"], ["anterior_interbody"]),
         (["ACDF"], ["acdf"]),
         (["InterbodyDevice"], ["interbody_device"]),
+        (["CDA"], ["cervical_arthroplasty"]),
     ],
     "decompression": [
-        (["AnyDecompression"], ["decompression_full", "decompression_partial"]),
+        (["AnyDecompression"], ["decompression_full", "decompression_partial",
+                                "transpedicular_decompression", "reexploration_decompression"]),
         (["PartialDecompression"], ["decompression_partial"]),
+        (["TranspedicularDecompression"], ["transpedicular_decompression"]),
+        (["RevisionDecompression"], ["reexploration_decompression"]),
     ],
 }
 SMOOTHING = 1.0
