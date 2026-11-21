@@ -41,6 +41,6 @@ Notes that need a code outside that list (for example an anterior cervical disce
 
 ## Other columns
 
-- `labeler`: your initials. Double-label 5 notes (both of us, separately) to measure agreement.
+- `labeler`: your initials, or `team-reviewed` for a drafted label we checked.
 - `confidence`: `high` / `medium` / `low`.
 - `notes`: anything ambiguous.

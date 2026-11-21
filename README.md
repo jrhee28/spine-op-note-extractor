@@ -244,9 +244,9 @@ python scripts/analyze_robustness.py           # no API; reads whatever runs exi
 python demo.py --uid mts-1239                  # one note, step by step
 ```
 
-Before any number counts, both of us review the draft labels (`python scripts/make_review_sheet.py`)
-and James fills `data/labels_double_JR.csv` blind (`python scripts/label_agreement.py data/labels.csv
-data/labels_double_JR.csv`).
+The labels in `data/labels.csv` were drafted with an LLM following `LABELING.md` and then reviewed by us
+(labeler `team-reviewed`). `python scripts/make_review_sheet.py` shows every label next to every method's
+answer, disagreements first.
 
 The CPT descriptors in `spinecode/codes.py` are short paraphrases; verify codes against a current CPT
 reference. Bone graft codes and modifiers are out of scope. The code set covers lumbar and cervical

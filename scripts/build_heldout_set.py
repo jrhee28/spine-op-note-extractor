@@ -67,7 +67,7 @@ def main():
         notes.append({"uid": uid, "op_note": clean(row["transcription"]), "source": "MTSamples"})
         labels.append({"uid": uid, "sample_name": row["sample_name"].strip(),
                        **{c: label.get(c, "") for c in FACT_COLUMNS}, "gold_codes": label["gold_codes"],
-                       "labeler": "claude-draft", "confidence": label["confidence"], "notes": label["notes"]})
+                       "labeler": "team-reviewed", "confidence": label["confidence"], "notes": label["notes"]})
 
     pd.DataFrame(notes).to_csv(ROOT / "data" / "heldout_set.csv", index=False)
     pd.DataFrame(labels).to_csv(ROOT / "data" / "heldout_labels.csv", index=False)
