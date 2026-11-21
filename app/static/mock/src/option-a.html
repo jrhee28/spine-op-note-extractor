@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A: Coding worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: typed transcription on the left, a claim-form worksheet on the right; form ink is red, typed entries are black */
+  --form: #C8371F;        /* claim-form drop-out red */
+  --form-soft: #F2C9C0;
+  --form-wash: #FDF4F1;
+  --typed: #141414;
+  --paper: #FFFFFF;
+  --desk: #DCDFE2;
+  --pencil: #5B6068;
+  --label: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  --type: "Courier Prime", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--desk); color: var(--typed); font-family: var(--type); font-size: 15px; line-height: 1.55; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--typed); outline-offset: 2px; }
+
+.frame { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+.strip { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background: #2B2E33; color: #E9EAEC; font-family: var(--label); font-size: 14px; letter-spacing: .04em; }
+.strip b { font-weight: 700; letter-spacing: .08em; }
+.strip span { color: #A9ADB3; }
+
+.desk { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 20px; padding: 20px; max-width: 1480px; width: 100%; margin: 0 auto; }
+.sheet { min-height: 0; overflow: auto; background: var(--paper); box-shadow: 0 1px 0 #BFC3C8, 0 8px 24px rgba(20, 20, 20, .12); }
+
+/* transcription */
+.note { padding: 40px 48px 56px; }
+.note-head { display: flex; justify-content: space-between; font-family: var(--label); font-size: 12px; letter-spacing: .1em; color: var(--pencil); border-bottom: 1px solid #C9CDD2; padding-bottom: 8px; margin-bottom: 20px; text-transform: uppercase; }
+.note h3 { margin: 18px 0 2px; font: 700 15px var(--type); text-decoration: underline; text-underline-offset: 3px; }
+.note p { margin: 0 0 10px; max-width: 68ch; }
+.note mark { background: none; color: inherit; border-bottom: 2px solid var(--typed); padding-bottom: 1px; cursor: pointer; }
+.note mark::after { content: attr(data-line); font: 700 10px var(--label); color: #fff; background: var(--typed); border-radius: 50%; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 3px; vertical-align: 5px; }
+.note mark.q { border-bottom: 2px dashed var(--form); }
+.note mark.q::after { background: var(--form); content: attr(data-line) "?"; width: 20px; border-radius: 8px; }
+
+/* worksheet */
+.form { background: var(--form-wash); color: var(--form); font-family: var(--label); padding: 28px 28px 32px; }
+.form-title { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--form); padding-bottom: 6px; }
+.form-title h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.form-title span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.boxes { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; border-left: 1px solid var(--form); }
+.box { border-right: 1px solid var(--form); border-bottom: 1px solid var(--form); padding: 4px 8px 8px; min-height: 52px; }
+.lab { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.val { font: 400 16px var(--type); color: var(--typed); }
+.val.alert { font-weight: 700; }
+
+.lines { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.lines caption { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 4px; }
+.lines th { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; text-align: left; padding: 4px 8px; border: 1px solid var(--form); background: var(--form-soft); color: #7E1F10; }
+.lines td { border: 1px solid var(--form); padding: 8px; vertical-align: top; height: 58px; }
+.lines .n { width: 34px; text-align: center; font-weight: 700; font-size: 15px; }
+.lines .cpt { width: 96px; font: 700 20px var(--type); color: var(--typed); letter-spacing: .02em; }
+.lines .u { width: 62px; text-align: center; font: 400 18px var(--type); color: var(--typed); }
+.lines .d { font: 400 14.5px/1.4 var(--type); color: var(--typed); }
+.lines .d small { display: block; font: 500 12.5px var(--label); color: var(--pencil); margin-top: 2px; letter-spacing: .01em; }
+.lines .k { width: 112px; }
+.lines tr.pend td { background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(200, 55, 31, .10) 7px 8px); }
+.lines tr.pend .cpt, .lines tr.pend .u { color: #8E949B; }
+.lines tr.blank td { height: 34px; }
+.tick { display: flex; gap: 10px; font: 600 12px var(--label); letter-spacing: .05em; text-transform: uppercase; color: var(--form); }
+.tick label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.tick i { width: 15px; height: 15px; border: 1.5px solid var(--form); display: inline-grid; place-items: center; font: 700 13px var(--type); color: var(--typed); font-style: normal; background: #fff; }
+
+.query { margin-top: 18px; border: 2px solid var(--form); background: #fff; }
+.query-head { background: var(--form); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; display: flex; justify-content: space-between; }
+.query-body { padding: 14px 16px 16px; }
+.query-q { margin: 0 0 12px; font: 700 19px/1.35 var(--type); color: var(--typed); }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.answers button { height: 40px; min-width: 88px; padding: 0 16px; border: 2px solid var(--typed); background: #fff; color: var(--typed); font: 700 14px var(--label); letter-spacing: .08em; text-transform: uppercase; }
+.answers button:hover { background: var(--typed); color: #fff; }
+.answers button.soft { border-color: #A9ADB3; color: var(--pencil); }
+.query-note { margin: 10px 0 0; font: 500 13px var(--label); color: var(--pencil); letter-spacing: .01em; }
+
+.submit { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--form); }
+.submit .box { border: 0; }
+.submit .val { font-size: 21px; font-weight: 700; }
+.submit .go { display: flex; align-items: stretch; gap: 0; border-left: 1px solid var(--form); }
+.submit button { padding: 0 22px; border: 0; font: 700 14px var(--label); letter-spacing: .08em; text-transform: uppercase; }
+.submit .copy { background: #fff; color: var(--typed); border-right: 1px solid var(--form); }
+.submit .send { background: var(--typed); color: #fff; }
+.rule-ok { margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+@media (max-width: 960px) {
+  body { height: auto; } .frame { height: auto; }
+  .desk { grid-template-columns: 1fr; padding: 12px; } .sheet { overflow: visible; }
+  .note { padding: 24px 20px; } .form { padding: 20px 16px; }
+  .boxes { grid-template-columns: 1fr 1fr; } .lines .k { width: auto; } .tick { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="strip"><b>SPINE CODER</b><span>Tester A12 &nbsp;·&nbsp; 12 of 25 notes today &nbsp;·&nbsp; Help</span></div>
+  <main class="desk">
+    <section class="sheet" aria-label="Operative note">
+      <article class="note">
+        <div class="note-head"><span>Operative report · transcription</span><span>Note mts-1253 · 4,355 characters</span></div>
+        {{NOTE}}
+      </article>
+    </section>
+
+    <section class="sheet form" aria-label="Coding worksheet">
+      <div class="form-title"><h1>Coding worksheet</h1><span>CPT · spine procedures</span></div>
+      <div class="boxes">
+        <div class="box"><span class="lab">1. Note</span><span class="val">mts-1253</span></div>
+        <div class="box"><span class="lab">2. Readings</span><span class="val">3</span></div>
+        <div class="box"><span class="lab">3. In agreement</span><span class="val alert">2 of 3</span></div>
+        <div class="box"><span class="lab">4. Status</span><span class="val alert">1 QUERY OPEN</span></div>
+      </div>
+
+      <table class="lines">
+        <caption>24. Procedures found in the note</caption>
+        <thead><tr><th class="n">Line</th><th>D. CPT</th><th>G. Units</th><th>Description and basis</th><th>Coder</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="cpt">22551</td><td class="u">1</td>
+            <td class="d">Anterior cervical discectomy and arthrodesis, first interspace<small>ACDF at C4-C5 · underlined in the note as 1</small></td>
+            <td class="k"><div class="tick"><label><i>X</i>Keep</label><label><i></i>Strike</label></div></td></tr>
+          <tr><td class="n">2</td><td class="cpt">22845</td><td class="u">1</td>
+            <td class="d">Anterior instrumentation, 2 to 3 vertebral segments<small>Anterior plate at C4, C5 · underlined in the note as 2</small></td>
+            <td class="k"><div class="tick"><label><i>X</i>Keep</label><label><i></i>Strike</label></div></td></tr>
+          <tr class="pend"><td class="n">3</td><td class="cpt">22853</td><td class="u">1</td>
+            <td class="d">Interbody device (synthetic cage or spacer)<small>Pending the query below · 1 of 3 readings found a device</small></td>
+            <td class="k"><div class="tick"><label><i></i>Keep</label><label><i></i>Strike</label></div></td></tr>
+          <tr class="blank"><td class="n">4</td><td></td><td></td><td class="d"><button style="border:0;background:none;padding:0;color:var(--form);font:600 12px var(--label);letter-spacing:.06em;text-transform:uppercase;text-decoration:underline">Add a line</button></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="query">
+        <div class="query-head"><span>Query to coder · line 3</span><span>Answer to finish</span></div>
+        <div class="query-body">
+          <p class="query-q">Was an interbody device (cage or spacer) placed at C4-C5?</p>
+          <div class="answers"><button>Yes</button><button>No</button><button class="soft">Not stated</button></div>
+          <p class="query-note">A machined bone graft is not a device. Answer Yes only for a synthetic cage or spacer.</p>
+        </div>
+      </div>
+
+      <div class="submit">
+        <div class="box"><span class="lab">31. Codes to submit</span><span class="val">22551; 22845</span></div>
+        <div class="go"><button class="copy">Copy</button><button class="send">Submit codes</button></div>
+      </div>
+      <div class="rule-ok">Edit check: passes all coding rules</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
