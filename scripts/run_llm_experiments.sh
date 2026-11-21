@@ -31,8 +31,8 @@ run outputs/llm_codes_candidates_heldout.csv python baseline_llm_codes.py --inpu
 
 # No API from here on
 python run_pipeline.py --extractions outputs/extractions_v2.xlsx --out outputs/pipeline.csv --learn-params data/labels.csv
-python run_pipeline.py --extractions outputs/extractions_stress.xlsx --out outputs/pipeline_stress.csv --learn-params data/labels.csv
-python run_pipeline.py --extractions outputs/extractions_heldout.xlsx --out outputs/pipeline_heldout.csv --learn-params data/labels.csv
+python run_pipeline.py --extractions outputs/extractions_stress.xlsx --out outputs/pipeline_stress.csv --learn-params data/labels.csv --learn-extractions outputs/extractions_v2.xlsx
+python run_pipeline.py --extractions outputs/extractions_heldout.xlsx --out outputs/pipeline_heldout.csv --learn-params data/labels.csv --learn-extractions outputs/extractions_v2.xlsx
 python run_pipeline.py --extractions outputs/extractions_deepseek.xlsx --out outputs/pipeline_deepseek.csv --learn-params data/labels.csv
 python train_small_extractor.py --apply data/test_set.csv data/stress_test.csv data/heldout_set.csv \
   --out outputs/extractions_small.csv outputs/extractions_small_stress.csv outputs/extractions_small_heldout.csv
