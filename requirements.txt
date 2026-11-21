@@ -6,3 +6,5 @@ openpyxl>=3.1
 python-dotenv>=1.0
 matplotlib>=3.8   # only for scripts/analyze_results.py (figures)
 tabulate>=0.9    # only for the markdown tables in scripts/analyze_robustness.py
+fastapi>=0.115    # web app (app/)
+uvicorn>=0.30     # web app server

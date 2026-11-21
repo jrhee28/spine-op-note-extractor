@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spine Op Note Coder</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Spine Op Note Coder</span>
+      <span class="brand-sub">CPT coding for spine operative notes</span>
+    </div>
+    <label class="tester">
+      <span>Tester ID</span>
+      <input id="tester" type="text" autocomplete="off" placeholder="optional">
+    </label>
+  </header>
+
+  <main class="workspace">
+    <section class="panel note-panel" aria-labelledby="note-title">
+      <div class="panel-head">
+        <h1 id="note-title">Operative note</h1>
+        <label class="sample">
+          <span class="visually-hidden">Load a sample note</span>
+          <select id="sample">
+            <option value="">Load a sample note</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="note" spellcheck="false"
+        placeholder="Paste the full operative note here, including the procedure list and the description of the operation."></textarea>
+      <p class="notice">Use de-identified notes only. Do not paste real patient information.</p>
+      <div class="controls">
+        <fieldset class="reader" aria-label="Who reads the note">
+          <legend>Read the note with</legend>
+          <label><input type="radio" name="reader" value="cloud" checked> Course LLM <span class="hint">(most accurate, sent to the course API)</span></label>
+          <label><input type="radio" name="reader" value="local"> Local model <span class="hint">(stays on this computer, less accurate)</span></label>
+        </fieldset>
+        <div class="actions">
+          <span id="count" class="count">0 characters</span>
+          <button id="run" class="primary" type="button">Code note</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+      <div class="panel-head"><h2 id="result-title">Codes</h2></div>
+
+      <div id="empty" class="empty">
+        <p>Paste a note and select <strong>Code note</strong>.</p>
+        <p class="muted">You will get the CPT codes, what each one is based on and the sentence in the note it comes from. If the note is ambiguous, you will get one question to answer instead of a guess.</p>
+      </div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="bar"><span></span></div>
+        <p id="loading-text">Reading the note...</p>
+      </div>
+
+      <div id="error" class="banner error" hidden></div>
+
+      <div id="result" hidden>
+        <div id="status" class="banner"></div>
+
+        <div id="question" class="question" hidden>
+          <p class="q-label">One question</p>
+          <p id="q-text" class="q-text"></p>
+          <div class="q-buttons">
+            <button type="button" data-answer="yes">Yes</button>
+            <button type="button" data-answer="no">No</button>
+          </div>
+        </div>
+
+        <table class="codes">
+          <thead>
+            <tr><th scope="col">Code</th><th scope="col">Units</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody id="codes"></tbody>
+        </table>
+        <p id="rules" class="rules"></p>
+
+        <div class="final">
+          <label for="final">Codes to submit</label>
+          <div class="final-row">
+            <input id="final" type="text" autocomplete="off">
+            <button id="copy" type="button">Copy</button>
+            <button id="accept" class="primary" type="button">Accept</button>
+          </div>
+          <p id="accepted" class="muted" hidden>Recorded. Paste the next note to continue.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Codes come from a fixed code set for lumbar and cervical fusion, instrumentation, interbody devices and posterior decompression. Bone graft codes and modifiers are not included. Descriptions are short paraphrases, not official CPT text. Always check the result against the note.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

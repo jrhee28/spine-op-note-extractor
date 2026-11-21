@@ -184,6 +184,25 @@ Real operative notes contain PHI.
 
 ---
 
+## Web app: paste a note, get the codes
+
+```bash
+pip install -r requirements.txt
+uvicorn app.server:app --port 8221      # then open http://localhost:8221
+```
+
+Paste an operative note (or load a sample) and select **Code note**. You get the CPT codes, what each
+one is based on and the sentence in the note it comes from, or, when the note is ambiguous, one yes/no
+question whose answer resolves it. **Accept** records the final codes, whether they were edited and the
+seconds to decision in `outputs/study_log.csv` (for the user study; local and gitignored).
+
+- **Course LLM** reads the note 3 times through the provider in `.env` (a few cents per note).
+- **Local model** reads it once with the small model trained on synthetic notes. Nothing leaves the
+  computer, but it is much less accurate.
+- Use de-identified notes only. The app keeps answers in memory and writes nothing but the study log.
+- Code: `app/server.py` (API), `app/explain.py` (plain-language explanations, source sentences),
+  `app/static/` (page). Tests: `tests/test_app.py`.
+
 ## CS221 project: from extracted levels to CPT codes
 
 Everything below sits on top of the extractor and runs without an API key once you have an
