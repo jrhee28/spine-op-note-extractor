@@ -1,0 +1,34 @@
+@font-face { font-family: "Plex Sans"; font-weight: 400; font-display: swap; src: url("/static/fonts/plex-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 500; font-display: swap; src: url("/static/fonts/plex-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 600; font-display: swap; src: url("/static/fonts/plex-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("/static/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; font-display: swap; src: url("/static/fonts/plex-mono-500.woff2") format("woff2"); }
+
+:root {
+  /* type */
+  --sans: "Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --t-xs: 12px; --t-sm: 13px; --t-md: 15px; --t-base: 16px; --t-lg: 18px; --t-xl: 22px; --t-2xl: 28px;
+
+  /* color */
+  --paper: #FAFAF7;
+  --surface: #FFFFFF;
+  --sunken: #F3F3EF;
+  --ink: #16202A;
+  --ink-2: #55606B;
+  --ink-3: #7B848E;
+  --line: #DFE2E6;
+  --line-soft: #ECEEF0;
+  --accent: #0F5C63;
+  --accent-hover: #0B4A50;
+  --accent-tint: #E4F0F1;
+  --accent-mark: #CFE6E8;
+  --ready: #1B6B45;  --ready-tint: #E9F4EE;
+  --review: #8A5A00; --review-tint: #FBF3E0;
+  --error: #A12B2B;  --error-tint: #FAECEC;
+
+  /* shape */
+  --r-surface: 8px; --r-control: 6px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --bar-h: 64px; --top-h: 56px;
+}
