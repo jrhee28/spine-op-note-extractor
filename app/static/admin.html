@@ -4,53 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spine Coder usage</title>
-<link rel="stylesheet" href="/static/app.css?v=5">
+<link rel="stylesheet" href="/static/app.css?v=7">
 </head>
 <body>
-<main class="usage">
-  <div class="brand">Spine Coder <nav><a href="/">Back to the app</a><button type="button" id="refresh">Refresh</button></nav></div>
-  <h1 class="head" id="head">Usage</h1>
-  <p class="sub" id="sub"></p>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fff"><rect x="5" y="2" width="10" height="4" rx="1.6"/><rect x="3.500" y="8" width="13" height="4" rx="1.6"/><rect x="5" y="14" width="10" height="4" rx="1.6"/></svg></div>
+    <a href="/" data-tip="Code a note" aria-label="Code a note"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
+    <a href="/admin" aria-current="page" data-tip="Usage" aria-label="Usage"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+    <button type="button" id="signout" class="push" data-tip="Sign out" aria-label="Sign out"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
+  </nav>
+  <header class="topbar">
+    <div class="crumbs"><span>Admin</span><span aria-hidden="true">/</span><b>Usage</b></div>
+    <span class="chip" id="state">Loading</span>
+    <div class="end"><button type="button" class="btn sm" id="refresh">Refresh</button></div>
+  </header>
 
-  <div class="meter" id="meter" role="img" aria-label="Budget used"><i id="meter-fill"></i><b style="left:50%"></b><b style="left:80%"></b></div>
-  <div class="scale"><span>$0</span><span>Warning at 50% and 80%</span><span id="scale-end"></span></div>
+  <main class="usage"><div class="usage-in">
+    <section class="card budget">
+      <div class="lab">Course LLM budget</div>
+      <div class="num" id="num"></div>
+      <div class="meter" id="meter" role="img" aria-label="Budget used"><i id="meter-fill"></i><b style="left:50%"></b><b style="left:80%"></b></div>
+      <div class="scale"><span>$0</span><span>Alerts at 50% and 80%</span><span id="scale-end"></span></div>
+      <p class="note" id="source"></p>
+    </section>
 
-  <dl class="figs">
-    <div class="fig"><dt>Left in the budget</dt><dd id="f-left"></dd></div>
-    <div class="fig"><dt>Course LLM notes today</dt><dd id="f-today"></dd></div>
-    <div class="fig"><dt>Notes coded, all time</dt><dd id="f-total"></dd></div>
-    <div class="fig"><dt>Course key, all uses</dt><dd id="f-key"></dd></div>
-  </dl>
-  <p class="fineprint" id="source"></p>
+    <dl class="tiles">
+      <div class="card tile"><dt>Left in the budget</dt><dd id="f-left"></dd></div>
+      <div class="card tile"><dt>Course LLM notes today</dt><dd id="f-today"></dd></div>
+      <div class="card tile"><dt>Notes coded, all time</dt><dd id="f-total"></dd></div>
+      <div class="card tile"><dt>Course key, all uses</dt><dd id="f-key"></dd></div>
+    </dl>
 
-  <h2>Access codes <button type="button" class="btn sm" id="new-open">New code</button></h2>
-  <form class="newcode" id="new-form" hidden>
-    <label class="sr" for="new-label">Who the code is for</label>
-    <input id="new-label" type="text" placeholder="Who is it for? For example Tester C" maxlength="60" required>
-    <label class="sr" for="new-daily">Notes per day</label>
-    <input id="new-daily" type="number" min="1" max="1000" placeholder="Per day">
-    <label class="sr" for="new-total">Notes in total</label>
-    <input id="new-total" type="number" min="1" max="100000" placeholder="In total">
-    <button class="btn solid" type="submit">Create</button>
-  </form>
-  <p class="issued" id="issued" hidden></p>
-  <div class="scroll-x"><table class="t">
-    <thead><tr><th>For</th><th>Code</th><th>Today</th><th class="r">All time</th><th class="r">Local model</th><th class="r">Est. cost</th><th>Last used</th><th></th></tr></thead>
-    <tbody id="codes"></tbody>
-  </table></div>
-  <p class="fineprint">Codes are stored hashed, so a code is shown only once, when it is created. Cost per tester is an estimate from token counts. The budget above uses the course proxy's own spend figure.</p>
+    <section class="card">
+      <div class="card-head"><h2>Access codes</h2><button type="button" class="btn primary sm" id="new-open">New code</button></div>
+      <form class="newcode" id="new-form" hidden>
+        <label class="sr" for="new-label">Who the code is for</label>
+        <input id="new-label" type="text" placeholder="Who is it for? For example Tester C" maxlength="60" required>
+        <label class="sr" for="new-daily">Notes per day</label>
+        <input id="new-daily" type="number" min="1" max="1000" placeholder="Per day">
+        <label class="sr" for="new-total">Notes in total</label>
+        <input id="new-total" type="number" min="1" max="100000" placeholder="In total">
+        <button class="btn primary" type="submit">Create</button>
+      </form>
+      <p class="issued" id="issued" hidden></p>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th>For</th><th>Code</th><th>Today</th><th class="r">All time</th><th class="r">Local model</th><th class="r">Est. cost</th><th>Last used (UTC)</th><th>Status</th><th></th></tr></thead>
+        <tbody id="codes"></tbody>
+      </table></div>
+      <p class="card-foot">Codes are stored hashed, so a code is shown only once, when it is created. Cost per tester is an estimate from token counts.</p>
+    </section>
 
-  <h2>Recent activity <a class="btn sm" href="/api/admin/study.csv" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Download study log</a></h2>
-  <div class="scroll-x"><table class="t">
-    <thead><tr><th>Time (UTC)</th><th>Who</th><th>What</th><th>Reader</th><th>Detail</th><th class="r">Seconds</th></tr></thead>
-    <tbody id="events"></tbody>
-  </table></div>
-</main>
+    <section class="card">
+      <div class="card-head"><h2>Recent activity</h2><a class="btn sm" href="/api/admin/study.csv" style="text-decoration:none">Download study log</a></div>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th>Time (UTC)</th><th>Who</th><th>What</th><th>Reader</th><th>Detail</th><th class="r">Seconds</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table></div>
+    </section>
+  </div></main>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const usd = (n) => "$" + Number(n).toFixed(2);
-const when = (ts) => ts ? ts.replace("T", " ").slice(0, 16) : "never";
+const when = (ts) => ts ? ts.replace("T", " ").slice(0, 16) : "Never";
 
 async function call(url, body) {
   const res = await fetch(url, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -62,30 +80,31 @@ async function call(url, body) {
 
 async function load() {
   const s = await call("/api/admin/summary"), sp = s.spend;
-  $("head").textContent = `${usd(sp.spent)} of ${usd(sp.budget)} used.`;
-  $("sub").textContent = sp.percent >= 100 ? "The budget is used up. The course LLM is off for everyone; the local model still works."
-    : sp.percent >= 80 ? "Over 80% of the budget is used. The course LLM stops at 100%."
-    : sp.percent >= 50 ? "Over half of the budget is used." : "The course LLM stops for everyone when the budget is used up.";
+  $("num").innerHTML = `${usd(sp.spent)}<small>of ${usd(sp.budget)} used (${sp.percent}%)</small>`;
+  const level = sp.percent >= 100 ? ["bad", "Budget used up"] : sp.percent >= 80 ? ["warn", "Over 80% used"] : sp.percent >= 50 ? ["warn", "Over 50% used"] : ["ok", "Within budget"];
+  $("state").className = "chip " + level[0]; $("state").textContent = level[1];
   $("meter").className = "meter" + (sp.percent >= 100 ? " stop" : sp.percent >= 50 ? " warn" : "");
   $("meter-fill").style.width = Math.min(100, sp.percent) + "%";
-  $("scale-end").textContent = `Stops at ${usd(sp.budget)}`;
+  $("scale-end").textContent = `Course LLM stops at ${usd(sp.budget)}`;
   $("f-left").textContent = usd(sp.left);
   $("f-today").innerHTML = `${s.today.notes}<small>of ${s.today.cap}</small>`;
   $("f-total").innerHTML = `${s.totals.notes + s.totals.local_notes}<small>${s.totals.reviews} submitted</small>`;
   $("f-key").innerHTML = sp.key_spend === null ? "n/a" : `${usd(sp.key_spend)}<small>of ${usd(sp.key_budget)}</small>`;
   $("source").textContent = sp.source === "proxy"
-    ? `Spend is the course proxy's figure for the key since ${when(sp.since)} UTC, so it also counts any other use of the key since then. The app's own calls add up to an estimated ${usd(sp.estimate)}.`
+    ? `This is the course proxy's own spend figure for the key since ${when(sp.since)} UTC, so it also counts any other use of the key since then. The app's own calls add up to an estimated ${usd(sp.estimate)}. When the budget is used up the course LLM stops for everyone and the local model keeps working.`
     : `The course proxy's spend figure is not available right now, so this is the app's own estimate from token counts. The cap still applies.`;
   $("codes").innerHTML = s.codes.map((c) => `<tr class="${c.active ? "" : "off"}">
-      <td>${esc(c.label)}</td><td class="m">${esc(c.hint)}</td>
+      <td><b>${esc(c.label)}</b></td><td class="m">${esc(c.hint)}</td>
       <td><span class="cap"><i style="width:${Math.min(100, 100 * c.today / c.daily_cap)}%"></i></span>${c.today} of ${c.daily_cap}</td>
       <td class="r">${c.total} of ${c.total_cap}</td><td class="r">${c.local_total}</td><td class="r">${usd(c.est_usd)}</td><td>${when(c.last_used)}</td>
-      <td class="r">${c.is_admin ? "" : `<button type="button" class="textbtn plain" data-id="${c.id}" data-active="${c.active ? 0 : 1}">${c.active ? "Turn off" : "Turn on"}</button>`}</td></tr>`).join("");
-  $("events").innerHTML = s.events.map((e) => `<tr><td class="m">${when(e.ts)}</td><td>${esc(e.label)}</td><td>${esc(e.event)}</td><td>${e.reader === "cloud" ? "Course LLM" : e.reader === "local" ? "Local" : ""}</td><td class="m">${esc(e.detail)}</td><td class="r">${e.seconds ?? ""}</td></tr>`).join("")
+      <td><span class="chip ${c.active ? "ok" : ""}">${c.is_admin ? "Admin" : c.active ? "Active" : "Off"}</span></td>
+      <td class="r">${c.is_admin ? "" : `<button type="button" class="link" data-id="${c.id}" data-active="${c.active ? 0 : 1}">${c.active ? "Turn off" : "Turn on"}</button>`}</td></tr>`).join("");
+  $("events").innerHTML = s.events.map((e) => `<tr><td class="m">${when(e.ts)}</td><td>${esc(e.label)}</td><td>${esc(e.event)}</td><td>${e.reader === "cloud" ? "Course LLM" : e.reader === "local" ? "Local model" : ""}</td><td class="m">${esc(e.detail)}</td><td class="r">${e.seconds ?? ""}</td></tr>`).join("")
     || `<tr><td colspan="6">Nothing yet.</td></tr>`;
 }
 
 $("refresh").addEventListener("click", load);
+$("signout").addEventListener("click", async () => { await fetch("/api/logout", { method: "POST" }); location.href = "/signin"; });
 $("new-open").addEventListener("click", () => { $("new-form").hidden = !$("new-form").hidden; if (!$("new-form").hidden) $("new-label").focus(); });
 $("new-form").addEventListener("submit", async (e) => {
   e.preventDefault();

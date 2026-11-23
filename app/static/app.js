@@ -3,6 +3,13 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const S = { mode: "paste", reader: "cloud", session: null, note: "", rows: [], marks: [], question: null, sel: null,
             shownAt: 0, actions: [], codeset: null, examples: null, exIdx: 0, me: null, final: "" };
+const ICON = {
+  doc: '<svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  ok: '<svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+  ask: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17h.01"/></svg>',
+  warn: '<svg class="i" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  busy: '<svg class="i spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+};
 
 // ---------- server ----------
 async function api(url, body) {
@@ -15,50 +22,60 @@ async function api(url, body) {
 
 async function loadMe() {
   try {
-    S.me = await api("/api/me");
-    $("me").textContent = `${S.me.label} · ${S.me.today} of ${S.me.daily_cap} today`;
-    $("admin-link").hidden = !S.me.admin;
+    const me = S.me = await api("/api/me");
+    $("me").textContent = me.label;
+    $("avatar").textContent = me.label.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+    $("quota").hidden = false;
+    $("quota-text").textContent = `${me.today} of ${me.daily_cap} notes today`;
+    $("quota-bar").style.width = Math.min(100, 100 * me.today / me.daily_cap) + "%";
+    $("admin-link").hidden = !me.admin;
   } catch { /* redirected */ }
 }
 
 // ---------- screen states ----------
+const STATE = { paste: ["", "Waiting for a note"], reading: ["busy", "Reading"], error: ["bad", "Not coded"], done: ["ok", "Submitted"] };
 function setMode(mode) {
   S.mode = mode;
-  const result = mode === "result" || mode === "done";
-  $("main").classList.toggle("result", mode !== "paste");
-  $("note").hidden = mode !== "paste";
-  $("doc").hidden = mode === "paste";
-  $("under-paste").hidden = mode !== "paste";
-  $("under-doc").hidden = !result && mode !== "error";
+  const shown = mode !== "paste";
+  $("main").classList.toggle("result", shown);
+  $("note").hidden = shown; $("doc").hidden = !shown;
+  $("note-foot").hidden = shown; $("sample").hidden = shown;
+  $("edit").hidden = !shown || mode === "reading"; $("clear").hidden = !shown || mode === "reading";
   $("how").hidden = mode !== "paste";
   $("progress").hidden = mode !== "reading";
   $("result").hidden = mode !== "result";
   $("question").hidden = mode !== "result" || !S.question;
   $("done").hidden = mode !== "done";
+  $("codes-foot").hidden = mode !== "result";
   $("fallback").hidden = true;
   $("sub").classList.remove("bad");
+  $("crumb").textContent = shown ? "Operative note" : "New note";
+  if (STATE[mode]) chip(...STATE[mode]);
   if (mode === "paste") {
-    head("Paste a note.", "Put the operative note on the page to the left, then select Code note.");
-    $("page-meta").textContent = "paste below";
-    $("page").classList.remove("focus");
-    bar("", []);
+    head("doc", "", "No note yet", "Paste an operative note on the left, then select Code note.");
+    $("note-meta").textContent = ""; $("codes-meta").innerHTML = "";
+    $("doc").classList.remove("focus");
   }
 }
-function head(title, sub) { $("head").textContent = title; $("sub").textContent = sub || ""; }
-
-function bar(codeString, problems) {
-  const codes = $("bar-codes");
-  codes.textContent = codeString || "None yet";
-  codes.classList.toggle("none", !codeString);
-  const rule = $("bar-rule");
-  const live = S.mode === "result";
-  rule.textContent = !live ? "" : problems.length ? problems.join(". ") : codeString ? "Passes all coding rules" : "No codes selected";
-  rule.classList.toggle("bad", live && problems.length > 0);
-  $("copy").disabled = !codeString || !live;
-  $("submit").disabled = !live;
+function chip(kind, text) { const c = $("state"); c.className = "chip " + kind; c.textContent = text; }
+function head(icon, kind, title, sub) {
+  $("badge").className = "badge " + kind; $("badge").innerHTML = ICON[icon];
+  $("head").textContent = title; $("sub").textContent = sub || "";
 }
 
-// ---------- the note as a page ----------
+function tags(codeString) {
+  if (!codeString) return '<span class="none">None selected</span>';
+  return codeString.split("; ").map((c) => { const [code, units] = c.split(" x"); return `<span class="cpt">${esc(code)}${units ? `<small>× ${esc(units)}</small>` : ""}</span>`; }).join("");
+}
+function bar(codeString, problems) {
+  $("bar-codes").innerHTML = tags(codeString);
+  const rule = $("bar-rule");
+  rule.className = "rule" + (problems.length ? " bad" : "");
+  rule.innerHTML = problems.length ? ICON.warn + esc(problems.join(". ")) : codeString ? ICON.ok + "Passes coding rules" : "";
+  $("copy").disabled = !codeString;
+}
+
+// ---------- the note ----------
 const HEADER = /^[A-Z][A-Z /()&,-]{3,60}:?$/;
 function renderNote() {
   const cp = Array.from(S.note);                       // the server counts characters, not UTF-16 units
@@ -73,7 +90,7 @@ function renderNote() {
         let html = "", at = start;
         for (const m of S.marks.filter((m) => m.start < i && m.end > start)) {
           const a = Math.max(m.start, start), b = Math.min(m.end, i);
-          html += esc(cp.slice(at, a).join("")) + `<mark class="${m.color}" data-codes="${m.codes.join(" ")}" tabindex="0">${esc(cp.slice(a, b).join(""))}</mark>`;
+          html += esc(cp.slice(at, a).join("")) + `<mark class="${m.color}" data-codes="${m.codes.join(" ")}" tabindex="0" title="Evidence for ${m.codes.join(", ")}">${esc(cp.slice(a, b).join(""))}</mark>`;
           at = b;
         }
         out.push(`<p>${html}${esc(cp.slice(at, i).join(""))}</p>`);
@@ -82,40 +99,40 @@ function renderNote() {
     start = i + 1;
   }
   $("doc").innerHTML = out.join("");
-  $("page-meta").textContent = `${cp.length.toLocaleString()} characters`;
+  $("note-meta").textContent = `${cp.length.toLocaleString()} characters`;
 }
 
 function paintMarks() {
-  const kept = new Set(S.rows.filter((r) => r.keep).map((r) => r.code));
-  const undecided = new Set(S.rows.filter((r) => r.keep === null).map((r) => r.code));
+  const live = new Set(S.rows.filter((r) => r.keep !== false).map((r) => r.code));
   for (const m of document.querySelectorAll("#doc mark")) {
     const codes = m.dataset.codes.split(" ");
     m.classList.toggle("on", S.sel !== null && codes.includes(S.sel));
-    m.classList.toggle("off", !codes.some((c) => kept.has(c) || undecided.has(c)));
+    m.classList.toggle("off", !codes.some((c) => live.has(c)));
   }
-  $("page").classList.toggle("focus", S.sel !== null && !!document.querySelector("#doc mark.on"));
+  $("doc").classList.toggle("focus", S.sel !== null && !!document.querySelector("#doc mark.on"));
 }
 
 function select(code, scroll) {
-  S.sel = S.sel === code && !scroll ? null : code;
-  for (const li of document.querySelectorAll("#list .item")) li.classList.toggle("sel", li.dataset.code === S.sel);
+  S.sel = S.sel === code && scroll !== false ? null : code;
+  for (const li of document.querySelectorAll("#list .row")) li.classList.toggle("sel", li.dataset.code === S.sel);
   paintMarks();
   const first = document.querySelector("#doc mark.on");
   if (first && scroll !== false && S.sel) first.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-// ---------- the code list ----------
+// ---------- the code table ----------
+function mentions(code) { return [...document.querySelectorAll("#doc mark")].filter((m) => m.dataset.codes.split(" ").includes(code)).length; }
 function renderRows() {
   $("list").innerHTML = S.rows.map((r) => {
-    const cls = ["item", r.color, r.keep ? "" : "out", r.keep === false ? "struck" : "", r.code === S.sel ? "sel" : ""].join(" ");
     const locked = r.keep === null && S.question;      // waits on the question
-    return `<li class="${cls}" data-code="${r.code}">
-      <span class="swatch"></span>
-      <div><div class="num">${r.code}</div>
-        <div class="units"><button type="button" data-units="-1" aria-label="One unit fewer for ${r.code}">−</button><span>${r.units} unit${r.units === 1 ? "" : "s"}</span><button type="button" data-units="1" aria-label="One unit more for ${r.code}">+</button></div></div>
-      <div><div class="what">${esc(r.description)}</div><div class="basis">${esc(r.basis)}</div></div>
-      <div class="seg" role="group" aria-label="Keep or remove ${r.code}">
-        <button type="button" data-keep="1" aria-pressed="${r.keep === true}" ${locked ? "disabled" : ""}>Keep</button><button type="button" data-keep="0" aria-pressed="${r.keep === false}" ${locked ? "disabled" : ""}>Remove</button></div>
+    const n = mentions(r.code);
+    const basis = r.pending && r.keep === null ? `<span class="tag">${locked ? "Waiting on your answer" : "Your call: the note does not settle it"}</span>`
+      : esc(r.basis.replace(" · in question", "")) + (r.color === "q" && !r.pending ? ' · <span class="tag">In question</span>' : "") + (n ? ` · ${n} mention${n === 1 ? "" : "s"} in the note` : "");
+    return `<li class="${["row", r.color, r.keep ? "" : "out", r.code === S.sel ? "sel" : ""].join(" ")}" data-code="${r.code}">
+      <div><span class="cpt">${r.code}</span></div>
+      <div><div class="desc">${esc(r.description)}</div><div class="basis">${basis}</div></div>
+      <div class="units"><button type="button" data-units="-1" aria-label="One unit fewer for ${r.code}">−</button><span aria-label="${r.units} units">${r.units}</span><button type="button" data-units="1" aria-label="One unit more for ${r.code}">+</button></div>
+      <button type="button" class="sw" role="switch" aria-checked="${r.keep === true}" aria-label="Include ${r.code}" ${locked ? "disabled" : ""}></button>
     </li>`;
   }).join("");
 }
@@ -123,8 +140,7 @@ function renderRows() {
 let checkTimer = null;
 function kept() { const o = {}; for (const r of S.rows) if (r.keep) o[r.code] = r.units; return o; }
 function refresh() {
-  renderRows();
-  paintMarks();
+  renderRows(); paintMarks();
   clearTimeout(checkTimer);
   checkTimer = setTimeout(async () => {
     try { const c = await api("/api/check", { codes: kept() }); S.final = c.code_string; if (S.mode === "result") bar(c.code_string, c.problems); } catch { /* keep the last bar */ }
@@ -133,26 +149,36 @@ function refresh() {
 function act(action, code, extra) { S.actions.push({ t: Math.round((performance.now() - S.shownAt) / 100) / 10, action, code, ...extra }); }
 
 $("list").addEventListener("click", (e) => {
-  const li = e.target.closest(".item"); if (!li) return;
+  const li = e.target.closest(".row"); if (!li) return;
   const row = S.rows.find((r) => r.code === li.dataset.code);
-  if (e.target.dataset.keep) { row.keep = e.target.dataset.keep === "1"; act(row.keep ? "keep" : "remove", row.code); refresh(); return; }
+  if (e.target.closest(".sw")) { if (e.target.closest(".sw").disabled) return; row.keep = row.keep !== true; act(row.keep ? "keep" : "remove", row.code); refresh(); return; }
   if (e.target.dataset.units) { row.units = Math.min(12, Math.max(1, row.units + Number(e.target.dataset.units))); act("units", row.code, { units: row.units }); refresh(); return; }
   select(row.code);
 });
 $("doc").addEventListener("click", (e) => { const m = e.target.closest("mark"); if (m) select(m.dataset.codes.split(" ")[0], false); });
 
 // ---------- result ----------
+function readsDots(sub) {
+  const m = /(\d) of (\d) readings agree|all (\d) readings agree/.exec(sub || "");
+  if (!m) return "";
+  const of = Number(m[2] || m[3]), on = Number(m[1] || m[3]);
+  return `<span class="reads" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < on ? "on" : ""}"></i>`).join("")}</span>${on} of ${of} readings agree`;
+}
+
 function showResult(r, keepActions) {
   S.session = r.session; S.marks = r.marks; S.question = r.question; S.sel = null;
   S.rows = r.codes.map((c) => ({ ...c, keep: c.pending ? null : true }));
   if (!keepActions) { S.actions = []; S.shownAt = performance.now(); }
   S.final = r.code_string;
   setMode("result");
-  head(r.headline, r.sub);
-  if (r.question) { $("q-text").textContent = r.question.text; $("q-hint").textContent = r.question.hint; }
+  const n = r.codes.filter((c) => !c.pending).length;
+  if (r.question) { head("ask", "warn", "One question before you submit", r.sub); chip("warn", "Needs review"); $("q-text").textContent = r.question.text; $("q-hint").textContent = r.question.hint; }
+  else if (r.status === "review") { head("warn", "warn", "Check these codes before you submit", r.sub); chip("warn", "Needs review"); }
+  else if (!n) { head("doc", "", "No codes found", "No supported spine procedure was found in this note. Open Help to see what is covered, or add a code yourself."); chip("", "No codes"); }
+  else { head("ok", "ok", `${n} code${n === 1 ? "" : "s"} ready to submit`, r.sub); chip("ok", "Ready"); }
+  $("codes-meta").innerHTML = readsDots(r.confidence.detail === "Updated with your answer." ? "" : r.confidence.detail) || (r.reader === "local" ? "Local model, 1 reading" : "");
   renderNote(); renderRows(); paintMarks();
   bar(r.code_string, r.rule_problems);
-  if (!r.codes.length) $("sub").textContent = "No supported spine procedure was found in this note. See Help for what is covered, or add a code yourself.";
   const q = document.querySelector("#doc mark.q");
   if (q) q.scrollIntoView({ block: "center" });
   loadMe();
@@ -168,11 +194,11 @@ function progress(ev) {
 
 async function codeNote(readerOverride) {
   const text = $("note").value.trim();
-  if (text.length < 40) { head("Paste a note.", "Paste the full operative note first. It needs the procedure list and the description of the operation."); $("sub").classList.add("bad"); $("note").focus(); return; }
+  if (text.length < 40) { head("warn", "bad", "Paste a full note first", "The note needs its procedure list and the description of the operation."); $("note").focus(); return; }
   const reader = readerOverride || S.reader;
   S.note = text; S.marks = []; S.question = null;
   setMode("reading"); renderNote();
-  head("Reading the note.", reader === "cloud" ? "This takes about 15 to 30 seconds." : "This takes a few seconds.");
+  head("busy", "busy", "Reading the note", reader === "cloud" ? "This takes about 15 to 30 seconds." : "This takes a few seconds.");
   progress({ step: "reading", done: 0, of: reader === "cloud" ? 3 : 1 });
   try {
     const res = await fetch("/api/code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ note: text, reader }) });
@@ -193,27 +219,25 @@ async function codeNote(readerOverride) {
       }
     }
     if (!got) throw new Error("The connection dropped before the codes arrived. Try again.");
-  } catch (e) { fail(e, reader); }
-}
-
-function fail(e, reader) {
-  setMode("error");
-  head(e.limit ? "Limit reached." : "That did not work.", e.message);
-  $("sub").classList.add("bad");
-  $("fallback").hidden = reader !== "cloud";
+  } catch (e) {
+    setMode("error");
+    head("warn", "bad", e.limit ? "Limit reached" : "The note was not coded", e.message);
+    if (e.limit) chip("bad", "Limit reached");
+    $("fallback").hidden = reader !== "cloud";
+  }
 }
 
 async function answer(kind) {
   if (kind === "skip") {                               // the coder decides the open code by hand
     act("answer", null, { answer: "not stated" });
     S.question = null; $("question").hidden = true;
-    head($("head").textContent.replace("One question.", "Your call."), "The note does not settle it. Keep or remove the code in question yourself.");
+    head("warn", "warn", "Your call on the code in question", "The note does not settle it. Switch the code in question on or off yourself.");
     refresh(); return;
   }
-  for (const b of document.querySelectorAll(".q-row button")) b.disabled = true;
+  for (const b of document.querySelectorAll("#question button")) b.disabled = true;
   try { act("answer", null, { answer: kind }); showResult(await api("/api/answer", { session: S.session, answer: kind === "yes" }), true); }
   catch (e) { $("sub").textContent = e.message; $("sub").classList.add("bad"); }
-  finally { for (const b of document.querySelectorAll(".q-row button")) b.disabled = false; }
+  finally { for (const b of document.querySelectorAll("#question button")) b.disabled = false; }
 }
 
 async function submit() {
@@ -223,11 +247,12 @@ async function submit() {
     const r = await api("/api/review", { session: S.session, codes: kept(), seconds, actions: S.actions });
     S.final = r.final; S.sel = null; paintMarks();
     setMode("done");
-    head("Submitted.", `Decided in ${Math.round(seconds)} second${Math.round(seconds) === 1 ? "" : "s"}.`);
-    $("done-codes").textContent = r.final || "No codes";
-    bar(r.final, []);
+    const s = Math.round(seconds);
+    head("ok", "ok", "Codes submitted", `Reviewed in ${s} second${s === 1 ? "" : "s"}.`);
+    $("done-codes").innerHTML = tags(r.final);
     $("next").focus();
-  } catch (e) { $("submit").disabled = false; $("sub").textContent = e.message; $("sub").classList.add("bad"); }
+  } catch (e) { $("sub").textContent = e.message; $("sub").classList.add("bad"); }
+  finally { $("submit").disabled = false; }
 }
 
 async function copy(button) {
@@ -247,17 +272,16 @@ function drawAdder() {
   $("add-list").innerHTML = hits.map((c) => `<li><button type="button" data-code="${c.code}"><b>${c.code}</b><span>${esc(c.description)}</span></button></li>`).join("")
     || `<li><button type="button" disabled>No code in the supported set matches.</button></li>`;
 }
+function closeAdder() { $("add-input").value = ""; $("add-box").hidden = true; $("add-open").hidden = false; }
 $("add-open").addEventListener("click", openAdder);
 $("add-input").addEventListener("input", drawAdder);
-$("add-input").addEventListener("keydown", (e) => { if (e.key === "Escape") { $("add-box").hidden = true; $("add-open").hidden = false; $("add-open").focus(); } });
+$("add-input").addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAdder(); $("add-open").focus(); } });
 $("add-list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-code]"); if (!b) return;
   const c = S.codeset.find((x) => x.code === b.dataset.code);
   S.rows.push({ code: c.code, units: 1, description: c.description, basis: "Added by you", color: "added", pending: false, keep: true });
   S.rows.sort((a, b2) => a.code.localeCompare(b2.code));
-  act("add", c.code);
-  $("add-input").value = ""; $("add-box").hidden = true; $("add-open").hidden = false;
-  refresh();
+  act("add", c.code); closeAdder(); refresh();
 });
 
 // ---------- wiring ----------
@@ -265,8 +289,8 @@ for (const b of document.querySelectorAll("[data-reader]")) b.addEventListener("
   S.reader = b.dataset.reader;
   for (const x of document.querySelectorAll("[data-reader]")) x.setAttribute("aria-pressed", x === b);
   $("reader-note").textContent = S.reader === "cloud"
-    ? "The course LLM reads the note 3 times and is the most accurate. De-identified notes only."
-    : "The local model runs on this server and sends the note nowhere else. It is much less accurate.";
+    ? "De-identified notes only. The course LLM reads the note 3 times and is the most accurate."
+    : "De-identified notes only. The local model sends the note nowhere else, but is much less accurate.";
 });
 $("run").addEventListener("click", () => codeNote());
 $("use-local").addEventListener("click", () => codeNote("local"));
@@ -280,7 +304,7 @@ $("edit").addEventListener("click", () => { setMode("paste"); $("note").focus();
 const fresh = () => { $("note").value = ""; setMode("paste"); $("left").scrollTop = 0; $("note").focus(); };
 $("clear").addEventListener("click", fresh);
 $("next").addEventListener("click", fresh);
-for (const b of document.querySelectorAll(".q-row button")) b.addEventListener("click", () => answer(b.dataset.answer));
+for (const b of document.querySelectorAll("#question [data-answer]")) b.addEventListener("click", () => answer(b.dataset.answer));
 document.addEventListener("keydown", (e) => {
   if (S.mode !== "result" || !S.question || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || $("help").open) return;
   if (e.key === "y" || e.key === "Y") answer("yes");

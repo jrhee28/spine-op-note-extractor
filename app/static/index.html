@@ -4,109 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spine Coder</title>
-<link rel="stylesheet" href="/static/app.css?v=5">
+<link rel="stylesheet" href="/static/app.css?v=7">
 </head>
 <body>
-<div class="wrap">
-  <main class="main" id="main">
-    <section class="left" id="left" aria-label="Operative note">
-      <article class="page" id="page">
-        <div class="page-head"><span>OPERATIVE REPORT</span><span id="page-meta">paste below</span></div>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fff"><rect x="5" y="2" width="10" height="4" rx="1.6"/><rect x="3.5" y="8" width="13" height="4" rx="1.6"/><rect x="5" y="14" width="10" height="4" rx="1.6"/></svg></div>
+    <a href="/" aria-current="page" data-tip="Code a note" aria-label="Code a note"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
+    <a href="/admin" id="admin-link" data-tip="Usage" aria-label="Usage" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+    <button type="button" id="help-open" data-tip="Help" aria-label="Help"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17h.01"/></svg></button>
+    <button type="button" id="signout" class="push" data-tip="Sign out" aria-label="Sign out"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
+  </nav>
+
+  <header class="topbar">
+    <div class="crumbs"><span>Coding</span><span aria-hidden="true">/</span><b id="crumb">New note</b></div>
+    <span class="chip" id="state">Waiting for a note</span>
+    <div class="end">
+      <div class="quota" id="quota" hidden><span id="quota-text"></span><i><b id="quota-bar"></b></i></div>
+      <div class="who"><span class="avatar" id="avatar"></span><span id="me"></span></div>
+    </div>
+  </header>
+
+  <main class="work" id="main">
+    <section class="panel" aria-label="Operative note">
+      <div class="panel-head">
+        <h1>Operative note</h1><span class="meta" id="note-meta"></span>
+        <div class="end">
+          <button type="button" class="btn ghost sm" id="sample">Load a sample note</button>
+          <button type="button" class="btn ghost sm" id="edit" hidden>Edit</button>
+          <button type="button" class="btn ghost sm" id="clear" hidden>New note</button>
+        </div>
+      </div>
+      <div class="panel-body" id="left">
         <label class="sr" for="note">Operative note</label>
         <textarea id="note" spellcheck="false" placeholder="Paste the operative note here. Include the procedure list and the description of the operation."></textarea>
-        <div id="doc" hidden></div>
-      </article>
-      <div class="under" id="under-paste">
-        <div class="who">
-          <span>Read with</span>
-          <div class="seg" role="group" aria-label="Reader">
-            <button type="button" data-reader="cloud" aria-pressed="true">Course LLM</button>
-            <button type="button" data-reader="local" aria-pressed="false">Local model</button>
-          </div>
-          <button type="button" class="textbtn plain" id="sample">Try a sample note</button>
-        </div>
-        <button type="button" class="btn solid" id="run">Code note</button>
-        <p class="note" id="reader-note">The course LLM reads the note 3 times and is the most accurate. De-identified notes only.</p>
+        <article class="doc" id="doc" hidden></article>
       </div>
-      <div class="under" id="under-doc" hidden>
-        <button type="button" class="textbtn plain" id="edit">Edit the note</button>
-        <button type="button" class="textbtn plain" id="clear">Start a new note</button>
+      <div class="panel-foot" id="note-foot">
+        <span class="sr" id="reader-label">Read the note with</span>
+        <div class="pick" role="group" aria-labelledby="reader-label">
+          <button type="button" data-reader="cloud" aria-pressed="true">Course LLM</button>
+          <button type="button" data-reader="local" aria-pressed="false">Local model</button>
+        </div>
+        <button type="button" class="btn primary spacer" id="run">Code note <kbd>⌘↵</kbd></button>
+        <p class="foot-note"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/></svg><span id="reader-note">De-identified notes only. The course LLM reads the note 3 times and is the most accurate.</span></p>
       </div>
     </section>
 
-    <section class="right" aria-label="Codes">
-      <div class="brand">Spine Coder
-        <nav><span id="me"></span><a id="admin-link" href="/admin" hidden>Usage</a><button type="button" id="help-open">Help</button><button type="button" id="signout">Sign out</button></nav>
-      </div>
-      <div aria-live="polite">
-        <h1 class="head" id="head">Paste a note.</h1>
-        <p class="sub" id="sub">Put the operative note on the page to the left, then select Code note.</p>
-      </div>
+    <section class="panel" id="codes-panel" aria-label="Codes">
+      <div class="panel-head"><h2>Codes</h2><span class="meta" id="codes-meta"></span></div>
+      <div class="panel-body">
+        <div class="summary" aria-live="polite">
+          <span class="badge" id="badge"></span>
+          <div><h1 id="head"></h1><p id="sub"></p></div>
+        </div>
 
-      <ol class="how" id="how">
-        <li><div><b>The note is read three times.</b><span>Procedures, levels and hardware are pulled out of the text.</span></div></li>
-        <li><div><b>You get the CPT codes, highlighted in the note.</b><span>Each code has a highlighter color. The same color marks the words it comes from.</span></div></li>
-        <li><div><b>If the note is unclear, you get one question.</b><span>Your answer settles the codes. Nothing is guessed.</span></div></li>
-      </ol>
+        <ol class="steps" id="how">
+          <li><span class="dot">1</span><div><b>The note is read three times</b><span>Procedures, levels and hardware are pulled out of the text.</span></div></li>
+          <li><span class="dot">2</span><div><b>Each code is linked to its evidence</b><span>A code and the words it comes from share a color. Select a code to jump to them.</span></div></li>
+          <li><span class="dot">3</span><div><b>An unclear note gets one question</b><span>Your answer settles the codes. Nothing is guessed.</span></div></li>
+        </ol>
 
-      <ol class="how" id="progress" hidden>
-        <li id="p-read"><div><b>Reading the note</b><span id="p-read-detail"></span></div></li>
-        <li id="p-compare"><div><b>Comparing the readings</b><span>Fixing contradictions and working out the levels.</span></div></li>
-        <li id="p-choose"><div><b>Choosing the codes</b><span>The most likely set that follows every coding rule.</span></div></li>
-      </ol>
+        <ol class="steps" id="progress" hidden>
+          <li id="p-read"><span class="dot">1</span><div><b>Reading the note</b><span id="p-read-detail"></span></div></li>
+          <li id="p-compare"><span class="dot">2</span><div><b>Comparing the readings</b><span>Fixing contradictions and working out the levels.</span></div></li>
+          <li id="p-choose"><span class="dot">3</span><div><b>Choosing the codes</b><span>The most likely set that follows every coding rule.</span></div></li>
+        </ol>
 
-      <div class="qbox" id="question" hidden>
-        <span class="q-tag">Question</span>
-        <p class="q-text" id="q-text"></p>
-        <div class="q-row"><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">No</button><button type="button" class="soft" data-answer="skip">Not stated in the note</button></div>
-        <p class="q-hint" id="q-hint"></p>
-      </div>
+        <div class="ask" id="question" hidden>
+          <div class="ask-label"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17h.01"/></svg>Needs your answer</div>
+          <p class="ask-q" id="q-text"></p>
+          <div class="ask-row"><button type="button" class="btn" data-answer="yes">Yes</button><button type="button" class="btn" data-answer="no">No</button><button type="button" class="btn ghost" data-answer="skip">Not stated in the note</button></div>
+          <p class="ask-hint" id="q-hint"></p>
+        </div>
 
-      <div id="result" hidden>
-        <ul class="list" id="list"></ul>
-        <div class="adder">
-          <button type="button" class="textbtn" id="add-open">Add a code</button>
-          <div id="add-box" hidden>
-            <label class="sr" for="add-input">Find a code by number or words</label>
-            <input id="add-input" type="text" autocomplete="off" placeholder="Code number or words, for example 63047 or laminectomy">
-            <ul id="add-list"></ul>
+        <div id="result" hidden>
+          <div class="rows-head" aria-hidden="true"><span>CPT</span><span>Description and basis</span><span>Units</span><span>Include</span></div>
+          <ul class="rows" id="list"></ul>
+          <div class="add">
+            <button type="button" class="btn ghost sm" id="add-open"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a code</button>
+            <div id="add-box" hidden>
+              <label class="sr" for="add-input">Find a code by number or words</label>
+              <input id="add-input" type="text" autocomplete="off" placeholder="Code number or words, for example 63047 or laminectomy">
+              <ul id="add-list"></ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="done" hidden>
-        <div class="done-codes" id="done-codes"></div>
-        <div class="row-actions"><button type="button" class="btn solid" id="next">Next note</button><button type="button" class="btn" id="copy-done">Copy codes</button></div>
-      </div>
+        <div class="done-box" id="done" hidden>
+          <div class="submit-label">Submitted codes</div>
+          <div class="tags" id="done-codes"></div>
+          <div class="ask-row"><button type="button" class="btn primary" id="next">Next note</button><button type="button" class="btn" id="copy-done">Copy codes</button></div>
+        </div>
 
-      <div class="row-actions" id="fallback" hidden><button type="button" class="btn solid" id="use-local">Use the local model instead</button></div>
+        <div class="ask-row" id="fallback" style="margin:16px 20px 0" hidden><button type="button" class="btn primary" id="use-local">Use the local model instead</button></div>
+      </div>
+      <div class="panel-foot" id="codes-foot" hidden>
+        <div style="min-width:0;flex:1 1 220px">
+          <div class="submit-label">Codes to submit</div>
+          <div class="tags" id="bar-codes"></div>
+        </div>
+        <span class="rule" id="bar-rule"></span>
+        <button type="button" class="btn" id="copy">Copy</button>
+        <button type="button" class="btn primary" id="submit">Submit codes</button>
+      </div>
     </section>
   </main>
-
-  <footer class="bar"><div class="bar-in">
-    <div><div class="lab">Codes to submit</div><div class="codes none" id="bar-codes">None yet</div></div>
-    <span class="ok" id="bar-rule"></span>
-    <div class="go"><button type="button" class="btn" id="copy" disabled>Copy</button><button type="button" class="btn send" id="submit" disabled>Submit codes</button></div>
-  </div></footer>
 </div>
 
 <dialog id="help">
   <div class="help">
-    <h2>How to read this</h2>
-    <h3>Colors</h3>
-    <p>Each code has a highlighter color. The same color marks the words in the note that the code comes from. Select a code to jump to them.</p>
-    <p><span class="key" style="background:var(--q)"></span>Orange marks the words behind an open question.</p>
-    <h3>What it covers</h3>
+    <h2>How to read this screen</h2>
+    <h3>Linked evidence</h3>
+    <p>Each code has a color. The same color marks the words in the note that the code comes from. Select a code to jump to them.</p>
+    <p><span class="key" style="background:var(--q);box-shadow:inset 0 -2px 0 var(--qe)"></span>Orange marks the words behind an open question.</p>
+    <h3>Covered</h3>
     <ul><li>Lumbar and cervical fusion, interbody devices, screws, rods and plates</li><li>Posterior decompression, including redo and transpedicular</li><li>Cervical disc replacement and removal of anterior hardware</li></ul>
-    <h3>What it does not cover</h3>
+    <h3>Not covered</h3>
     <ul><li>Bone graft codes and modifiers</li><li>Thoracic procedures, kyphoplasty, deformity surgery</li></ul>
-    <h3>Check the result</h3>
-    <p>The codes are suggestions. Code descriptions here are short paraphrases, not official CPT text. Use Keep and Remove, change the units or add a code before you submit.</p>
+    <h3>Check every result</h3>
+    <p>The codes are suggestions for a coder to review. Descriptions are short paraphrases, not official CPT text. Switch a code off, change its units or add a code before you submit.</p>
     <h3>Your notes</h3>
     <p>Use de-identified notes only. The text of a note is never saved. Only the codes, your edits and the time taken are recorded, for a course study.</p>
-    <button type="button" class="btn solid" id="help-close">Close</button>
+    <button type="button" class="btn primary" id="help-close">Close</button>
   </div>
 </dialog>
-<script src="/static/app.js?v=5"></script>
+<script src="/static/app.js?v=7"></script>
 </body>
 </html>

@@ -186,8 +186,8 @@ Real operative notes contain PHI.
 
 ## Web app: Spine Coder
 
-Paste a spine operative note and get its CPT codes. Each code has a highlighter color, and the same
-color marks the words in the note it comes from. When the note is unclear the app asks one yes/no
+Paste a spine operative note and get its CPT codes. Each code has a color, and the same color marks
+the words in the note it comes from (linked evidence). When the note is unclear the app asks one yes/no
 question instead of guessing. The coder can keep or remove codes, change units or add a code, with
 a live check against the coding rules, then submit.
 
@@ -225,7 +225,7 @@ variables on the host. All settings are listed in `.env.example`.
 Code: `app/server.py` (routes), `app/explain.py` (evidence in the note, plain-language results),
 `app/auth.py` (codes and sessions), `app/usage.py` (caps, spend), `app/store.py` (SQLite),
 `app/admin.py` (command line), `app/static/` (pages). Tests: `tests/test_app.py`.
-Fonts in `app/static/fonts/` are Archivo and Courier Prime (SIL Open Font License).
+Fonts in `app/static/fonts/` are Public Sans and JetBrains Mono (SIL Open Font License).
 
 ## CS221 project: from extracted levels to CPT codes
 
