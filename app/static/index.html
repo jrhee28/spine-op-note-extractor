@@ -1,102 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spine Op Note Coder</title>
-  <link rel="stylesheet" href="/static/app.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spine Coder</title>
+<link rel="stylesheet" href="/static/app.css?v=5">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-name">Spine Op Note Coder</span>
-      <span class="brand-sub">CPT coding for spine operative notes</span>
-    </div>
-    <label class="tester">
-      <span>Tester ID</span>
-      <input id="tester" type="text" autocomplete="off" placeholder="optional">
-    </label>
-  </header>
-
-  <main class="workspace">
-    <section class="panel note-panel" aria-labelledby="note-title">
-      <div class="panel-head">
-        <h1 id="note-title">Operative note</h1>
-        <label class="sample">
-          <span class="visually-hidden">Load a sample note</span>
-          <select id="sample">
-            <option value="">Load a sample note</option>
-          </select>
-        </label>
-      </div>
-      <textarea id="note" spellcheck="false"
-        placeholder="Paste the full operative note here, including the procedure list and the description of the operation."></textarea>
-      <p class="notice">Use de-identified notes only. Do not paste real patient information.</p>
-      <div class="controls">
-        <fieldset class="reader" aria-label="Who reads the note">
-          <legend>Read the note with</legend>
-          <label><input type="radio" name="reader" value="cloud" checked> Course LLM <span class="hint">(most accurate, sent to the course API)</span></label>
-          <label><input type="radio" name="reader" value="local"> Local model <span class="hint">(stays on this computer, less accurate)</span></label>
-        </fieldset>
-        <div class="actions">
-          <span id="count" class="count">0 characters</span>
-          <button id="run" class="primary" type="button">Code note</button>
+<div class="wrap">
+  <main class="main" id="main">
+    <section class="left" id="left" aria-label="Operative note">
+      <article class="page" id="page">
+        <div class="page-head"><span>OPERATIVE REPORT</span><span id="page-meta">paste below</span></div>
+        <label class="sr" for="note">Operative note</label>
+        <textarea id="note" spellcheck="false" placeholder="Paste the operative note here. Include the procedure list and the description of the operation."></textarea>
+        <div id="doc" hidden></div>
+      </article>
+      <div class="under" id="under-paste">
+        <div class="who">
+          <span>Read with</span>
+          <div class="seg" role="group" aria-label="Reader">
+            <button type="button" data-reader="cloud" aria-pressed="true">Course LLM</button>
+            <button type="button" data-reader="local" aria-pressed="false">Local model</button>
+          </div>
+          <button type="button" class="textbtn plain" id="sample">Try a sample note</button>
         </div>
+        <button type="button" class="btn solid" id="run">Code note</button>
+        <p class="note" id="reader-note">The course LLM reads the note 3 times and is the most accurate. De-identified notes only.</p>
+      </div>
+      <div class="under" id="under-doc" hidden>
+        <button type="button" class="textbtn plain" id="edit">Edit the note</button>
+        <button type="button" class="textbtn plain" id="clear">Start a new note</button>
       </div>
     </section>
 
-    <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
-      <div class="panel-head"><h2 id="result-title">Codes</h2></div>
-
-      <div id="empty" class="empty">
-        <p>Paste a note and select <strong>Code note</strong>.</p>
-        <p class="muted">You will get the CPT codes, what each one is based on and the sentence in the note it comes from. If the note is ambiguous, you will get one question to answer instead of a guess.</p>
+    <section class="right" aria-label="Codes">
+      <div class="brand">Spine Coder
+        <nav><span id="me"></span><a id="admin-link" href="/admin" hidden>Usage</a><button type="button" id="help-open">Help</button><button type="button" id="signout">Sign out</button></nav>
+      </div>
+      <div aria-live="polite">
+        <h1 class="head" id="head">Paste a note.</h1>
+        <p class="sub" id="sub">Put the operative note on the page to the left, then select Code note.</p>
       </div>
 
-      <div id="loading" class="loading" hidden>
-        <div class="bar"><span></span></div>
-        <p id="loading-text">Reading the note...</p>
-      </div>
+      <ol class="how" id="how">
+        <li><div><b>The note is read three times.</b><span>Procedures, levels and hardware are pulled out of the text.</span></div></li>
+        <li><div><b>You get the CPT codes, highlighted in the note.</b><span>Each code has a highlighter color. The same color marks the words it comes from.</span></div></li>
+        <li><div><b>If the note is unclear, you get one question.</b><span>Your answer settles the codes. Nothing is guessed.</span></div></li>
+      </ol>
 
-      <div id="error" class="banner error" hidden></div>
+      <ol class="how" id="progress" hidden>
+        <li id="p-read"><div><b>Reading the note</b><span id="p-read-detail"></span></div></li>
+        <li id="p-compare"><div><b>Comparing the readings</b><span>Fixing contradictions and working out the levels.</span></div></li>
+        <li id="p-choose"><div><b>Choosing the codes</b><span>The most likely set that follows every coding rule.</span></div></li>
+      </ol>
+
+      <div class="qbox" id="question" hidden>
+        <span class="q-tag">Question</span>
+        <p class="q-text" id="q-text"></p>
+        <div class="q-row"><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">No</button><button type="button" class="soft" data-answer="skip">Not stated in the note</button></div>
+        <p class="q-hint" id="q-hint"></p>
+      </div>
 
       <div id="result" hidden>
-        <div id="status" class="banner"></div>
-
-        <div id="question" class="question" hidden>
-          <p class="q-label">One question</p>
-          <p id="q-text" class="q-text"></p>
-          <div class="q-buttons">
-            <button type="button" data-answer="yes">Yes</button>
-            <button type="button" data-answer="no">No</button>
+        <ul class="list" id="list"></ul>
+        <div class="adder">
+          <button type="button" class="textbtn" id="add-open">Add a code</button>
+          <div id="add-box" hidden>
+            <label class="sr" for="add-input">Find a code by number or words</label>
+            <input id="add-input" type="text" autocomplete="off" placeholder="Code number or words, for example 63047 or laminectomy">
+            <ul id="add-list"></ul>
           </div>
-        </div>
-
-        <table class="codes">
-          <thead>
-            <tr><th scope="col">Code</th><th scope="col">Units</th><th scope="col">Description</th></tr>
-          </thead>
-          <tbody id="codes"></tbody>
-        </table>
-        <p id="rules" class="rules"></p>
-
-        <div class="final">
-          <label for="final">Codes to submit</label>
-          <div class="final-row">
-            <input id="final" type="text" autocomplete="off">
-            <button id="copy" type="button">Copy</button>
-            <button id="accept" class="primary" type="button">Accept</button>
-          </div>
-          <p id="accepted" class="muted" hidden>Recorded. Paste the next note to continue.</p>
         </div>
       </div>
+
+      <div id="done" hidden>
+        <div class="done-codes" id="done-codes"></div>
+        <div class="row-actions"><button type="button" class="btn solid" id="next">Next note</button><button type="button" class="btn" id="copy-done">Copy codes</button></div>
+      </div>
+
+      <div class="row-actions" id="fallback" hidden><button type="button" class="btn solid" id="use-local">Use the local model instead</button></div>
     </section>
   </main>
 
-  <footer class="footer">
-    Codes come from a fixed code set for lumbar and cervical fusion, instrumentation, interbody devices and posterior decompression. Bone graft codes and modifiers are not included. Descriptions are short paraphrases, not official CPT text. Always check the result against the note.
-  </footer>
+  <footer class="bar"><div class="bar-in">
+    <div><div class="lab">Codes to submit</div><div class="codes none" id="bar-codes">None yet</div></div>
+    <span class="ok" id="bar-rule"></span>
+    <div class="go"><button type="button" class="btn" id="copy" disabled>Copy</button><button type="button" class="btn send" id="submit" disabled>Submit codes</button></div>
+  </div></footer>
+</div>
 
-  <script src="/static/app.js"></script>
+<dialog id="help">
+  <div class="help">
+    <h2>How to read this</h2>
+    <h3>Colors</h3>
+    <p>Each code has a highlighter color. The same color marks the words in the note that the code comes from. Select a code to jump to them.</p>
+    <p><span class="key" style="background:var(--q)"></span>Orange marks the words behind an open question.</p>
+    <h3>What it covers</h3>
+    <ul><li>Lumbar and cervical fusion, interbody devices, screws, rods and plates</li><li>Posterior decompression, including redo and transpedicular</li><li>Cervical disc replacement and removal of anterior hardware</li></ul>
+    <h3>What it does not cover</h3>
+    <ul><li>Bone graft codes and modifiers</li><li>Thoracic procedures, kyphoplasty, deformity surgery</li></ul>
+    <h3>Check the result</h3>
+    <p>The codes are suggestions. Code descriptions here are short paraphrases, not official CPT text. Use Keep and Remove, change the units or add a code before you submit.</p>
+    <h3>Your notes</h3>
+    <p>Use de-identified notes only. The text of a note is never saved. Only the codes, your edits and the time taken are recorded, for a course study.</p>
+    <button type="button" class="btn solid" id="help-close">Close</button>
+  </div>
+</dialog>
+<script src="/static/app.js?v=5"></script>
 </body>
 </html>

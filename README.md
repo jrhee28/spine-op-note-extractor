@@ -184,24 +184,48 @@ Real operative notes contain PHI.
 
 ---
 
-## Web app: paste a note, get the codes
+## Web app: Spine Coder
+
+Paste a spine operative note and get its CPT codes. Each code has a highlighter color, and the same
+color marks the words in the note it comes from. When the note is unclear the app asks one yes/no
+question instead of guessing. The coder can keep or remove codes, change units or add a code, with
+a live check against the coding rules, then submit.
 
 ```bash
 pip install -r requirements.txt
-uvicorn app.server:app --port 8221      # then open http://localhost:8221
+# in .env: APP_SECRET=<long random string>  and  ADMIN_CODE=<8+ characters>
+uvicorn app.server:app --port 8221          # then open http://localhost:8221
+python -m app.admin add "Tester A"          # prints an access code once (stored hashed)
+python -m app.admin usage                   # spend, notes and codes at a glance
 ```
 
-Paste an operative note (or load a sample) and select **Code note**. You get the CPT codes, what each
-one is based on and the sentence in the note it comes from, or, when the note is ambiguous, one yes/no
-question whose answer resolves it. **Accept** records the final codes, whether they were edited and the
-seconds to decision in `outputs/study_log.csv` (for the user study; local and gitignored).
+**Access and caps.** Everyone signs in with an access code. The course LLM is limited per code
+(25 notes a day, 150 in total), across all codes (300 a day) and by a dollar budget
+(`APP_BUDGET_USD`, default $10). The budget uses the course proxy's own spend figure for the key,
+counted from the first time the app runs (`python -m app.admin baseline` restarts the count), and
+falls back to the app's own token ledger if the proxy cannot be reached, so an outage never lifts
+the cap. When a cap is hit the local model still works. One note at a time per code.
 
-- **Course LLM** reads the note 3 times through the provider in `.env` (a few cents per note).
-- **Local model** reads it once with the small model trained on synthetic notes. Nothing leaves the
-  computer, but it is much less accurate.
-- Use de-identified notes only. The app keeps answers in memory and writes nothing but the study log.
-- Code: `app/server.py` (API), `app/explain.py` (plain-language explanations, source sentences),
-  `app/static/` (page). Tests: `tests/test_app.py`.
+**Usage page.** Sign in with `ADMIN_CODE` and open `/admin`: budget used, notes today, a row per
+access code (today, all time, estimated cost, last used, on/off), recent activity, new codes, and
+the study log as CSV.
+
+**Privacy.** Use de-identified notes only. Note text is never stored: the database
+(`$DATA_DIR/app.db`, SQLite) holds a fingerprint and length of each note, the suggested and final
+codes, the coder's edits and answers, and timings.
+
+**Readers.** The course LLM reads the note 3 times (about $0.004 a note). The local model
+(logistic regression trained on synthetic notes) runs in the app and sends the note nowhere, but is
+much less accurate and never reports high confidence.
+
+**Deploy.** `Dockerfile` runs the app on `$PORT` with the database in `/data` (mount a volume
+there). Set `LLM_PROVIDER=cs221`, `CS221_API_KEY`, `APP_SECRET` and `ADMIN_CODE` as environment
+variables on the host. All settings are listed in `.env.example`.
+
+Code: `app/server.py` (routes), `app/explain.py` (evidence in the note, plain-language results),
+`app/auth.py` (codes and sessions), `app/usage.py` (caps, spend), `app/store.py` (SQLite),
+`app/admin.py` (command line), `app/static/` (pages). Tests: `tests/test_app.py`.
+Fonts in `app/static/fonts/` are Archivo and Courier Prime (SIL Open Font License).
 
 ## CS221 project: from extracted levels to CPT codes
 

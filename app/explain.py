@@ -70,30 +70,47 @@ def _level_tokens(levels: set) -> list:
         out.add(lv)
         if "-" in lv:
             a, b = lv.split("-")
-            out |= {a, b, f"{a}-{b[1:]}", f"{a}/{b}", f"{a}-{b}"}
+            out |= {a, b, f"{a}-{b[1:]}", f"{a}/{b}"}
     return sorted(out, key=len, reverse=True)
 
 
-def _sentences(note: str) -> list:
-    parts = re.split(r"(?<=[.;])\s+|\n+", note)
-    return [p.strip() for p in parts if len(p.strip()) > 12]
+def _has_level(text: str, tokens: list) -> bool:
+    return any(re.search(rf"(?<![A-Za-z0-9]){re.escape(t)}(?![0-9])", text, re.I) for t in tokens)
 
 
-def source_sentence(note: str, fact: str, levels: set) -> str:
-    """The sentence in the note that best supports a fact at these levels ('' if none mentions it)."""
+def _clauses(note: str):
+    """(sentence start, sentence end, clause start, clause end) for every clause of the note."""
+    for sent in re.finditer(r"[^.;\n]+", note):
+        pos = sent.start()
+        for part in re.split(r"(,| with )", sent.group(0)):
+            start, end = pos, pos + len(part)
+            pos = end
+            if part in (",", " with ") or not part.strip():
+                continue
+            lead = len(part) - len(part.lstrip())
+            lead += len(re.match(r"\d{1,2}[.)]\s+", part[lead:]).group(0)) if re.match(r"\d{1,2}[.)]\s+", part[lead:]) else 0
+            yield sent.start(), sent.end(), start + lead, start + len(part.rstrip())
+
+
+def evidence_spans(note: str, fact: str, levels: set, limit: int = 3) -> list:
+    """Up to `limit` (start, end) spans of the note that support a fact at these levels, best first.
+
+    A span is one clause that names the procedure or hardware. Clauses that also name the level,
+    or sit in a sentence that does, rank higher. Returns [] when the note never names it.
+    """
     words = re.compile(FACT_WORDS.get(fact, r"$^"), re.I)
-    toks = _level_tokens(levels)
-    best, best_score = "", 0
-    for i, s in enumerate(_sentences(note)):
-        if not words.search(s):
+    tokens = _level_tokens(levels)
+    found = []
+    for s0, s1, c0, c1 in _clauses(note):
+        clause = note[c0:c1]
+        if c1 - c0 < 4 or not words.search(clause):
             continue
-        score = 2 + sum(1 for t in toks if re.search(rf"(?<![A-Za-z0-9]){re.escape(t)}(?![0-9])", s, re.I))
-        score += 0.5 if i < 40 else 0  # procedure lists come first in a note
-        if score > best_score:
-            best, best_score = s, score
-    if len(best) > 240:
-        best = best[:237].rsplit(" ", 1)[0] + "..."
-    return best
+        score = (2 if _has_level(clause, tokens) else 0) + (1 if _has_level(note[s0:s1], tokens) else 0)
+        found.append((-score, c0, c1))
+    found.sort()
+    if found and found[0][0] < 0:           # some clause is tied to the level: drop the ones that are not
+        found = [f for f in found if f[0] < 0]
+    return sorted((c0, c1) for _, c0, c1 in found[:limit])
 
 
 def fact_levels(facts: Facts, fact: str) -> set:
@@ -132,10 +149,12 @@ def decide_from_worlds(worlds):
 
 def confidence(flagged: bool, margin: float, agreement: float, n_runs: int) -> dict:
     agree_n = round(agreement * n_runs)
-    readings = (f"All {n_runs} readings of the note agree." if agree_n == n_runs
-                else f"{agree_n} of {n_runs} readings of the note agree on these codes.")
     if n_runs == 1:
-        readings = "Read once by the local model, which is less accurate than the course LLM."
+        readings = "The note was read once by the local model, which is less accurate than the course LLM."
+    elif agree_n == n_runs:
+        readings = f"The note was read {n_runs} times and all {n_runs} readings agree."
+    else:
+        readings = f"The note was read {n_runs} times. {agree_n} of {n_runs} readings agree on the codes below."
     if flagged:
         return {"level": "review", "label": "Needs review", "detail": readings}
     if n_runs == 1:  # one read by the small model gives no agreement signal, so never claim high
@@ -145,64 +164,90 @@ def confidence(flagged: bool, margin: float, agreement: float, n_runs: int) -> d
     return {"level": "medium", "label": "Moderate confidence", "detail": readings}
 
 
-def _code_names(codes: Counter) -> str:
-    items = []
-    for code, n in sorted(codes.items()):
-        name = CODE_TABLE.get(code, "").split(",")[0].split(" (")[0]
-        items.append(f"{code}{' x' + str(n) if n > 1 else ''} ({name})")
-    return ", ".join(items)
-
-
-def flag_reason(codes: Counter, runner_up: Counter) -> str:
-    only_best, only_other = codes - runner_up, runner_up - codes
-    if only_best and not only_other:
-        return f"It is not sure whether to bill {_code_names(only_best)}."
-    if only_other and not only_best:
-        return f"It is not sure whether {_code_names(only_other)} should also be billed."
-    if only_best and only_other:
-        return f"It is torn between {_code_names(only_best)} and {_code_names(only_other)}."
-    return "The readings of the note disagree."
-
-
-def _capitalize(text: str) -> str:
+def describe(code: str) -> str:
+    text = CODE_TABLE.get(code, "").replace(
+        " (synthetic cage/mesh; a structural allograft is 20931, out of scope)", " (synthetic cage or spacer)")
     return text[:1].upper() + text[1:]
 
 
-def code_rows(codes: Counter, facts: Facts, note: str) -> list:
-    rows = []
-    for code, units in sorted(codes.items()):
-        basis, sources = [], []
-        for fact in CODE_FACTS.get(code, []):
-            levels = fact_levels(facts, fact)
-            if levels:
-                basis.append(f"{FACT_LABEL[fact]} at {format_fact_levels(fact, levels)}")
-                src = source_sentence(note, fact, levels)
-                if src and src not in sources:
-                    sources.append(src)
-        rows.append({
-            "code": code,
-            "units": units,
-            "description": _capitalize(CODE_TABLE.get(code, "").replace(
-                " (synthetic cage/mesh; a structural allograft is 20931, out of scope)", " (synthetic cage or spacer)")),
-            "basis": "; ".join(basis),
-            "source": sources[0] if sources else "",
-        })
-    return rows
+NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
+
+
+def headline(n_codes: int, flagged: bool, has_question: bool, answered: bool) -> str:
+    if n_codes == 0 and not flagged:
+        return "No codes found."
+    count = NUMBER_WORDS[n_codes] if n_codes < len(NUMBER_WORDS) else str(n_codes)
+    codes = f"{count} code{'' if n_codes == 1 else 's'}."
+    if has_question:
+        return f"{codes} One question."
+    if flagged:
+        return f"{codes} Check before you submit."
+    return f"{codes} {'Settled.' if answered else 'Ready.'}"
+
+
+QUESTION_HINT = {
+    "interbody_device": "A machined bone graft is not a device. Answer Yes only for a synthetic cage or spacer.",
+    "decompression_full": "A laminectomy removes the whole lamina. A laminotomy or hemilaminotomy is a partial decompression.",
+    "decompression_partial": "A laminotomy, hemilaminotomy or microdiscectomy is partial. A laminectomy removes the whole lamina.",
+    "reexploration_decompression": "Answer Yes only if this level was operated on before and the surgeon worked through scar.",
+}
 
 
 def build_response(codes, runner_up, margin, flagged, agreement, n_runs, facts, note, question=None, answered=False) -> dict:
-    problems = rule_violations(codes)
+    """Everything the page shows for one note. `question` is (fact, level) or None."""
+    pending = (runner_up - codes) if flagged else Counter()
+    disputed = set(codes - runner_up) if flagged and runner_up else set()
+    q_fact, q_level = question if question else (None, None)
+
+    rows, marks, taken, colors = [], [], [], {}
+    def add_marks(spans, code, color):
+        for start, end in spans:
+            for m in marks:                       # same clause supports several codes: share the mark
+                if m["start"] == start and m["end"] == end:
+                    if code not in m["codes"]:
+                        m["codes"].append(code)
+                    break
+            else:
+                if all(end <= a or start >= b for a, b in taken):
+                    taken.append((start, end))
+                    marks.append({"start": start, "end": end, "codes": [code], "color": color})
+
+    for code, units in sorted((codes + pending).items()):
+        is_pending = code in pending and code not in codes
+        code_facts = CODE_FACTS.get(code, [])
+        key = tuple(code_facts)
+        if is_pending or (q_fact in code_facts and code in disputed):
+            color = "q"
+        else:
+            color = colors.setdefault(key, f"c{len(colors) % 5 + 1}")
+        basis = []
+        for fact in code_facts:
+            levels = fact_levels(facts, fact) or ({q_level} if fact == q_fact else set())
+            if levels:
+                basis.append(f"{FACT_LABEL[fact]} at {format_fact_levels(fact, levels)}")
+            add_marks(evidence_spans(note, fact, levels or set()) if (levels or is_pending) else [], code, color)
+        rows.append({"code": code, "units": units if not is_pending else pending[code], "description": describe(code),
+                     "basis": "Waiting on your answer" if is_pending else "; ".join(basis) + (" · in question" if color == "q" else ""),
+                     "color": color, "pending": is_pending, "disputed": code in disputed})
+
     conf = confidence(flagged, margin, agreement, n_runs)
     if answered:
         conf["detail"] = "Updated with your answer."
-        if not flagged:
-            conf["label"] = "Resolved"
+    kept = Counter({r["code"]: r["units"] for r in rows if not r["pending"]})
+    problems = rule_violations(kept)
+    q = None
+    if question:
+        from spinecode.questions import question_text
+        q = {"text": question_text(question), "hint": QUESTION_HINT.get(q_fact, "")}
     return {
         "status": "review" if flagged else "ready",
-        "codes": code_rows(codes, facts, note),
-        "code_string": "; ".join(f"{c}{' x' + str(n) if n > 1 else ''}" for c, n in sorted(codes.items())),
-        "confidence": conf,
-        "rule_check": "Passes all coding rules." if not problems else "; ".join(problems),
-        "flag_reason": flag_reason(codes, runner_up) if flagged else "",
-        "question": question,
+        "headline": headline(len(kept), flagged, bool(question), answered),
+        "sub": conf["detail"], "confidence": conf,
+        "codes": rows, "marks": sorted(marks, key=lambda m: m["start"]),
+        "code_string": format_code_string(kept),
+        "rule_problems": problems, "question": q,
     }
+
+
+def format_code_string(codes: Counter) -> str:
+    return "; ".join(f"{c}{' x' + str(n) if n > 1 else ''}" for c, n in sorted(codes.items()) if n > 0)

@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+.claude
+outputs
+results
+RESULTS.md
+__pycache__
+*.pyc
+tests

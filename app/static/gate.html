@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spine Coder</title>
+<link rel="stylesheet" href="/static/app.css?v=5">
+</head>
+<body>
+<main class="gate">
+  <section class="left" aria-hidden="true">
+    <article class="page">
+      <div class="page-head"><span>OPERATIVE REPORT</span><span>page 1</span></div>
+      <h3>TITLE OF OPERATION</h3>
+      <p><mark>Anterior cervical discectomy C4-C5 arthrodesis</mark> with <mark class="q">8 mm lordotic ACF spacer</mark>, corticocancellous, and stabilization with <mark class="c2">Synthes Vector plate and screws</mark>.</p>
+      <h3>ESTIMATED BLOOD LOSS</h3>
+      <p>Less than 100 mL.</p>
+      <h3>OPERATIVE PROCEDURE IN DETAIL</h3>
+      <p>After identification, the patient was taken to the operating room and placed in supine position. Following the induction of satisfactory general endotracheal anesthesia, the patient was prepared for surgery.</p>
+    </article>
+  </section>
+  <section class="right">
+    <div class="brand">Spine Coder</div>
+    <h1 class="head">Read the note. Get the codes.</h1>
+    <p class="sub">Paste a spine operative note. You get its CPT codes, each tied to the words it comes from, or one question when the note is unclear.</p>
+    <form id="form" novalidate>
+      <label for="code">Access code</label>
+      <div class="field">
+        <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-1234" maxlength="24" autofocus>
+        <button class="btn solid" type="submit">Continue</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <p class="fine">Use de-identified notes only. Do not paste real patient information. The codes are suggestions for a coder to check, not a final claim.</p>
+  </section>
+</main>
+<script>
+const form = document.getElementById("form"), err = document.getElementById("err"), input = document.getElementById("code");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  err.textContent = "";
+  if (!input.value.trim()) { err.textContent = "Enter your access code."; return; }
+  try {
+    const res = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: input.value }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { err.textContent = data.detail || "Sign-in failed. Try again."; input.select(); return; }
+    location.href = data.admin && new URLSearchParams(location.search).get("next") === "admin" ? "/admin" : "/";
+  } catch { err.textContent = "Could not reach the server. Check your connection and try again."; }
+});
+</script>
+</body>
+</html>
