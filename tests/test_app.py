@@ -1,4 +1,7 @@
-"""The web app: sign-in, coding a note, caps, the budget, the usage page, and that note text is never stored."""
+"""The web app: sign-in, coding a note, caps, the budget, the usage page, and that note text is never stored.
+
+Runs on a temporary SQLite file. To run the same tests on Postgres: TEST_DATABASE_URL=postgresql://... python -m unittest tests.test_app
+"""
 
 import json
 import os
@@ -9,6 +12,7 @@ from pathlib import Path
 
 _tmp = tempfile.mkdtemp()
 os.environ.update(DATA_DIR=_tmp, APP_SECRET="test-secret-for-unit-tests", ADMIN_CODE="ADM-TESTTEST")
+os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "")   # set TEST_DATABASE_URL to run on Postgres
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -97,8 +101,11 @@ class AppTest(unittest.TestCase):
         review = store.one("SELECT * FROM reviews")
         self.assertEqual((review["edited"], review["seconds"]), (1, 12.5))
         # the note's text is nowhere in the database file
-        raw = (Path(_tmp) / "app.db").read_bytes()
-        self.assertNotIn(b"UNIQUE-MARKER-TEXT", raw)
+        if store.is_postgres():
+            raw = json.dumps([store.rows(f"SELECT * FROM {t}") for t in ("notes", "reviews", "llm_calls", "meta")], default=str)
+        else:
+            raw = (Path(_tmp) / "app.db").read_bytes().decode("latin-1")
+        self.assertNotIn("UNIQUE-MARKER-TEXT", raw)
         self.assertEqual(c.post("/api/review", json={"session": r["session"], "codes": {}, "seconds": 1}).status_code, 404)
 
     def test_bad_notes_and_other_testers_sessions(self):

@@ -58,7 +58,7 @@ def spend() -> dict:
     """The app's spend against its budget, and where the number comes from."""
     s = settings()
     info = proxy_info()
-    estimate = store.estimated_spend()
+    estimate = float(store.estimated_spend())
     if info is not None:
         baseline = store.get_meta("spend_baseline")
         if baseline is None:
@@ -125,7 +125,7 @@ def summary() -> dict:
             FROM notes n JOIN access_codes c ON c.id = n.code_id
             UNION ALL
             SELECT r.ts, c.label, 'Submitted codes', '', r.final_codes || CASE r.edited WHEN 1 THEN ' (edited)' ELSE '' END, r.seconds
-            FROM reviews r JOIN access_codes c ON c.id = r.code_id)
+            FROM reviews r JOIN access_codes c ON c.id = r.code_id) AS e
         ORDER BY ts DESC LIMIT 50""")
     return {
         "spend": spend(),

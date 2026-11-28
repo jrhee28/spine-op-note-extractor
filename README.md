@@ -218,9 +218,15 @@ codes, the coder's edits and answers, and timings.
 (logistic regression trained on synthetic notes) runs in the app and sends the note nowhere, but is
 much less accurate and never reports high confidence.
 
-**Deploy.** `Dockerfile` runs the app on `$PORT` with the database in `/data` (mount a volume
-there). Set `LLM_PROVIDER=cs221`, `CS221_API_KEY`, `APP_SECRET` and `ADMIN_CODE` as environment
-variables on the host. All settings are listed in `.env.example`.
+**Deploy for free (Render).** `render.yaml` describes a free web service built from the
+`Dockerfile` and a free Postgres database. In the Render dashboard choose New, then Blueprint, pick
+the repo, and enter `ADMIN_CODE` (your choice, 8+ characters) and `CS221_API_KEY` when asked.
+`APP_SECRET` is generated and `DATABASE_URL` is wired automatically. Then sign in with the admin
+code, open `/admin`, and create one access code per tester.
+Free-tier limits to know: the service sleeps after 15 idle minutes and takes about a minute to
+wake; it has no disk, so all state is in Postgres; the free database expires 30 days after it is
+created (download the study log from `/admin` before then). Storage is SQLite locally and Postgres
+whenever `DATABASE_URL` is set. Any other Docker host works the same way.
 
 Code: `app/server.py` (routes), `app/explain.py` (evidence in the note, plain-language results),
 `app/auth.py` (codes and sessions), `app/usage.py` (caps, spend), `app/store.py` (SQLite),

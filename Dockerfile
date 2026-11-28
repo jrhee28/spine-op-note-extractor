@@ -5,6 +5,8 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
+# Train the small local model at build time (a few seconds), so the slow free CPU never has to.
+RUN python train_small_extractor.py
 RUN useradd --create-home app && mkdir -p /data && chown -R app /data /srv
 USER app
 VOLUME /data

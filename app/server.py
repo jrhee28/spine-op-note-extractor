@@ -123,6 +123,11 @@ def index(request: Request):
     return FileResponse(STATIC / "index.html") if _signed_in(request) else RedirectResponse("/signin", 303)
 
 
+@app.get("/healthz")
+def healthz():
+    return {"ok": True}
+
+
 @app.get("/signin")
 def signin_page():
     return FileResponse(STATIC / "gate.html")

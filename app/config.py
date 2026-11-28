@@ -13,6 +13,7 @@ class Settings:
     def __init__(self):
         env = os.environ.get
         self.data_dir = Path(env("DATA_DIR") or ROOT / "outputs" / "app_data")
+        self.database_url = env("DATABASE_URL", "")   # Postgres instead of the SQLite file (hosts with no disk)
         self.secret = env("APP_SECRET", "")            # signs cookies and hashes access codes
         self.admin_code = env("ADMIN_CODE", "")        # opens the usage page
         self.daily_cap = int(env("CAP_NOTES_PER_CODE_PER_DAY", "25"))

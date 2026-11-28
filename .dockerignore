@@ -8,3 +8,4 @@ RESULTS.md
 __pycache__
 *.pyc
 tests
+render.yaml
