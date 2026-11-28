@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spine Coder usage</title>
-<link rel="stylesheet" href="/static/app.css?v=7">
+<link rel="stylesheet" href="/static/app.css?v=8">
 </head>
 <body>
 <div class="shell">
@@ -56,6 +56,11 @@
     </section>
 
     <section class="card">
+      <div class="card-head"><h2>Tester feedback</h2><span class="chip" id="fb-count"></span></div>
+      <div id="feedback"></div>
+    </section>
+
+    <section class="card">
       <div class="card-head"><h2>Recent activity</h2><a class="btn sm" href="/api/admin/study.csv" style="text-decoration:none">Download study log</a></div>
       <div class="scroll-x"><table class="t">
         <thead><tr><th>Time (UTC)</th><th>Who</th><th>What</th><th>Reader</th><th>Detail</th><th class="r">Seconds</th></tr></thead>
@@ -99,6 +104,10 @@ async function load() {
       <td class="r">${c.total} of ${c.total_cap}</td><td class="r">${c.local_total}</td><td class="r">${usd(c.est_usd)}</td><td>${when(c.last_used)}</td>
       <td><span class="chip ${c.active ? "ok" : ""}">${c.is_admin ? "Admin" : c.active ? "Active" : "Off"}</span></td>
       <td class="r">${c.is_admin ? "" : `<button type="button" class="link" data-id="${c.id}" data-active="${c.active ? 0 : 1}">${c.active ? "Turn off" : "Turn on"}</button>`}</td></tr>`).join("");
+  const EV = { yes: ["ok", "Evidence was enough"], partly: ["warn", "Evidence partly enough"], no: ["bad", "Evidence not enough"] };
+  $("fb-count").textContent = `${s.feedback.length} response${s.feedback.length === 1 ? "" : "s"}`;
+  $("feedback").innerHTML = s.feedback.map((f) => `<div class="quote">${f.comment ? `<p>${esc(f.comment)}</p>` : ""}<div class="by">${EV[f.evidence] ? `<span class="chip ${EV[f.evidence][0]}">${EV[f.evidence][1]}</span>` : ""}<span>${esc(f.label)} · ${when(f.ts)} UTC · submitted ${esc(f.codes || "no codes")}</span></div></div>`).join("")
+    || `<p class="card-foot" style="border-top:0">No feedback yet. Testers are asked one question and an optional comment after each note they submit.</p>`;
   $("events").innerHTML = s.events.map((e) => `<tr><td class="m">${when(e.ts)}</td><td>${esc(e.label)}</td><td>${esc(e.event)}</td><td>${e.reader === "cloud" ? "Course LLM" : e.reader === "local" ? "Local model" : ""}</td><td class="m">${esc(e.detail)}</td><td class="r">${e.seconds ?? ""}</td></tr>`).join("")
     || `<tr><td colspan="6">Nothing yet.</td></tr>`;
 }

@@ -46,6 +46,7 @@ function setMode(mode) {
   $("result").hidden = mode !== "result";
   $("question").hidden = mode !== "result" || !S.question;
   $("done").hidden = mode !== "done";
+  $("fb").hidden = mode !== "done";
   $("codes-foot").hidden = mode !== "result";
   $("fallback").hidden = true;
   $("sub").classList.remove("bad");
@@ -245,8 +246,8 @@ async function submit() {
   $("submit").disabled = true;
   try {
     const r = await api("/api/review", { session: S.session, codes: kept(), seconds, actions: S.actions });
-    S.final = r.final; S.sel = null; paintMarks();
-    setMode("done");
+    S.final = r.final; S.sel = null; S.review = r.review; paintMarks();
+    setMode("done"); resetFeedback();
     const s = Math.round(seconds);
     head("ok", "ok", "Codes submitted", `Reviewed in ${s} second${s === 1 ? "" : "s"}.`);
     $("done-codes").innerHTML = tags(r.final);
@@ -259,6 +260,25 @@ async function copy(button) {
   try { await navigator.clipboard.writeText(S.final); } catch { return; }
   const old = button.textContent; button.textContent = "Copied"; setTimeout(() => (button.textContent = old), 1200);
 }
+
+// ---------- feedback after submit ----------
+function resetFeedback() {
+  S.evidence = "";
+  for (const b of document.querySelectorAll("[data-evidence]")) b.setAttribute("aria-pressed", "false");
+  $("fb-comment").value = ""; $("fb-note").textContent = ""; $("fb-note").className = "fb-note"; $("fb-send").disabled = false;
+}
+for (const b of document.querySelectorAll("[data-evidence]")) b.addEventListener("click", () => {
+  S.evidence = b.dataset.evidence;
+  for (const x of document.querySelectorAll("[data-evidence]")) x.setAttribute("aria-pressed", x === b);
+});
+$("fb").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const note = $("fb-note");
+  try {
+    await api("/api/feedback", { review: S.review, evidence: S.evidence || "", comment: $("fb-comment").value });
+    note.className = "fb-note"; note.textContent = "Thank you. Your feedback was saved."; $("fb-send").disabled = true;
+  } catch (err) { note.className = "fb-note bad"; note.textContent = err.message; }
+});
 
 // ---------- add a code ----------
 async function openAdder() {

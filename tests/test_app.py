@@ -98,6 +98,14 @@ class AppTest(unittest.TestCase):
         done = c.post("/api/review", json={"session": r["session"], "codes": {"22630": 1, "22840": 1}, "seconds": 12.5,
                                            "actions": [{"action": "remove", "code": "22853"}]}).json()
         self.assertEqual(done["final"], "22630; 22840")
+        # feedback attaches to the tester's own review, and shows up for the admin and in the study log
+        self.assertEqual(c.post("/api/feedback", json={"review": done["review"], "evidence": "", "comment": " "}).status_code, 422)
+        self.assertEqual(c.post("/api/feedback", json={"review": done["review"], "evidence": "maybe"}).status_code, 422)
+        self.assertEqual(client("ADM-TESTTEST").post("/api/feedback", json={"review": done["review"], "evidence": "no"}).status_code, 404)
+        self.assertEqual(c.post("/api/feedback", json={"review": done["review"], "evidence": "partly", "comment": "The cage was clear."}).status_code, 200)
+        admin = client("ADM-TESTTEST")
+        self.assertEqual(admin.get("/api/admin/summary").json()["feedback"][0]["comment"], "The cage was clear.")
+        self.assertIn("partly,The cage was clear.", admin.get("/api/admin/study.csv").text)
         review = store.one("SELECT * FROM reviews")
         self.assertEqual((review["edited"], review["seconds"]), (1, 12.5))
         # the note's text is nowhere in the database file

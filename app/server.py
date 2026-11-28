@@ -291,17 +291,31 @@ class Review(BaseModel):
     codes: dict[str, int]
     seconds: float = Field(ge=0, le=86400)
     actions: list = Field(default_factory=list, max_length=200)
-    comment: str = Field(default="", max_length=1000)
 
 
 @app.post("/api/review")
 def review(req: Review, user: dict = Depends(auth.current_user)):
     state = _state(req.session, user)
     final = explain.format_code_string(Counter({c: n for c, n in req.codes.items() if c in CODE_TABLE and 0 < n < 20}))
-    store.add_review(state["note_id"], user["id"], final, final != state["suggested"], req.seconds,
-                     {"suggested": state["suggested"], "answers": state["answers"], "actions": req.actions, "comment": req.comment})
+    review_id = store.add_review(state["note_id"], user["id"], final, final != state["suggested"], req.seconds,
+                                 {"suggested": state["suggested"], "answers": state["answers"], "actions": req.actions})
     SESSIONS.pop(req.session, None)
-    return {"ok": True, "final": final}
+    return {"ok": True, "final": final, "review": review_id}
+
+
+class Feedback(BaseModel):
+    review: int
+    evidence: str = Field(default="", pattern="^(yes|partly|no|)$")     # was the evidence enough to confirm the codes?
+    comment: str = Field(default="", max_length=1500)
+
+
+@app.post("/api/feedback")
+def feedback(req: Feedback, user: dict = Depends(auth.current_user)):
+    if not req.evidence and not req.comment.strip():
+        raise HTTPException(422, "Choose an answer or write a comment first.")
+    if not store.add_feedback(req.review, user["id"], {"evidence": req.evidence, "comment": req.comment.strip(), "ts": store.now()}):
+        raise HTTPException(404, "That review was not found.")
+    return {"ok": True}
 
 
 # ------------------------------------------------------------------ usage page ----
@@ -339,10 +353,13 @@ def admin_study_log(admin: dict = Depends(auth.current_admin)):
                n.status AS system_status, n.suggested AS suggested_codes, r.final_codes, r.edited,
                n.seconds AS seconds_to_code, r.seconds AS seconds_to_decision, r.detail
         FROM reviews r JOIN notes n ON n.id = r.note_id JOIN access_codes c ON c.id = r.code_id ORDER BY r.ts""")
+    for r in rows:
+        fb = json.loads(r["detail"] or "{}").get("feedback", {})
+        r["evidence_enough"], r["comment"] = fb.get("evidence", ""), fb.get("comment", "")
     out = io.StringIO()
     writer = csv.writer(out)
     cols = ["submitted_utc", "tester", "reader", "note_len", "note_fingerprint", "system_status", "suggested_codes",
-            "final_codes", "edited", "seconds_to_code", "seconds_to_decision", "detail"]
+            "final_codes", "edited", "seconds_to_code", "seconds_to_decision", "evidence_enough", "comment", "detail"]
     writer.writerow(cols)
     writer.writerows([[r[c] for c in cols] for r in rows])
     return Response(out.getvalue(), media_type="text/csv",

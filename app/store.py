@@ -165,9 +165,20 @@ def add_call(code_id: int, note_id: int, model: str, tokens_in: int, tokens_out:
         (code_id, note_id, now(), model, tokens_in, tokens_out, est_usd))
 
 
-def add_review(note_id: int, code_id: int, final_codes: str, edited: bool, seconds: float, detail: dict) -> None:
-    run("INSERT INTO reviews (note_id, code_id, ts, final_codes, edited, seconds, detail) VALUES (?,?,?,?,?,?,?)",
-        (note_id, code_id, now(), final_codes, int(edited), round(seconds, 1), json.dumps(detail)))
+def add_review(note_id: int, code_id: int, final_codes: str, edited: bool, seconds: float, detail: dict) -> int:
+    return insert("INSERT INTO reviews (note_id, code_id, ts, final_codes, edited, seconds, detail) VALUES (?,?,?,?,?,?,?)",
+                  (note_id, code_id, now(), final_codes, int(edited), round(seconds, 1), json.dumps(detail)))
+
+
+def add_feedback(review_id: int, code_id: int, feedback: dict) -> bool:
+    """Attach a tester's feedback to their own review. False if the review is not theirs."""
+    row = one("SELECT detail FROM reviews WHERE id = ? AND code_id = ?", (review_id, code_id))
+    if not row:
+        return False
+    detail = json.loads(row["detail"] or "{}")
+    detail["feedback"] = feedback
+    run("UPDATE reviews SET detail = ? WHERE id = ?", (json.dumps(detail), review_id))
+    return True
 
 
 def cloud_notes(code_id: int = None, day: str = None) -> int:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spine Coder</title>
-<link rel="stylesheet" href="/static/app.css?v=7">
+<link rel="stylesheet" href="/static/app.css?v=8">
 </head>
 <body>
 <div class="shell">
@@ -97,6 +97,19 @@
           <div class="ask-row"><button type="button" class="btn primary" id="next">Next note</button><button type="button" class="btn" id="copy-done">Copy codes</button></div>
         </div>
 
+        <form class="done-box fb" id="fb" hidden>
+          <div class="submit-label">Your feedback on this note</div>
+          <p class="fb-q" id="fb-q">Was the highlighted evidence enough to confirm the codes without rereading the whole note?</p>
+          <div class="pick" role="group" aria-labelledby="fb-q">
+            <button type="button" data-evidence="yes" aria-pressed="false">Yes</button>
+            <button type="button" data-evidence="partly" aria-pressed="false">Partly</button>
+            <button type="button" data-evidence="no" aria-pressed="false">No</button>
+          </div>
+          <label for="fb-comment">Anything unclear, wrong or missing? <span>Optional</span></label>
+          <textarea id="fb-comment" rows="3" maxlength="1500" placeholder="For example: it called the bone graft a device, or I could not tell why a code was chosen."></textarea>
+          <div class="ask-row"><button type="submit" class="btn" id="fb-send">Send feedback</button><span class="fb-note" id="fb-note" role="status"></span></div>
+        </form>
+
         <div class="ask-row" id="fallback" style="margin:16px 20px 0" hidden><button type="button" class="btn primary" id="use-local">Use the local model instead</button></div>
       </div>
       <div class="panel-foot" id="codes-foot" hidden>
@@ -129,6 +142,6 @@
     <button type="button" class="btn primary" id="help-close">Close</button>
   </div>
 </dialog>
-<script src="/static/app.js?v=7"></script>
+<script src="/static/app.js?v=8"></script>
 </body>
 </html>

@@ -127,8 +127,13 @@ def summary() -> dict:
             SELECT r.ts, c.label, 'Submitted codes', '', r.final_codes || CASE r.edited WHEN 1 THEN ' (edited)' ELSE '' END, r.seconds
             FROM reviews r JOIN access_codes c ON c.id = r.code_id) AS e
         ORDER BY ts DESC LIMIT 50""")
+    feedback = []
+    for r in store.rows("SELECT r.ts, c.label, r.final_codes, r.detail FROM reviews r JOIN access_codes c ON c.id = r.code_id ORDER BY r.ts DESC LIMIT 200"):
+        fb = json.loads(r["detail"] or "{}").get("feedback")
+        if fb:
+            feedback.append({"ts": r["ts"], "label": r["label"], "codes": r["final_codes"], "evidence": fb.get("evidence", ""), "comment": fb.get("comment", "")})
     return {
-        "spend": spend(),
+        "spend": spend(), "feedback": feedback[:50],
         "today": {"notes": store.cloud_notes(day=today), "cap": s.global_daily_cap},
         "totals": {"notes": store.cloud_notes(), "local_notes": store.scalar("SELECT COUNT(*) FROM notes WHERE reader = 'local'") or 0,
                    "reviews": store.scalar("SELECT COUNT(*) FROM reviews") or 0},
