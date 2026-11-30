@@ -39,11 +39,13 @@ METHODS = [
     ("Baselines", "LLM gives codes + code list, DeepSeek-V4-Pro", "llm_codes_candidates_deepseekv4pro.csv", "codes"),
     ("Hybrid", "LLM codes + code list -> coding CSP, gpt-oss-120b", "hybrid_gptoss120b.csv", "codes"),
     ("Hybrid", "LLM codes + code list -> coding CSP, DeepSeek-V4-Pro", "hybrid_deepseekv4pro.csv", "codes"),
-    ("Ours", "Full pipeline (repair CSP + Bayes net + coding CSP)", "pipeline.csv", "codes"),
+    ("Ours", "Full pipeline, gpt-oss-120b extractor", "pipeline.csv", "codes"),
+    ("Ours", "Full pipeline, DeepSeek-V4-Pro extractor", "pipeline_deepseek.csv", "codes"),
+    ("Ablations", "no material check (device vs bone graft)", "pipeline_no_material_check.csv", "codes"),
     ("Ablations", "no coding CSP (rules on most likely facts)", "pipeline.csv", "rules_codes"),
     ("Ablations", "no repair CSP", "pipeline_no_repair.csv", "codes"),
     ("Ablations", "no Bayes net (deterministic levels)", "pipeline_no_bayes_net.csv", "codes"),
-    ("Ablations", "Bayes net with hand-set parameters (not learned)", "pipeline_handset.csv", "codes"),
+    ("Ablations", "Bayes net with learned parameters (not hand-set)", "pipeline_learned.csv", "codes"),
     ("Ablations", "soft coding rules (cost 5)", "pipeline_soft_rules.csv", "codes"),
     ("Ablations", "one extractor run (no agreement signal)", "pipeline_first_run_only.csv", "codes"),
     ("Ablations", "front-only decompressions counted", "pipeline_front_decompressions.csv", "codes"),
@@ -221,7 +223,7 @@ def plot_methods(table: pd.DataFrame, path: Path):
     colors = [ORANGE if g == "Ours" else BLUE for g in t["group"]]
     ax.barh(t["method"], 100 * t["exact_match"], height=0.55, color=colors)
     ax.errorbar(100 * t["exact_match"], t["method"], fmt="none", ecolor=INK2, elinewidth=0.9, capsize=2,
-                xerr=[100 * (t["exact_match"] - t["exact_lo"]), 100 * (t["exact_hi"] - t["exact_match"])])
+                xerr=[(100 * (t["exact_match"] - t["exact_lo"])).clip(lower=0), (100 * (t["exact_hi"] - t["exact_match"])).clip(lower=0)])
     for y, (v, hi) in enumerate(zip(t["exact_match"], t["exact_hi"])):
         ax.text(100 * hi + 1.5, y, f"{100 * v:.0f}%", va="center", ha="left", fontsize=9, color=INK)
     ax.set_xlim(0, 112)

@@ -214,6 +214,12 @@ the study log as CSV.
 (`$DATA_DIR/app.db`, SQLite) holds a fingerprint and length of each note, the suggested and final
 codes, the coder's edits and answers, and timings.
 
+**Study mode.** `/study` gives each tester the same 6 labeled notes (`data/study_set.csv`, from
+`scripts/build_study_set.py`), half with Spine Coder and half on their own, alternating, with odd and
+even access codes starting differently. It records seconds per note and exact match against the gold
+codes, shows testers their results at the end, and the usage page shows Study results with a CSV.
+The with-tool notes use saved runs (`data/study_extractions.csv`), so the study costs nothing.
+
 **Readers.** The course LLM reads the note 3 times (about $0.004 a note). The local model
 (logistic regression trained on synthetic notes) runs in the app and sends the note nowhere, but is
 much less accurate and never reports high confidence.
@@ -288,6 +294,7 @@ To redo the analysis without new API calls, reuse a saved extraction sheet:
 Robustness experiments (after the first full run):
 
 ```bash
+bash scripts/final_eval.sh                     # every final-report number and figure from saved runs (no API)
 bash scripts/run_llm_experiments.sh            # needs the course API; resumable
 python scripts/analyze_robustness.py           # no API; reads whatever runs exist
 python demo.py --uid mts-1239                  # one note, step by step
