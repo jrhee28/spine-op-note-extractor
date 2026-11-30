@@ -350,6 +350,7 @@ async function loadStudy() {
   try { n = await api("/api/study"); } catch (e) { setMode("error"); head("warn", "bad", "The study could not load", e.message); return; }
   if (n.finished) return studyEnd(n);
   S.studyNote = n; S.note = n.note; S.reader = "cloud";
+  closeAdder();
   if (n.condition === "tool") {
     showResult(n.result);
   } else {
