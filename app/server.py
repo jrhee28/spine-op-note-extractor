@@ -27,7 +27,7 @@ from spinecode.codes import CODE_TABLE, rule_violations
 from spinecode.pipeline import PipelineConfig, run_note
 from spinecode.questions import apply_answer, best_question
 
-from . import auth, explain, store, study, usage
+from . import auth, codeinfo, explain, store, study, usage
 from .config import ROOT, settings
 
 STATIC = ROOT / "app" / "static"
@@ -204,7 +204,8 @@ def examples(user: dict = Depends(auth.current_user)):
 
 @app.get("/api/codeset")
 def codeset(user: dict = Depends(auth.current_user)):
-    return [{"code": c, "description": explain.describe(c)} for c in sorted(CODE_TABLE)]
+    return [{"code": c, "description": explain.describe(c), "plain": codeinfo.plain_name(c), "words": codeinfo.search_words(c)}
+            for c in sorted(CODE_TABLE)]
 
 
 @app.post("/api/code")

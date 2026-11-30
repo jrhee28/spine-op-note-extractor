@@ -9,6 +9,8 @@ from spinecode.codes import CODE_TABLE, rule_violations
 from spinecode.facts import INTERSPACE_FACTS, Facts
 from spinecode.levels import format_levels, sort_interspaces
 
+from .codeinfo import plain_name
+
 # Which facts each code is billed from
 CODE_FACTS = {
     "22551": ["acdf"], "22552": ["acdf"],
@@ -186,6 +188,12 @@ def headline(n_codes: int, flagged: bool, has_question: bool, answered: bool) ->
 
 
 QUESTION_HINT = {
+    "posterior_interbody": "A TLIF or PLIF fuses the disc space itself, working from the back. A fusion only along the side of the spine (posterolateral) is not one.",
+    "posterolateral": "A posterolateral fusion lays bone graft along the side of the spine, outside the disc space, working from the back.",
+    "anterior_interbody": "An ALIF or XLIF fuses the low back disc space working from the front or the side.",
+    "acdf": "An ACDF removes a neck disc from the front and fuses that level.",
+    "transpedicular_decompression": "Answer Yes only if the note says transpedicular, far-lateral or extraforaminal.",
+    "cervical_arthroplasty": "An artificial disc keeps the level moving; it is not a fusion.",
     "interbody_device": "A machined bone graft is not a device. Answer Yes only for a synthetic cage or spacer.",
     "decompression_full": "A laminectomy removes the whole lamina. A laminotomy or hemilaminotomy is a partial decompression.",
     "decompression_partial": "A laminotomy, hemilaminotomy or microdiscectomy is partial. A laminectomy removes the whole lamina.",
@@ -227,6 +235,7 @@ def build_response(codes, runner_up, margin, flagged, agreement, n_runs, facts, 
                 basis.append(f"{FACT_LABEL[fact]} at {format_fact_levels(fact, levels)}")
             add_marks(evidence_spans(note, fact, levels or set()) if (levels or is_pending) else [], code, color)
         rows.append({"code": code, "units": units if not is_pending else pending[code], "description": describe(code),
+                     "plain": plain_name(code),
                      "basis": "Waiting on your answer" if is_pending else "; ".join(basis) + (" · in question" if color == "q" else ""),
                      "color": color, "pending": is_pending, "disputed": code in disputed})
 

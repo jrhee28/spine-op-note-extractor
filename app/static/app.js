@@ -1,7 +1,7 @@
 // Spine Coder workspace. States: paste -> reading -> result -> done (or error).
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const S = { mode: "paste", reader: "cloud", session: null, note: "", rows: [], marks: [], question: null, sel: null,
+const S = { mi: 0, mode: "paste", reader: "cloud", session: null, note: "", rows: [], marks: [], question: null, sel: null,
             shownAt: 0, actions: [], codeset: null, examples: null, exIdx: 0, me: null, final: "" };
 const ICON = {
   doc: '<svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
@@ -120,11 +120,18 @@ function paintMarks() {
 }
 
 function select(code, scroll) {
-  S.sel = S.sel === code && scroll !== false ? null : code;
+  const n = mentions(code);
+  if (code === null) { S.sel = null; S.mi = 0; }
+  else if (S.sel === code && scroll !== false) S.mi = n > 1 ? (S.mi + 1) % n : 0;   // select again: next mention
+  else { S.sel = code; S.mi = 0; }
   for (const li of document.querySelectorAll("#list .row")) li.classList.toggle("sel", li.dataset.code === S.sel);
   paintMarks();
-  const first = document.querySelector("#doc mark.on");
-  if (first && scroll !== false && S.sel) first.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const on = [...document.querySelectorAll("#doc mark.on")];
+  for (const m of on) m.classList.remove("cur");
+  const cur = on[S.mi] || on[0];
+  if (cur) cur.classList.add("cur");
+  if (cur && scroll !== false && S.sel) cur.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (S.mode === "result") renderRows();
 }
 
 // ---------- the code table ----------
@@ -134,10 +141,11 @@ function renderRows() {
     const locked = r.keep === null && S.question;      // waits on the question
     const n = mentions(r.code);
     const basis = r.pending && r.keep === null ? `<span class="tag">${locked ? "Waiting on your answer" : "Your call: the note does not settle it"}</span>`
-      : esc(r.basis.replace(" · in question", "")) + (r.color === "q" && !r.pending ? ' · <span class="tag">In question</span>' : "") + (n ? ` · ${n} mention${n === 1 ? "" : "s"} in the note` : "");
+      : esc(r.basis.replace(" · in question", "")) + (r.color === "q" && !r.pending ? ' · <span class="tag">In question</span>' : "")
+        + (n ? ` · ${r.code === S.sel && n > 1 ? `mention ${S.mi + 1} of ${n}, select again for the next` : `${n} mention${n === 1 ? "" : "s"} in the note`}` : "");
     return `<li class="${["row", r.color, r.keep ? "" : "out", r.code === S.sel ? "sel" : ""].join(" ")}" data-code="${r.code}">
       <div><span class="cpt">${r.code}</span></div>
-      <div><div class="desc">${esc(r.description)}</div><div class="basis">${basis}</div></div>
+      <div><div class="desc">${esc(r.plain || r.description)}</div>${r.plain ? `<div class="official">${esc(r.description)}</div>` : ""}<div class="basis">${basis}</div></div>
       <div class="units"><button type="button" data-units="-1" aria-label="One unit fewer for ${r.code}">−</button><span aria-label="${r.units} units">${r.units}</span><button type="button" data-units="1" aria-label="One unit more for ${r.code}">+</button></div>
       <button type="button" class="sw" role="switch" aria-checked="${r.keep === true}" aria-label="Include ${r.code}" ${locked ? "disabled" : ""}></button>
     </li>`;
@@ -300,21 +308,42 @@ async function openAdder() {
 }
 function drawAdder() {
   const q = $("add-input").value.trim().toLowerCase(), have = new Set(S.rows.map((r) => r.code));
-  const hits = S.codeset.filter((c) => !have.has(c.code) && (!q || c.code.includes(q) || q.split(/\s+/).every((w) => c.description.toLowerCase().includes(w)))).slice(0, 40);
-  $("add-list").innerHTML = hits.map((c) => `<li><button type="button" data-code="${c.code}"><b>${c.code}</b><span>${esc(c.description)}</span></button></li>`).join("")
-    || `<li><button type="button" disabled>No code in the supported set matches.</button></li>`;
+  const words = q.split(/[\s,/]+/).filter(Boolean).map((w) => w.replace(/s$/, ""));
+  const score = (c) => {
+    if (!words.length) return 1;
+    const plain = (c.plain + " " + c.words).toLowerCase(), all = plain + " " + c.description.toLowerCase();
+    const tokens = all.split(/[^a-z0-9]+/);
+    let s = 0;
+    for (const w of words) {
+      if (c.code.startsWith(w)) s += 5;
+      else if (tokens.some((t) => t.startsWith(w))) s += plain.includes(w) ? 2 : 1;
+      else return 0;                                     // every word has to match somewhere
+    }
+    return s;
+  };
+  S.hits = S.codeset.filter((c) => !have.has(c.code)).map((c) => [score(c), c]).filter(([s]) => s > 0)
+    .sort((a, b) => b[0] - a[0] || a[1].code.localeCompare(b[1].code)).map(([, c]) => c).slice(0, 40);
+  $("add-list").innerHTML = S.hits.map((c, i) => `<li><button type="button" data-code="${c.code}"${i === 0 && words.length ? ' class="top"' : ""}><b>${c.code}</b><span>${esc(c.plain)}<small>${esc(c.description)}</small></span></button></li>`).join("")
+    || `<li><button type="button" disabled>No code in the supported set matches. Try a procedure (ACDF, TLIF, laminectomy), a region (neck, low back) or hardware (screws, plate, cage).</button></li>`;
 }
 function closeAdder() { $("add-input").value = ""; $("add-box").hidden = true; $("add-open").hidden = false; }
 $("add-open").addEventListener("click", openAdder);
 $("add-input").addEventListener("input", drawAdder);
-$("add-input").addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAdder(); $("add-open").focus(); } });
-$("add-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-code]"); if (!b) return;
-  const c = S.codeset.find((x) => x.code === b.dataset.code);
-  S.rows.push({ code: c.code, units: 1, description: c.description, basis: "Added by you", color: "added", pending: false, keep: true });
-  S.rows.sort((a, b2) => a.code.localeCompare(b2.code));
-  act("add", c.code); closeAdder(); refresh();
+$("add-input").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeAdder(); $("add-open").focus(); }
+  if (e.key === "Enter" && S.hits && S.hits.length) { e.preventDefault(); addCode(S.hits[0].code); }
 });
+function addCode(code) {
+  const c = S.codeset.find((x) => x.code === code);
+  S.rows.push({ code: c.code, units: 1, description: c.description, plain: c.plain, basis: "Added by you", color: "added", pending: false, keep: true });
+  S.rows.sort((a, b2) => a.code.localeCompare(b2.code));
+  act("add", c.code);
+  if (STUDY && S.studyNote && S.studyNote.condition === "manual") {   // coding by hand: keep the search open for the next code
+    $("add-input").value = ""; drawAdder(); $("add-input").focus();
+  } else closeAdder();
+  refresh();
+}
+$("add-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-code]"); if (b) addCode(b.dataset.code); });
 
 // ---------- wiring ----------
 for (const b of document.querySelectorAll("[data-reader]")) b.addEventListener("click", () => {
@@ -356,7 +385,7 @@ async function loadStudy() {
   } else {
     S.session = n.session; S.marks = []; S.question = null; S.sel = null; S.rows = []; S.actions = []; S.final = "";
     setMode("result");
-    head("doc", "", "Code this note on your own", "Use Add a code to search the code set by number or words, and set the units. Submit when you are done.");
+    head("doc", "", "Code this note on your own", "Search by procedure, region or hardware (for example ACDF, low back, screws), press Enter to add the top match, and set the units. Take the time you need: the study measures how long coding takes, not speed under pressure.");
     chip("", "On your own");
     renderNote(); renderRows(); bar("", []);
     openAdder();
@@ -367,7 +396,8 @@ async function loadStudy() {
   $("note-meta").textContent = n.title;
   $("left").scrollTop = 0;
 }
-function studyEnd(n) {
+async function studyEnd(n) {
+  if (!S.codeset) S.codeset = await api("/api/codeset").catch(() => []);
   S.studyNote = null;
   setMode("study-end");
   head("ok", "ok", "Study complete. Thank you.", "Here is how you did. Your answers are saved for our course report.");
@@ -377,9 +407,13 @@ function studyEnd(n) {
   $("note-meta").textContent = "";
   const fmt = (c) => `<div class="cond"><div class="lab">${esc(c.label)}</div><div class="big">${c.median_seconds ?? "–"}<small>seconds, median</small></div><div class="sm">${c.exact} of ${c.n} notes matched the reference codes exactly</div></div>`;
   $("cond-grid").innerHTML = n.summary.conditions.map(fmt).join("");
-  $("study-notes").innerHTML = n.summary.notes.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.condition)}</td><td class="r">${Math.round(r.seconds)}</td><td class="m">${esc(r.yours || "none")}</td><td class="m">${esc(r.reference)}</td><td><span class="chip ${r.exact ? "ok" : "bad"}">${r.exact ? "Exact" : "Different"}</span></td></tr>`).join("");
+  const meaning = (codes) => (codes || "").split("; ").filter(Boolean).map((c) => { const code = c.split(" x")[0], info = (S.codeset || []).find((x) => x.code === code); return `<span title="${esc(info ? info.plain : "")}">${esc(c)}</span>`; }).join("; ");
+  const refCodes = [...new Set(n.summary.notes.flatMap((r) => (r.reference || "").split("; ").map((c) => c.split(" x")[0])))].filter(Boolean).sort();
+  $("study-legend").innerHTML = refCodes.map((c) => { const info = (S.codeset || []).find((x) => x.code === c); return `<li><b>${c}</b> ${esc(info ? info.plain : "")}</li>`; }).join("");
+  $("study-notes").innerHTML = n.summary.notes.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.condition)}</td><td class="r">${Math.round(r.seconds)}</td><td class="m">${r.yours ? meaning(r.yours) : "none"}</td><td class="m">${meaning(r.reference)}</td><td><span class="chip ${r.exact ? "ok" : "bad"}">${r.exact ? "Exact" : "Different"}</span></td></tr>`).join("");
 }
 for (const b of document.querySelectorAll("#question [data-answer]")) b.addEventListener("click", () => answer(b.dataset.answer));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel && !$("help").open && document.activeElement.id !== "add-input") select(null, false); });
 document.addEventListener("keydown", (e) => {
   if (S.mode !== "result" || !S.question || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || $("help").open) return;
   if (e.key === "y" || e.key === "Y") answer("yes");

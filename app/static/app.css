@@ -156,6 +156,12 @@ textarea#note::placeholder { color: var(--ink-3); }
 .row.sel .cpt { background: #fff; }
 .desc { font-weight: 600; line-height: 1.4; }
 .basis { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.official { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+.doc mark.cur { outline-width: 3px; }
+.add li button span small { display: block; color: var(--ink-3); font-size: 12px; }
+.add li button.top { background: var(--sunken); }
+.legend { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
+.legend b { font-family: var(--mono); color: var(--ink); margin-right: 6px; }
 .basis .tag { color: var(--warn); font-weight: 600; }
 .units { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--surface); height: 30px; }
 .units button { width: 28px; height: 28px; border: 0; background: none; color: var(--ink-2); font-size: 16px; line-height: 1; }
