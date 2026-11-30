@@ -1,0 +1,31 @@
+uid,run,DateOfOperation,UnplannedTakeback,DxInfection,DxTumor,DxTrauma,DxSpinalCordInjury,AnyFusion,AnyDecompression,AnyOsteotomy,AnyRevision,AnyNavigation,PatientPositionProne,PatientPositionLateral,PatientPositionSupine,SurgicalApproachPosterior,SurgicalApproachLateral,SurgicalApproachAnterior,SpineLevels,Laminoplasty,TLIF,PLIF,ALIF,XLIF,ACDF,CDA,LDA,Kyphoplasty,SacroiliacFusion,InstrumentedFusion,PosterolateralFusion,InterbodyDevice,AnteriorPlate,PartialDecompression,TranspedicularDecompression,RevisionDecompression,AnteriorHardwareRemoval,IrrigationAndDebridement,Durotomy,error,seconds,tokens_in,tokens_out,provider,model
+mts-0576,0,,NO,NO,NO,NO,NO,,L5 | S1,,,NO,YES,NO,NO,L5 | S1,,,L5 | S1,,,,,,,,,,,,,,,L5 | S1,,,,,,,9.44,2812,984,cs221,openai/gpt-oss-120b
+mts-0576,1,,NO,NO,NO,NO,NO,,L5 | S1,,,NO,YES,NO,NO,L5 | S1,,,L5 | S1,,,,,,,,,,,,,,,L5 | S1,,,,,,,12.05,2812,1285,cs221,openai/gpt-oss-120b
+mts-0576,2,,NO,NO,NO,NO,NO,,L5 | S1,,,NO,YES,NO,NO,L5 | S1,,,L5 | S1,,,,,,,,,,,,,,,L5 | S1,,,,,,,11.16,2812,1195,cs221,openai/gpt-oss-120b
+mts-0576,3,,NO,NO,NO,NO,NO,,L5 | S1,,,NO,YES,NO,NO,L5 | S1,,,L5 | S1,,,,,,,,,,,,,,,L5 | S1,,,,,,,9.44,2812,991,cs221,openai/gpt-oss-120b
+mts-0576,4,,NO,NO,NO,NO,NO,,L5 | S1,,,NO,YES,NO,NO,L5 | S1,,,L5 | S1,,,,,,,,,,,,,,,L5 | S1,,,,,,,9.39,2812,999,cs221,openai/gpt-oss-120b
+mts-0670,0,,NO,NO,NO,NO,NO,L4 | L5 | S1,L5 | S1,,L5 | S1,NO,YES,NO,NO,L4 | L5 | S1,,,L4 | L5 | S1,,L5,,,,,,,,,L4 | L5 | S1,L4 | L5 | S1,L5,,,,L5 | S1,,,,,13.0,2362,1252,cs221,openai/gpt-oss-120b
+mts-0670,1,,NO,NO,NO,NO,NO,L4 | L5 | S1,L5 | S1,,L5 | S1,NO,YES,NO,NO,L4 | L5 | S1,,,L4 | L5 | S1,,,,,,,,,,,L4 | L5 | S1,L4 | L5 | S1,L5 | S1,,,,L5 | S1,,,,,16.65,2362,1621,cs221,openai/gpt-oss-120b
+mts-0670,2,,NO,NO,NO,NO,NO,L4 | L5 | S1,L5 | S1,,L5 | S1,NO,YES,NO,NO,L4 | L5 | S1,,,L4 | L5 | S1,,L5 | S1,,,,,,,,,L4 | L5 | S1,L4 | L5 | S1,L5 | S1,,,,L5 | S1,,,,,13.81,2362,1320,cs221,openai/gpt-oss-120b
+mts-0670,3,,NO,NO,NO,NO,NO,L4 | L5 | S1,L5 | S1,,L5 | S1,NO,YES,NO,NO,L4 | L5 | S1,,,L4 | L5 | S1,,,,,,,,,,,L4 | L5 | S1,L4 | L5 | S1,,,,,L5 | S1,,,,,13.71,2362,1314,cs221,openai/gpt-oss-120b
+mts-0670,4,,NO,NO,NO,NO,NO,L4 | L5 | S1,L5 | S1,,L5 | S1,NO,YES,NO,NO,L4 | L5 | S1,,,L4 | L5 | S1,,L5,,,,,,,,,L4 | L5 | S1,L4 | L5 | S1,L5,,,,L5 | S1,,,,,13.78,2362,1393,cs221,openai/gpt-oss-120b
+mts-0894,0,,NO,NO,NO,NO,NO,L4 | L5 | S1,,,,NO,NO,NO,YES,,,L4 | L5 | S1,L4 | L5 | S1,,,,L4 | L5 | S1,,,,,,,,,L4 | L5 | S1,,,,,,,,,14.02,2132,1273,cs221,openai/gpt-oss-120b
+mts-0894,1,,NO,NO,NO,NO,NO,L4 | L5 | S1,,,,NO,NO,NO,YES,,,L4 | L5 | S1,L4 | L5 | S1,,,,L4 | L5 | S1,,,,,,,,,L4 | L5 | S1,,,,,,,,,15.4,2132,1427,cs221,openai/gpt-oss-120b
+mts-0894,2,2023-11-21,NO,NO,NO,NO,NO,L4 | L5 | S1,,,,NO,NO,NO,YES,,,L4 | L5 | S1,L4 | L5 | S1,,,,L4 | L5 | S1,,,,,,,,,L4 | L5 | S1,,,,,,,,,13.03,2132,1236,cs221,openai/gpt-oss-120b
+mts-0894,3,,NO,NO,NO,NO,NO,L4 | L5 | S1,L4 | L5 | S1,,,NO,NO,NO,NO,,,L4 | L5 | S1,L4 | L5 | S1,,,,L4 | L5 | S1,,,,,,,,,,,,,,,,,,16.86,2132,1698,cs221,openai/gpt-oss-120b
+mts-0894,4,,NO,NO,NO,NO,NO,L4 | L5 | S1,L4 | L5 | S1,,,NO,NO,NO,YES,,,L4 | L5 | S1,L4 | L5 | S1,,,,L4 | L5 | S1,,,,,,,,,L4 | L5 | S1,,,,,,,,,14.69,2132,1543,cs221,openai/gpt-oss-120b
+mts-1234,0,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,NO,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,C5 | C6,C5 | C6,,,,,,,,9.38,1993,955,cs221,openai/gpt-oss-120b
+mts-1234,1,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,NO,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,C5 | C6,,C5 | C6,C5 | C6,,,,,,,,9.87,1993,995,cs221,openai/gpt-oss-120b
+mts-1234,2,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,NO,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,C5 | C6,C5 | C6,,,,,,,,9.82,1993,996,cs221,openai/gpt-oss-120b
+mts-1234,3,2023-01-01,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,NO,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,C5 | C6,C5 | C6,,,,,,,,10.19,1993,1033,cs221,openai/gpt-oss-120b
+mts-1234,4,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,NO,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,C5 | C6,C5 | C6,,,,,,,,8.7,1993,880,cs221,openai/gpt-oss-120b
+mts-1243,0,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,YES,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,C5 | C6,,,C5 | C6,,,,,,,,11.76,2396,1103,cs221,openai/gpt-oss-120b
+mts-1243,1,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,YES,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,,C5 | C6,,,,,,,,11.15,2396,992,cs221,openai/gpt-oss-120b
+mts-1243,2,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,YES,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,,C5 | C6,,,,,,,,14.65,2396,1292,cs221,openai/gpt-oss-120b
+mts-1243,3,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,YES,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,,C5 | C6,,,,,,,,10.45,2396,870,cs221,openai/gpt-oss-120b
+mts-1243,4,,NO,NO,NO,NO,NO,C5 | C6,C5 | C6,,,NO,NO,NO,YES,,,C5 | C6,C5 | C6,,,,,,C5 | C6,,,,,,,,C5 | C6,,,,,,,,11.29,2396,1010,cs221,openai/gpt-oss-120b
+mts-1252,0,,NO,NO,NO,NO,NO,C2 | C3 | C4,C2 | C3 | C4,,C4 | C5,NO,NO,NO,YES,,,C2 | C3 | C4 | C5,C2 | C3 | C4 | C5,,,,,,C2 | C3 | C4,,,,,,,,C2 | C3 | C4,C2 | C3 | C4,,,C4 | C5,,,,13.05,2482,1407,cs221,openai/gpt-oss-120b
+mts-1252,1,,NO,NO,NO,NO,NO,C2 | C3 | C4,C2 | C3 | C4,,C4 | C5,NO,NO,NO,YES,,,C2 | C3 | C4 | C5,C2 | C3 | C4 | C5,,,,,,C2 | C3 | C4,,,,,,,,C2 | C3 | C4,,,,C4 | C5,,,,11.01,2482,1191,cs221,openai/gpt-oss-120b
+mts-1252,2,,NO,NO,NO,NO,NO,C2 | C3 | C4,C2 | C3 | C4,,C4 | C5,NO,NO,NO,YES,,,C2 | C3 | C4 | C5,C2 | C3 | C4 | C5,,,,,,C2 | C3 | C4,,,,,,,,C2 | C3 | C4,,,,C4 | C5,,,,14.68,2482,1606,cs221,openai/gpt-oss-120b
+mts-1252,3,,NO,NO,NO,NO,NO,C2 | C3 | C4,C2 | C3 | C4,,C4 | C5,NO,NO,NO,YES,,,C2 | C3 | C4 | C5,C2 | C3 | C4 | C5,,,,,,C2 | C3 | C4,,,,,,,,C2 | C3 | C4,,,,C4 | C5,,,,11.97,2482,1299,cs221,openai/gpt-oss-120b
+mts-1252,4,,NO,NO,NO,NO,NO,C2 | C3 | C4,C2 | C3 | C4,,C4 | C5,NO,NO,NO,YES,,,C2 | C3 | C4 | C5,C2 | C3 | C4 | C5,,,,,,C2 | C3 | C4,,,,,C2 | C3 | C4,,,C2 | C3 | C4,C2 | C3 | C4,,,C4 | C5,,,,12.62,2482,1366,cs221,openai/gpt-oss-120b

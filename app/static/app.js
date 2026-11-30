@@ -33,6 +33,7 @@ async function loadMe() {
 }
 
 // ---------- screen states ----------
+const STUDY = location.pathname === "/study";
 const STATE = { paste: ["", "Waiting for a note"], reading: ["busy", "Reading"], error: ["bad", "Not coded"], done: ["ok", "Submitted"] };
 function setMode(mode) {
   S.mode = mode;
@@ -51,7 +52,11 @@ function setMode(mode) {
   $("fallback").hidden = true;
   $("sub").classList.remove("bad");
   if (mode !== "result") $("notice").hidden = true;
-  $("crumb").textContent = shown ? "Operative note" : "New note";
+  $("crumb-root").textContent = STUDY ? "Study" : "Coding";
+  $("crumb").textContent = STUDY ? (S.studyNote ? `Note ${S.studyNote.position} of ${S.studyNote.total}` : "Results") : shown ? "Operative note" : "New note";
+  $("invite").hidden = STUDY || mode !== "paste";
+  $("study-end").hidden = mode !== "study-end";
+  if (STUDY) { $("edit").hidden = true; $("clear").hidden = true; $("sample").hidden = true; }
   if (STATE[mode]) chip(...STATE[mode]);
   if (mode === "paste") {
     head("doc", "", "No note yet", "Paste an operative note on the left, then select Code note.");
@@ -252,6 +257,11 @@ async function submit() {
     setMode("done"); resetFeedback();
     const s = Math.round(seconds);
     head("ok", "ok", "Codes submitted", `Reviewed in ${s} second${s === 1 ? "" : "s"}.`);
+    if (STUDY) {
+      $("next").textContent = S.studyNote.position < S.studyNote.total ? "Next study note" : "See how you did";
+      $("fb").hidden = S.studyNote.condition !== "tool";   // feedback is about Spine Coder's explanations
+      head("ok", "ok", "Saved", `Note ${S.studyNote.position} of ${S.studyNote.total} done in ${s} seconds.`);
+    }
     $("done-codes").innerHTML = tags(r.final);
     $("next").focus();
   } catch (e) { $("sub").textContent = e.message; $("sub").classList.add("bad"); }
@@ -325,7 +335,49 @@ $("sample").addEventListener("click", async () => {
 $("edit").addEventListener("click", () => { setMode("paste"); $("note").focus(); });
 const fresh = () => { $("note").value = ""; setMode("paste"); $("left").scrollTop = 0; $("note").focus(); };
 $("clear").addEventListener("click", fresh);
-$("next").addEventListener("click", fresh);
+$("next").addEventListener("click", () => (STUDY ? loadStudy() : fresh()));
+
+// ---------- study: half the notes with Spine Coder, half on your own ----------
+function studyBar(n) {
+  const dots = Array.from({ length: n.total }, (_, i) => `<i class="${i < n.position ? "on" : ""}"></i>`).join("");
+  return `<span class="dots" aria-hidden="true">${dots}</span><span>Note <b>${n.position}</b> of ${n.total} · <b>${esc(n.condition_label)}</b></span>`;
+}
+async function loadStudy() {
+  setMode("reading");
+  head("busy", "busy", "Opening the next note", "");
+  $("progress").hidden = true;
+  let n;
+  try { n = await api("/api/study"); } catch (e) { setMode("error"); head("warn", "bad", "The study could not load", e.message); return; }
+  if (n.finished) return studyEnd(n);
+  S.studyNote = n; S.note = n.note; S.reader = "cloud";
+  if (n.condition === "tool") {
+    showResult(n.result);
+  } else {
+    S.session = n.session; S.marks = []; S.question = null; S.sel = null; S.rows = []; S.actions = []; S.final = "";
+    setMode("result");
+    head("doc", "", "Code this note on your own", "Use Add a code to search the code set by number or words, and set the units. Submit when you are done.");
+    chip("", "On your own");
+    renderNote(); renderRows(); bar("", []);
+    openAdder();
+    S.shownAt = performance.now();
+  }
+  $("crumb").textContent = `Note ${n.position} of ${n.total}`;
+  $("codes-meta").innerHTML = studyBar(n);
+  $("note-meta").textContent = n.title;
+  $("left").scrollTop = 0;
+}
+function studyEnd(n) {
+  S.studyNote = null;
+  setMode("study-end");
+  head("ok", "ok", "Study complete. Thank you.", "Here is how you did. Your answers are saved for our course report.");
+  chip("ok", "Finished");
+  $("crumb").textContent = "Results";
+  $("doc").innerHTML = '<h3>THANK YOU</h3><p>Your times and codes were recorded without the note text. If you have a minute, tell the person who invited you what was confusing or useful.</p>';
+  $("note-meta").textContent = "";
+  const fmt = (c) => `<div class="cond"><div class="lab">${esc(c.label)}</div><div class="big">${c.median_seconds ?? "–"}<small>seconds, median</small></div><div class="sm">${c.exact} of ${c.n} notes matched the reference codes exactly</div></div>`;
+  $("cond-grid").innerHTML = n.summary.conditions.map(fmt).join("");
+  $("study-notes").innerHTML = n.summary.notes.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.condition)}</td><td class="r">${Math.round(r.seconds)}</td><td class="m">${esc(r.yours || "none")}</td><td class="m">${esc(r.reference)}</td><td><span class="chip ${r.exact ? "ok" : "bad"}">${r.exact ? "Exact" : "Different"}</span></td></tr>`).join("");
+}
 for (const b of document.querySelectorAll("#question [data-answer]")) b.addEventListener("click", () => answer(b.dataset.answer));
 document.addEventListener("keydown", (e) => {
   if (S.mode !== "result" || !S.question || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName) || $("help").open) return;
@@ -338,5 +390,6 @@ $("submit").addEventListener("click", submit);
 $("help-open").addEventListener("click", () => $("help").showModal());
 $("help-close").addEventListener("click", () => $("help").close());
 $("signout").addEventListener("click", async () => { await fetch("/api/logout", { method: "POST" }); location.href = "/signin"; });
-setMode("paste");
+if (STUDY) { document.querySelector('.rail a[href="/"]').removeAttribute("aria-current"); $("study-link").setAttribute("aria-current", "page"); loadStudy(); }
+else setMode("paste");
 loadMe();

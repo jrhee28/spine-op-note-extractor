@@ -27,7 +27,7 @@ from spinecode.codes import CODE_TABLE, rule_violations
 from spinecode.pipeline import PipelineConfig, run_note
 from spinecode.questions import apply_answer, best_question
 
-from . import auth, explain, store, usage
+from . import auth, explain, store, study, usage
 from .config import ROOT, settings
 
 STATIC = ROOT / "app" / "static"
@@ -128,6 +128,11 @@ def _signed_in(request: Request):
 
 @app.get("/")
 def index(request: Request):
+    return FileResponse(STATIC / "index.html") if _signed_in(request) else RedirectResponse("/signin", 303)
+
+
+@app.get("/study")
+def study_page(request: Request):
     return FileResponse(STATIC / "index.html") if _signed_in(request) else RedirectResponse("/signin", 303)
 
 
@@ -306,10 +311,51 @@ class Review(BaseModel):
 def review(req: Review, user: dict = Depends(auth.current_user)):
     state = _state(req.session, user)
     final = explain.format_code_string(Counter({c: n for c, n in req.codes.items() if c in CODE_TABLE and 0 < n < 20}))
-    review_id = store.add_review(state["note_id"], user["id"], final, final != state["suggested"], req.seconds,
-                                 {"suggested": state["suggested"], "answers": state["answers"], "actions": req.actions})
+    detail = {"suggested": state["suggested"], "answers": state["answers"], "actions": req.actions}
+    if "study" in state:
+        detail["study"] = state["study"]
+    review_id = store.add_review(state["note_id"], user["id"], final, final != state["suggested"], req.seconds, detail)
     SESSIONS.pop(req.session, None)
+    if "study" in state:
+        st = state["study"]
+        study.record(user["id"], st["index"], st["condition"], req.seconds, final, review_id)
     return {"ok": True, "final": final, "review": review_id}
+
+
+@app.get("/api/study")
+def study_next(user: dict = Depends(auth.current_user)):
+    """The tester's next study note (with Spine Coder's result, or blank to code on their own), or their summary."""
+    notes, answered = study.notes(), study.done(user["id"])
+    if not notes:
+        raise HTTPException(404, "There is no study set on this server.")
+    left = [i for i in range(len(notes)) if i not in answered]
+    if not left:
+        return {"finished": True, "total": len(notes), "summary": study.summary_for(user["id"])}
+    index = left[0]
+    n, cond = notes[index], study.condition(user["id"], index)
+    note_id = store.start_note(user["id"], "study-" + cond, len(n["op_note"]), hashlib.sha256(n["op_note"].encode()).hexdigest())
+    state = {"code_id": user["id"], "note_id": note_id, "note": n["op_note"], "worlds": [], "question": None,
+             "n_runs": 0, "agreement": 0.0, "suggested": "", "answers": [], "notice": "",
+             "study": {"index": index, "uid": n["uid"], "condition": cond}}
+    body = {"finished": False, "index": index, "position": len(answered) + 1, "total": len(notes),
+            "condition": cond, "condition_label": study.LABEL[cond], "title": n["title"], "note": n["op_note"]}
+    if cond == "tool":
+        result = run_note(n["uid"], study.runs_by_uid().get(n["uid"], []), PIPELINE, n["op_note"])
+        question = _question(result.worlds) if result.flagged else None
+        res = explain.build_response(result.codes, result.runner_up, result.margin, result.flagged, result.run_agreement,
+                                     result.n_runs, result.facts, n["op_note"], question)
+        state.update(worlds=result.worlds, question=question, n_runs=result.n_runs, agreement=result.run_agreement,
+                     suggested=res["code_string"], notice=_notice(result.edits))
+        res.update(reader="cloud", notice=state["notice"])
+        body["result"] = res
+        store.finish_note(note_id, res["status"], res["code_string"], 0)
+    else:
+        store.finish_note(note_id, "manual", "", 0)
+    session = _remember(state)
+    body["session"] = session
+    if "result" in body:
+        body["result"]["session"] = session
+    return body
 
 
 class Feedback(BaseModel):
@@ -353,6 +399,24 @@ class Toggle(BaseModel):
 def admin_toggle(code_id: int, req: Toggle, admin: dict = Depends(auth.current_admin)):
     store.set_code_active(code_id, req.active)
     return {"ok": True}
+
+
+@app.get("/api/admin/study_results")
+def admin_study_results(admin: dict = Depends(auth.current_admin)):
+    return study.admin_summary()
+
+
+@app.get("/api/admin/study_results.csv")
+def admin_study_results_csv(admin: dict = Depends(auth.current_admin)):
+    rows = store.rows("SELECT s.ts, c.label AS tester, s.idx, s.uid, s.condition, s.seconds, s.final_codes, s.gold_codes, s.exact "
+                      "FROM study s JOIN access_codes c ON c.id = s.code_id ORDER BY s.ts")
+    out = io.StringIO()
+    writer = csv.writer(out)
+    cols = ["ts", "tester", "idx", "uid", "condition", "seconds", "final_codes", "gold_codes", "exact"]
+    writer.writerow(cols)
+    writer.writerows([[r[c] for c in cols] for r in rows])
+    return Response(out.getvalue(), media_type="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="spine_coder_study_results.csv"'})
 
 
 @app.get("/api/admin/study.csv")

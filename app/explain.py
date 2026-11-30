@@ -49,7 +49,7 @@ FACT_LABEL = {
 FACT_WORDS = {
     "posterior_interbody": r"TLIF|PLIF|transforaminal|posterior lumbar interbody|interbody fusion",
     "posterolateral": r"posterolateral|intertransverse|posterior (?:spinal )?fusion|arthrodesis",
-    "anterior_interbody": r"ALIF|XLIF|LLIF|anterior lumbar interbody|lateral interbody",
+    "anterior_interbody": r"ALIF|XLIF|LLIF|anterior lumbar interbody|lateral interbody|anterior (?:exposure |approach )?(?:dis[ck]ectomy and )?(?:fusion|arthrodesis)",
     "acdf": r"anterior cervical|discectomy|ACDF|arthrodesis|fusion",
     "decompression_full": r"laminectomy|decompressi",
     "decompression_partial": r"laminotomy|hemilaminotomy|foraminotomy|microdiscectomy|discectomy|decompressi",

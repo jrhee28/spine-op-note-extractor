@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spine Coder usage</title>
-<link rel="stylesheet" href="/static/app.css?v=8">
+<link rel="stylesheet" href="/static/app.css?v=10">
 </head>
 <body>
 <div class="shell">
@@ -53,6 +53,15 @@
         <tbody id="codes"></tbody>
       </table></div>
       <p class="card-foot">Codes are stored hashed, so a code is shown only once, when it is created. Cost per tester is an estimate from token counts.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Study results</h2><a class="btn sm" href="/api/admin/study_results.csv" style="text-decoration:none">Download study results</a></div>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th>Tester</th><th class="r">Notes done</th><th class="r">With Spine Coder: median s</th><th class="r">Exact</th><th class="r">On their own: median s</th><th class="r">Exact</th></tr></thead>
+        <tbody id="study"></tbody>
+      </table></div>
+      <p class="card-foot" id="study-foot"></p>
     </section>
 
     <section class="card">
@@ -112,7 +121,16 @@ async function load() {
     || `<tr><td colspan="6">Nothing yet.</td></tr>`;
 }
 
-$("refresh").addEventListener("click", load);
+async function loadStudy() {
+  const s = await call("/api/admin/study_results");
+  const cell = (c) => `<td class="r">${c.median_seconds ?? "–"}</td><td class="r">${c.n ? `${c.exact} of ${c.n}` : "–"}</td>`;
+  const rows = s.testers.map((t) => `<tr><td><b>${esc(t.label)}</b></td><td class="r">${t.done} of ${s.total_notes}</td>${cell(t.tool)}${cell(t.manual)}</tr>`);
+  if (s.testers.length) rows.push(`<tr><td><b>All testers</b></td><td class="r"></td>${cell(s.overall.tool)}${cell(s.overall.manual)}</tr>`);
+  $("study").innerHTML = rows.join("") || `<tr><td colspan="6">No study answers yet.</td></tr>`;
+  $("study-foot").textContent = `Each tester codes the same ${s.total_notes} labeled notes, alternating with Spine Coder and on their own; testers start with different conditions, so every note is coded both ways. Exact means the submitted codes match the reference codes.`;
+}
+
+$("refresh").addEventListener("click", () => { load(); loadStudy(); });
 $("signout").addEventListener("click", async () => { await fetch("/api/logout", { method: "POST" }); location.href = "/signin"; });
 $("new-open").addEventListener("click", () => { $("new-form").hidden = !$("new-form").hidden; if (!$("new-form").hidden) $("new-label").focus(); });
 $("new-form").addEventListener("submit", async (e) => {
@@ -129,6 +147,7 @@ $("codes").addEventListener("click", async (e) => {
   load();
 });
 load();
+loadStudy();
 </script>
 </body>
 </html>

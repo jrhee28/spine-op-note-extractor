@@ -51,7 +51,7 @@ class AppTest(unittest.TestCase):
         server._read_once = lambda text: (dict(FAKE_ROW), "fake-model", 1000, 200)
         server._busy.clear()
         auth._tries.clear()
-        for table in ("notes", "llm_calls", "reviews", "meta"):
+        for table in ("notes", "llm_calls", "reviews", "meta", "study"):
             store.run(f"DELETE FROM {table}")
         store.run("DELETE FROM access_codes WHERE is_admin = 0")
         _, self.code = auth.create_code("Tester", daily_cap=2, total_cap=3)
@@ -185,6 +185,32 @@ class AppTest(unittest.TestCase):
         self.assertEqual(client().post("/api/login", json={"code": new["code"]}).status_code, 401)
         log = admin.get("/api/admin/study.csv").text
         self.assertIn("22630", log); self.assertNotIn("UNIQUE-MARKER-TEXT", log)
+
+    # ---- study ----
+    def test_study_alternates_and_scores(self):
+        from app import study
+        c = client(self.code)
+        n = c.get("/api/study").json()
+        total, seen = n["total"], []
+        while not n["finished"]:
+            self.assertEqual(n["condition"], study.condition(store.one("SELECT id FROM access_codes WHERE label = 'Tester'")["id"], n["index"]))
+            seen.append(n["condition"])
+            if n["condition"] == "tool":
+                self.assertIn("codes", n["result"])
+                codes = {r["code"]: r["units"] for r in n["result"]["codes"] if not r["pending"]}
+            else:
+                self.assertNotIn("result", n)
+                codes = {}
+            self.assertEqual(c.post("/api/review", json={"session": n["session"], "codes": codes, "seconds": 30}).status_code, 200)
+            n = c.get("/api/study").json()
+        self.assertEqual(len(seen), total)
+        self.assertEqual(set(seen), {"tool", "manual"})
+        self.assertEqual(sum(x["n"] for x in n["summary"]["conditions"]), total)
+        self.assertEqual(store.scalar("SELECT COUNT(*) FROM notes WHERE reader = 'cloud'"), 0)   # the study never spends the budget
+        admin = client("ADM-TESTTEST")
+        r = admin.get("/api/admin/study_results").json()
+        self.assertEqual(r["testers"][0]["done"], total)
+        self.assertIn("gold_codes", admin.get("/api/admin/study_results.csv").text)
 
     # ---- explanations ----
     def test_evidence_and_headlines(self):

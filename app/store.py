@@ -26,6 +26,10 @@ CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY, note_id INTEGER NOT NULL, code_id INTEGER NOT NULL, ts TEXT NOT NULL,
     final_codes TEXT NOT NULL, edited INTEGER NOT NULL, seconds REAL NOT NULL, detail TEXT NOT NULL DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS study (
+    id INTEGER PRIMARY KEY, code_id INTEGER NOT NULL, idx INTEGER NOT NULL, uid TEXT NOT NULL, condition TEXT NOT NULL,
+    ts TEXT NOT NULL, seconds REAL NOT NULL, final_codes TEXT NOT NULL, gold_codes TEXT NOT NULL, exact INTEGER NOT NULL,
+    review_id INTEGER);
 CREATE INDEX IF NOT EXISTS notes_code_day ON notes (code_id, day, reader);
 """
 

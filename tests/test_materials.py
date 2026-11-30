@@ -13,8 +13,9 @@ class MaterialTest(unittest.TestCase):
         self.assertEqual(implant_material("TLIF L4-L5 with a PEEK cage packed with allograft."), "synthetic")
         self.assertEqual(implant_material("TLIF L4-5 with Tritanium spacer and allograft."), "synthetic")
         self.assertEqual(implant_material("Placement of intervertebral prosthetic device (Capstone spacers)."), "synthetic")
-        self.assertEqual(implant_material("Posterolateral fusion with local bone graft."), "unknown")   # no spacer: not an interbody implant
-        self.assertEqual(implant_material("The patient was placed prone."), "unknown")
+        self.assertEqual(implant_material("Posterolateral fusion with local bone graft."), "none")   # no spacer: not an interbody implant
+        self.assertEqual(implant_material("The patient was placed prone."), "none")
+        self.assertEqual(implant_material("A 10 mm spacer was placed in the disc space."), "unknown")
 
     def test_billing_lines_are_ignored(self):
         note = ("CPT code 22851: Application of prosthetic interbody fusion device, C5-C6.\n"
@@ -29,6 +30,7 @@ class MaterialTest(unittest.TestCase):
         self.assertNotIn("22853", run_note("g", [run] * 3, note=graft).codes)
         self.assertIn("22853", run_note("c", [run] * 3, note=cage).codes)
         self.assertIn("22853", run_note("n", [run] * 3).codes)            # no note text: trust the extractor
+        self.assertNotIn("22853", run_note("x", [run] * 3, note="Anterior diskectomy and fusion at C5-C6 with a plate.").codes)
         _, edits = drop_graft_devices([run], graft)
         self.assertIn("bone graft spacer", edits[0])
 
