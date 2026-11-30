@@ -75,7 +75,7 @@ def main():
         read = {f: run.get(f, "") for f in SHOWN_FIELDS if str(run.get(f, "")).strip() not in ("", "nan")}
         print(f"  run {i}: " + ("; ".join(f"{k}={v}" for k, v in read.items()) or "(nothing)"))
 
-    result = run_note(uid, runs, PipelineConfig())
+    result = run_note(uid, runs, PipelineConfig(), text)
 
     heading("Consistency CSP repairs")
     print(textwrap.indent("\n".join(result.edits) or "none needed", "  "))

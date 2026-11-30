@@ -45,6 +45,9 @@ def load(path: str) -> pd.DataFrame:
     return df
 
 
+NOTE_TEXT = {}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--extractions", required=True, help="extractor sheet (.xlsx or .csv), one row per run")
@@ -58,17 +61,26 @@ def main():
     ap.add_argument("--first-run-only", action="store_true")
     ap.add_argument("--flag-margin", type=float, default=1.0)
     ap.add_argument("--no-bill-decompression-at-plf", action="store_true")
+    ap.add_argument("--no-material-check", action="store_true", help="ablation: trust the extractor on device vs bone graft")
+    ap.add_argument("--notes", nargs="*", default=["data/test_set.csv", "data/stress_test.csv", "data/heldout_set.csv"],
+                    help="note text by uid, for the material check")
     args = ap.parse_args()
 
     config = PipelineConfig(
         use_repair=not args.no_repair,
         use_bayes_net=not args.no_bayes_net,
+        use_material_check=not args.no_material_check,
         posterior_decompression_only=not args.front_decompressions,
         rule_weight=args.soft_rules if args.soft_rules is not None else math.inf,
         flag_margin=args.flag_margin,
         coding=CodingConfig(bill_decompression_at_posterolateral_levels=not args.no_bill_decompression_at_plf),
     )
     df = load(args.extractions)
+    if not args.no_material_check:
+        for path in args.notes:
+            if Path(path).exists():
+                t = pd.read_csv(path, dtype=str).fillna("")
+                NOTE_TEXT.update(zip(t["uid"], t["op_note"]))
     notes = {}
     for uid, group in df.groupby("uid", sort=False):
         runs = group.sort_values("run").to_dict("records")
@@ -100,7 +112,7 @@ def main():
         if total is not None:
             held_out = add(total, stats[uid], sign=-1) if uid in stats else total
             config = replace(config, **dict(zip(("fusion_params", "decompression_params"), fit(held_out))))
-        result = run_note(str(uid), runs, config)
+        result = run_note(str(uid), runs, config, NOTE_TEXT.get(str(uid), ""))
         row = {"uid": uid, **result.facts.to_row()}
         row.update(
             codes=format_codes(result.codes),

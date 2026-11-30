@@ -30,12 +30,16 @@ def main():
     args = ap.parse_args()
 
     gold = pd.read_csv(args.gold, dtype=str).fillna("").set_index("uid")
+    text = {}
+    for path in ("data/test_set.csv", "data/stress_test.csv", "data/heldout_set.csv"):
+        t = pd.read_csv(path, dtype=str).fillna("")
+        text.update(zip(t["uid"], t["op_note"]))
     df = load(args.extractions)
     rows = []
     for uid, group in df.groupby("uid", sort=False):
         if uid not in gold.index:
             continue
-        result = run_note(str(uid), group.sort_values("run").to_dict("records"), PipelineConfig())
+        result = run_note(str(uid), group.sort_values("run").to_dict("records"), PipelineConfig(), text.get(str(uid), ""))
         truth = Facts.from_row(gold.loc[uid])
         target = parse_codes(gold.loc[uid, "gold_codes"])
         worlds, codes = result.worlds, result.codes

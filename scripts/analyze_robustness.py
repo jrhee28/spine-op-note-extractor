@@ -55,11 +55,17 @@ def first_existing(paths):
     return None
 
 
+NOTE_TEXT = {}
+for _path in ("data/test_set.csv", "data/stress_test.csv", "data/heldout_set.csv"):
+    _t = pd.read_csv(ROOT / _path, dtype=str).fillna("")
+    NOTE_TEXT.update(zip(_t["uid"], _t["op_note"]))
+
+
 def run_pipeline_on(path, config=PipelineConfig()):
     df = load(str(path))
     out = {}
     for uid, group in df.groupby("uid", sort=False):
-        r = run_note(str(uid), group.sort_values("run").to_dict("records"), config)
+        r = run_note(str(uid), group.sort_values("run").to_dict("records"), config, NOTE_TEXT.get(str(uid), ""))
         out[uid] = r
     return out
 

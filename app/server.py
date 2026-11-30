@@ -91,6 +91,14 @@ def _read_once(text: str):
     return llm.to_row(parsed), llm.MODEL, tokens_in, tokens_out
 
 
+GRAFT_NOTICE = ("The interbody spacer in this note is bone graft, so no device code (22853) is suggested. "
+                "Bone graft codes (20930 to 20939) are not in this tool's code set.")
+
+
+def _notice(edits) -> str:
+    return GRAFT_NOTICE if any("bone graft spacer" in e for e in edits) else ""
+
+
 def _question(worlds):
     q, value = best_question(worlds)
     return q if q and value > 0.05 else None
@@ -233,15 +241,16 @@ def code(req: CodeRequest, user: dict = Depends(auth.current_user)):
                         store.add_call(user["id"], note_id, model, tokens_in, tokens_out, usage.estimate_usd(tokens_in, tokens_out))
                         yield event(step="reading", done=done, of=n)
             yield event(step="deciding")
-            result = run_note("note", runs, PIPELINE)
+            result = run_note("note", runs, PIPELINE, note)
             question = _question(result.worlds) if result.flagged else None
             body = explain.build_response(result.codes, result.runner_up, result.margin, result.flagged,
                                           result.run_agreement, result.n_runs, result.facts, note, question)
             seconds = time.time() - started
             body.update(session=_remember({
                 "code_id": user["id"], "note_id": note_id, "note": note, "worlds": result.worlds, "question": question,
-                "n_runs": result.n_runs, "agreement": result.run_agreement, "suggested": body["code_string"], "answers": []}),
-                reader=reader, seconds=round(seconds, 1))
+                "n_runs": result.n_runs, "agreement": result.run_agreement, "suggested": body["code_string"], "answers": [],
+                "notice": _notice(result.edits)}),
+                reader=reader, seconds=round(seconds, 1), notice=_notice(result.edits))
             store.finish_note(note_id, body["status"], body["code_string"], seconds)
             yield event(step="result", result=body)
         except Exception as exc:   # network, key or model trouble: say so plainly
@@ -272,7 +281,7 @@ def answer(req: Answer, user: dict = Depends(auth.current_user)):
     state.update(worlds=worlds, question=question)
     body = explain.build_response(codes, runner_up, margin, flagged, state["agreement"], state["n_runs"],
                                   explain.map_facts_from_worlds(worlds), state["note"], question, answered=True)
-    body.update(session=req.session)
+    body.update(session=req.session, notice=state.get("notice", ""))
     return body
 
 

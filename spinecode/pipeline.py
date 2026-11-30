@@ -32,6 +32,7 @@ class PipelineConfig:
     seed: int = 221
     use_repair: bool = True          # ablation: skip stage 1
     use_bayes_net: bool = True       # ablation: deterministic vertebra -> interspace reading instead of stage 2
+    use_material_check: bool = True  # drop "device" levels when the note names only a bone graft spacer (materials.py)
     rule_weight: float = math.inf    # ablation: soft rules (e.g. 5.0) instead of hard
     flag_margin: float = 1.0         # flag when best and second-best code sets are this close (nats)
     # The decompression codes (630xx) are posterior codes. A level reached only from the front
@@ -177,8 +178,13 @@ def code_marginals(per_run: list, vertebra_samples: dict, config: PipelineConfig
     return {c: Counter({u: n / config.n_worlds for u, n in t.items()}) for c, t in tallies.items()}
 
 
-def run_note(uid: str, runs: list[dict], config: PipelineConfig = PipelineConfig()) -> NoteResult:
+def run_note(uid: str, runs: list[dict], config: PipelineConfig = PipelineConfig(), note: str = "") -> NoteResult:
+    """`note` is the note's text, used only by the material check; without it that check is skipped."""
     edits = []
+    if config.use_material_check and note:
+        from .materials import drop_graft_devices
+        runs, material_edits = drop_graft_devices(runs, note)
+        edits.extend(material_edits)
     if config.use_repair:
         repaired = []
         for i, run in enumerate(runs):

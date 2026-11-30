@@ -50,6 +50,7 @@ function setMode(mode) {
   $("codes-foot").hidden = mode !== "result";
   $("fallback").hidden = true;
   $("sub").classList.remove("bad");
+  if (mode !== "result") $("notice").hidden = true;
   $("crumb").textContent = shown ? "Operative note" : "New note";
   if (STATE[mode]) chip(...STATE[mode]);
   if (mode === "paste") {
@@ -177,6 +178,7 @@ function showResult(r, keepActions) {
   else if (r.status === "review") { head("warn", "warn", "Check these codes before you submit", r.sub); chip("warn", "Needs review"); }
   else if (!n) { head("doc", "", "No codes found", "No supported spine procedure was found in this note. Open Help to see what is covered, or add a code yourself."); chip("", "No codes"); }
   else { head("ok", "ok", `${n} code${n === 1 ? "" : "s"} ready to submit`, r.sub); chip("ok", "Ready"); }
+  $("notice").textContent = r.notice || ""; $("notice").hidden = !r.notice;
   $("codes-meta").innerHTML = readsDots(r.confidence.detail === "Updated with your answer." ? "" : r.confidence.detail) || (r.reader === "local" ? "Local model, 1 reading" : "");
   renderNote(); renderRows(); paintMarks();
   bar(r.code_string, r.rule_problems);
