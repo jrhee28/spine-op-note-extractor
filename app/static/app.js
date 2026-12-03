@@ -385,7 +385,7 @@ async function loadStudy() {
   } else {
     S.session = n.session; S.marks = []; S.question = null; S.sel = null; S.rows = []; S.actions = []; S.final = "";
     setMode("result");
-    head("doc", "", "Code this note on your own", "Search by procedure, region or hardware (for example ACDF, low back, screws), press Enter to add the top match, and set the units. Take the time you need: the study measures how long coding takes, not speed under pressure.");
+    head("doc", "", "Code this note on your own", "Search by procedure, region or hardware (for example ACDF, low back, screws), press Enter to add the top match, and set the units. Codes for an extra level (for example 22552, each extra ACDF level) go in once after the main code, with units set to the number of extra levels. Take the time you need: the study measures how long coding takes, not speed under pressure.");
     chip("", "On your own");
     renderNote(); renderRows(); bar("", []);
     openAdder();
