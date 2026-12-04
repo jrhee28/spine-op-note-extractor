@@ -9,6 +9,36 @@ The LLM is forced to answer in a fixed JSON schema (structured outputs), so ever
 
 ---
 
+## AI-generated vs. human-written code
+
+The CS221 project guidelines ask which files were fully or partially AI-generated. We wrote this
+codebase with Claude Code (Claude Opus 5.5 and Claude Fable 5.2). We decided what to build, chose the
+methods, reviewed each change, ran the experiments and decided what to keep. Commits Claude helped
+write end with a `Co-Authored-By: Claude` line, so `git log` is the record. 27 of the 29 commits on
+this branch have one; the other two (`2936e6e`, the first coding pipeline, and `a36efa7`, the course
+API provider) were also written with Claude Code but were committed without the line.
+
+**Partially AI-generated (written with Claude Code under our direction):** every code and
+documentation file in the repo, including:
+- `app/`: the Spine Coder web app (server, auth, usage caps, study mode, pages and styles)
+- `spinecode/`: the whole pipeline package
+- `extract_spine_levels.py`, `run_pipeline.py`, `run_baselines.py`, `baseline_llm_codes.py`,
+  `evaluate.py`, `demo.py`, `train_small_extractor.py`
+- `scripts/` and `tests/`
+- `README.md`, `LABELING.md`, `data/README.md`, `Dockerfile`, `render.yaml`, `prompts.xlsx`
+
+**Data:**
+- `data/mtsamples.csv`: the public MTSamples corpus (CC0). The spine subset was built with
+  `scripts/build_mtsamples_spine.py`.
+- `data/labels.csv`: gold facts and codes for the 44 test notes. Claude drafted them from the note
+  text following `LABELING.md`, and we reviewed them before using them as gold labels.
+- `data/stress_test.csv`, `data/stress_labels.csv`: generated from templates by our own code
+  (`spinecode/synthetic.py`). No LLM wrote them.
+- `data/study_extractions.csv`: saved outputs of the gpt-oss-120b reader on the six study notes.
+- `app/static/fonts/`: Public Sans and JetBrains Mono, third-party fonts under the SIL Open Font License.
+
+---
+
 ## 1. Requirements
 
 - **Python 3.10 or newer.** Check with `python3 --version`.
