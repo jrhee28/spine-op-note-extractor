@@ -14,8 +14,8 @@ The LLM is forced to answer in a fixed JSON schema (structured outputs), so ever
 The CS221 project guidelines ask which files were fully or partially AI-generated. We wrote this
 codebase with Claude Code (Claude Opus 5.5 and Claude Fable 5.2). We decided what to build, chose the
 methods, reviewed each change, ran the experiments and decided what to keep. Commits Claude helped
-write end with a `Co-Authored-By: Claude` line, so `git log` is the record. 27 of the 29 commits on
-this branch have one; the other two (`2936e6e`, the first coding pipeline, and `a36efa7`, the course
+write end with a `Co-Authored-By: Claude` line, so `git log` is the record. All but two commits on
+this branch have one; those two (`2936e6e`, the first coding pipeline, and `a36efa7`, the course
 API provider) were also written with Claude Code but were committed without the line.
 
 **Partially AI-generated (written with Claude Code under our direction):** every code and
